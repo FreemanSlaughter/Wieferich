@@ -930,6 +930,104 @@ one, with any fixed length, would imply relative density zero.
 The unconditional lengths above tend to infinity, so a fixed
 excess at the principal character can disappear in that average.
 
+\section{The constant term for intervals starting at one}
+
+Averaging over primes allows a power saving in the signed formula
+of Theorem~\ref{short}. Here the term at the principal character
+must be kept exactly. Let
+\[
+ D_p=2\log p+\gamma-\log(8\pi),\qquad
+ S_{p,J}=\E_\theta\frac1J\sum_{j=0}^{J-1}
+             \mathcal M_{p,p-1}(\theta^j).
+\]
+Both choices of distribution for $\theta$ in Section 5 are allowed.
+
+\begin{theorem}\label{constant}
+We have
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ \sup_{J\ge1}\left|S_{p,J}-\frac{\mathcal M_p}J
+                   -\left(1-\frac1J\right)D_p\right|
+ \le Q^{-1/4+o(1)}.
+\]
+\end{theorem}
+Thus the mean of the terms with indices $1,\ldots,J-1$ alone
+has an explicit constant term uniformly for $J\ge2$.
+In particular the constant does not depend on the growth of $J$.
+
+\begin{proof}
+Keep $j=0$ separate. For $1\le j<J$ use \eqref{twistexpand}
+at $d=p-1$ with the imprimitive term initially included. The
+weight for $1/1$ is
+\[
+ 2\sum_{\substack{n\ge1\\p\nmid n}}
+     \frac{\operatorname{erfc}(\sqrt{2\pi}\,n/p)}n
+ = D_p+O(1/p).
+\]
+Indeed the omitted multiples of $p$ cost $O(1/p)$, and
+\cite[proof of Theorem 1]{M} gives
+$2\log(P_p/\sqrt2)+O(1/p)$ for the unrestricted sum.
+
+\smalltitle{The off-diagonal part.}
+For each fraction of order $m$ modulo signs the averaged phase
+$J^{-1}\sum_{j=1}^{J-1}\E_\theta\theta(x)^j$ has absolute value
+at most $\tau(m)/\varphi(m)$, as in Section 5. This bound includes
+$m=1$. Among fractions with $r>P_p$, there are at most
+$O(m(1+T^2/p^2))$ of order $m$ up to radius $T$ by determinant
+separation in at most $2m$ kernel classes. Each weight is
+$O(r^{-1}\exp(-c r^2/p^2))$ for an absolute $c>0$.
+Thus these fractions cost
+$\ll p^{-1}\sum_{m\mid N}m\tau(m)/\varphi(m)=p^{-1+o(1)}$.
+
+For $r\le P_p$ it suffices to improve the estimate of
+\eqref{orderror} in the prime mean, allowing a factor $2R$ to
+undo normalization. For $m>\sqrt Q$ use $A_m\ll\sqrt m$
+and the divisor bound on $N$ to obtain $Q^{-1/4+o(1)}$.
+At heights $h>Q^{1/4}$ the cardinality bound gives
+$A_m$ restricted to these heights at most $O(mQ^{-1/4})$,
+which also suffices after summation over $m\mid N$.
+
+In the remaining range fix $m\le\sqrt Q$ and $x=u/v\ne1$
+of height $h\le Q^{1/4}$. Every contributing prime divides the
+nonzero integer $|u^{2m}-v^{2m}|$ to at least the second power.
+Hence there are $O(m\log(2h)/R_Q)$ such primes in $\mathcal P_Q$.
+Multiplying by the weight $\ll R_Q/h$, using at most $2h$
+pairs of height $h$, and dividing by $|\mathcal P_Q|$, we obtain
+a mean contribution at most
+\[
+ \ll \frac{R_Q^2}Q\sum_{h\le Q^{1/4}}
+       \sum_{m\le\sqrt Q}\frac{m\tau(m)}{\varphi(m)}
+ \le Q^{-1/4+o(1)}.
+\]
+All these bounds hold with the supremum over $J$ inside the
+prime mean.
+
+\smalltitle{Removing imprimitive characters.}
+For $\psi=\theta^j$ the extra term is
+\[
+ \frac{2}{pc_0}\int_{\sqrt\pi/p}^{\infty}
+       \left|\sum_{n\ge1}\psi(n)e^{-n^2y^2}\right|^2dy .
+\]
+For nonprincipal $\psi$ the inner sum is $O(\min(1/y,\sqrt p))$.
+Indeed $\psi$ is an even primitive character modulo $p$, so
+its theta transformation has prefactor of modulus
+$\sqrt\pi/(\sqrt p\,y)$ and new argument $\pi/(py)$.
+Gaussian domination before and after transformation gives both
+bounds. Integration thus costs $O(p^{-1/2})$ including the
+prefactor. For principal $\psi$ the cost is $O(1)$, but
+\[
+ \frac1J\sum_{j=1}^{J-1}\PP_\theta(\theta^j=1)
+ \le\frac1{JN}\sum_{j=1}^{J-1}(j,N)
+ \le\frac{\tau(N)}N
+\]
+for either distribution. This proves the theorem.
+\end{proof}
+
+This isolates the obstruction at a single index. For instance,
+at $J=2$ the second term already has the stated asymptotic in
+the prime mean. Bounding the first term to leading order still
+requires the original moment estimate.
+
 \begingroup\small
 \begin{thebibliography}{9}
 \bibitem{C} F. Slaughter, \emph{Collisions of Fermat quotients},

@@ -4,8 +4,8 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 """
 from collections import Counter
 from fractions import Fraction
-from math import gcd
-from verify_twists import e
+from math import erfc, exp, gcd, log, pi, sqrt
+from verify_twists import EULER, e, exponents
 from verify_switch import divisors
 
 
@@ -75,6 +75,27 @@ def check_converse():
     return tests
 
 
+def check_constant():
+    diagonals = transforms = 0
+    for p in (5, 7, 11, 17, 23, 31, 37, 43, 61, 97, 1093, 3511, 10007):
+        main = 2*log(p)+EULER-log(8*pi)
+        diagonal = 2*sum(erfc(sqrt(2*pi)*n/p)/n for n in range(1, 5*p) if n % p)
+        assert abs(p*(diagonal-main)) < 3
+        diagonals += 1
+        if p > 100:
+            continue
+        ind = exponents(p)
+        for a in range(2, p-1, 2):
+            def theta(y):
+                return sum(e((ind[n % p]*a % (p-1))/(p-1))*exp(-(n*y)**2)
+                           for n in range(1, 1+int(10/y)) if n % p)
+            for t in (0.32, 0.8, 1.3, 3.7):
+                y = t*sqrt(pi/p)
+                assert abs(abs(theta(y))-abs(theta(pi/(p*y)))/t) < 1e-11
+                transforms += 1
+    return diagonals, transforms
+
+
 if __name__ == '__main__':
     assert __debug__
     print("Root distributions, Ramanujan bounds and signed means", check_roots())
@@ -82,4 +103,7 @@ if __name__ == '__main__':
     print("Inner and outer intervals with exact weights", padded)
     print("Smoothed Fourier multipliers and envelopes", multipliers)
     print("Converse by subtraction with rational weights", check_converse())
+    diagonals, transforms = check_constant()
+    print("Diagonal constant checks", diagonals)
+    print("Nonprincipal even theta transformations modulo p", transforms)
     print("All finite assertions passed.")
