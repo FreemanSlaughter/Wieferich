@@ -6,7 +6,8 @@ These research drafts give proposed upper bounds on the relative upper density o
 
 | Base | Upper bound | Document |
 | --- | --- | --- |
-| 2 | **0.6632321441158** | [Nonsymmetric determinants](output/pdf/extension.pdf) · [Collected proofs](output/pdf/base2-collection.pdf) |
+| 2 | **0.6632319065888** | [Reflected classes](output/pdf/reflected.pdf) · [Certificate](output/verification-reflected.txt) |
+| 2 | 0.6632321441158 | [Nonsymmetric determinants](output/pdf/extension.pdf) · [Collected proofs](output/pdf/base2-collection.pdf) |
 | 2 | 0.663232301874 | [Short note](output/pdf/base2.pdf) |
 | 2 | 0.663232301768 | [Short note and supplement](output/pdf/base2-with-supplement.pdf) |
 | 3 | 0.9346509 | [Base-3 note](output/pdf/base3.pdf) |
@@ -57,7 +58,11 @@ See the [base-5 and varying-base notes](BASE5.md) for the results, verification 
 
 ## New base-2 results
 
-Start with the [collected proofs](output/pdf/base2-collection.pdf). The first four notes contain the new arguments and the last two supply the earlier results used in the first note.
+[Reflected classes in unequal Bachmann determinants](output/pdf/reflected.pdf) gives proposed upper bounds of **0.6632319065888** for upper relative density and **0.5254172012486** for the weighted upper density. Ogarko v2 gives 0.663232425 and 0.5254173511 respectively. The new argument counts additional null vectors and extends the second division to unequal sets of offsets. Section 4 constructs a model set of primes with upper relative density greater than 0.6632319065652 satisfying the eight new numerical inequalities at all scales.
+
+Run `python3 verify_reflected.py`, `python3 verify_reflected.py --short` and `python3 reflected_barrier.py` for the [exact checks](output/verification-reflected.txt). The second command gives the alternative bound 0.6632319302809 without the second section of the new note.
+
+For the earlier work, start with the [collected proofs](output/pdf/base2-collection.pdf). The first four notes contain the new arguments and the last two supply the earlier results used in the first note.
 
 - [Nonsymmetric determinants](output/pdf/extension.pdf) improves the proposed upper bound from 0.663232301768 to 0.6632321441158. The corresponding logarithmically weighted upper bound is 0.5254173108553. An additional contribution at the prime two and estimates at odd primes allow unequal cutoffs for all eight profiles.
 - [Limits of the inequalities](output/pdf/barrier.pdf) gives a model set with upper relative density exceeding 0.663232144102 that satisfies all eight numerical inequalities at every scale. A second set exceeds 0.66313 with the integral costs throughout the parameter ranges of Theorem 1. These sets show why combining those estimates alone cannot prove density zero. They give no lower bound on the density of Wieferich primes.
@@ -107,7 +112,7 @@ Each note is self-contained as a TeX source. The collection includes previously 
 
 ```
 mkdir -p output/pdf
-for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing extension barrier product partitions
+for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing reflected extension barrier product partitions
 do
     latexmk -pdf -outdir=output/pdf "$note.tex"
 done

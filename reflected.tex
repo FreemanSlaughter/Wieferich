@@ -1,0 +1,449 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Reflected classes in unequal Bachmann determinants},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Reflected classes in unequal\\[4pt] Bachmann determinants}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+At small odd primes we use separate symmetric sets of offsets on the
+row and column sides of the determinant. Reversal gives extra null
+vectors, including on classes with equally many rows and columns
+whose offsets differ. A rectangular form of the second division
+allows a longer range of odd centers. Combining these estimates with the previous
+eight profiles improves the upper relative density bound for
+base-two Wieferich primes.
+\end{abstract}
+
+Let $\W$ be the set of odd primes $p$ with $p^2\mid 2^{p-1}-1$.
+Ogarko \cite[Theorems 1.1 and 1.2]{O} gives the upper bounds
+$0.663232425$ and $0.5254173511$ for the two quantities below.
+Our earlier estimates \cite{E} gave $0.6632321441158$ and
+$0.5254173108553$.
+\begin{theorem}
+\begin{align*}
+ \limsup_{X\to\infty}\frac{\#(\W\cap[1,X])}{\pi(X)}
+ &<0.6632319065888,\\
+ \limsup_{X\to\infty}\frac1{\log X}
+ \sum_{\substack{p\le X\\p\in\W}}\frac{\log p}{p}
+ &<0.5254172012486.
+\end{align*}
+\end{theorem}
+
+\section{The local calculation}
+Use the notation and estimates of \cite{E} with
+$.080\le d\le .082$ or $.436\le d\le .445$, and $0<h\le.004$,
+all rational. Let $\alpha=1+d$, $\beta=1-d$, and take $n$
+such that $\alpha n,\beta n,hn$ are even integers.
+The row and column indices of the symmetric kernel of
+\cite[Section 2.2]{O} are restricted to even and odd indices up
+to $n$ times the respective cutoffs
+\[
+ (a_R,b_R)=(\alpha-h,\beta+h),\qquad
+ (a_C,b_C)=(\alpha+h,\beta-h).
+\]
+Write $L$ for the resulting matrix after the row and least common
+multiple scalings of \cite{E}.
+
+We use a slightly wider range of $h$ than the stated $1/400$ in
+\cite{E}. To check this change, the interpolation conditions
+$h<d$ and $2h<\beta-h$ hold. For the smaller values of $d$,
+$d+h<1/7$, $\alpha+h<12/11$, and
+$2(d+h)<(\beta-h)/2$. For the larger values,
+$\beta+h<2(\alpha+h)/3$, $2(\beta-h)>12/11$ and
+$\alpha+h<16/11$. Thus for $t>12/11$ in this latter case
+$\alpha+h<4t/3$, $\beta+h<2t/3$, and
+$\alpha+h-t<t/3$. The triangles at $2\beta$ and $2\alpha$
+remain inside $(12/11,\alpha+h)$ and $(12/5,12d)$ respectively.
+These are the size and transition checks in \cite{E}.
+The arguments at two and for the small-prime divisions use only
+the ordering and separation of the cutoffs and the boundedness
+of offsets for fixed $h$. In particular replacing the lower limit
+$h/8$ by $h/16$ still leaves a bounded number of offsets.
+
+\smalltitle{Offsets at zero.}
+We supplement the lower bound of \cite[Section 3]{E} when
+$h/16\le t=p/n\le 6h$. Throughout, $p$ is prime and $n$ is
+sufficiently large. Endpoints at a finite set of breakpoints of the
+profiles may be omitted at a cost $o(n^2)$ in the weighted sum.
+All local counting errors below are $O_h(1)$.
+
+For $\epsilon=0,1$ and $D=R,C$ write
+$L_{D,0}=a_D$, $L_{D,1}=b_D$ and extend the second subscript
+periodically modulo two. Set
+\[
+ I_D=I_{D,\epsilon}=\{i\in\Z: |i|t<L_{D,i+\epsilon}\}.
+\]
+Each set is symmetric and contains zero. With $\{x\}_M=x-M\lfloor x/M\rfloor$ put
+\begin{align*}
+ s_D&=\{L_{D,\epsilon}\}_{2t},&
+ v_D&=\{L_{D,1-\epsilon}+t\}_{2t},\\
+ j_D&=\left\lfloor\frac{L_{D,\epsilon}}{2t}\right\rfloor+
+       \left\lfloor\frac{L_{D,1-\epsilon}+t}{2t}\right\rfloor,&
+ \Delta&=j_R-j_C.
+\end{align*}
+Then $|I_D|=2j_D+1$ away from the breakpoints, and
+$|\Delta|\le1$ since the two numerators in the floors have
+sum $2+t$ on either side. Put $b_0^*=1/3$, $b_1^*=1/2$ and
+\begin{align*}
+ x_R&=\min(b_\epsilon^* t,s_R,v_R,2t-s_C,2t-v_C),\\
+ x_C&=\min(b_\epsilon^* t,s_C,v_C,2t-s_R,2t-v_R),\\
+ r_\epsilon&=(1+\Delta)x_R,\qquad c_\epsilon=(1-\Delta)x_C .
+\end{align*}
+
+For $0<a<p/2$ of parity $\epsilon$, all positive integers of
+square $a^2\bmod p$ are uniquely of the form $|a+ip|$.
+If $a<n x_R$, the row offsets at $a$ contain $I_R$ and
+the column offsets are contained in $I_C$. Indeed $s_R,v_R$
+are the downward distances from the row cutoffs to the last
+allowed multiples of $t$ of the corresponding parity, while
+$2t-s_C,2t-v_C$ are the upward distances to the next multiples
+for the columns. The analogous statement holds with $R,C$
+interchanged when $a<n x_C$. In particular both actual offset
+sets are exactly $I_R,I_C$ when both conditions hold.
+
+\smalltitle{The two lower bounds.}
+Let $\mathcal B$ be the unequal-class contribution of
+\cite[Section 3]{E}. Define
+\begin{align*}
+ \mathcal S&=\mathcal B+\tfrac12\sum_{\epsilon=0,1}
+                   \min(r_\epsilon,c_\epsilon),\\
+ \mathcal T&=\tfrac12\big(\max(r_0,c_1)+\max(r_1,c_0)\big).
+\end{align*}
+We claim that
+\begin{equation}\label{local}
+ v_p(\det L)\ge n\max(\mathcal S,\mathcal T)-O_h(1).
+\end{equation}
+
+Work with the local integral matrix $U$ of \cite[Section 3]{E},
+which differs from $L$ by unit scalings. On nonzero square classes
+it is $p^2$ times the symmetric kernel. Its reduction is supported
+on pairs in the same square class. On the virtual rectangle
+$I_R\times I_C$, the leading matrix is $H/(2a)$, with
+\[
+ H_{ij}=(u_i-u_j)/(j-i)\quad(i\ne j),\qquad H_{ii}=w_i .
+\]
+Here $u_i=\rho_1(|a+ip|)$ and
+$w_i=\operatorname{sgn}(a+ip)\rho_2(|a+ip|)$ as in
+\cite[Proposition 6.2]{O}. On the range $a<b_\epsilon^*p$ these
+are independent of $a$ for the chosen parity, with $u$ even
+and $w$ odd in $i$. Indeed the same entrywise formulas apply to
+the union of the two virtual sets. The offsets are bounded in terms
+of $h$, and $p^2$ exceeds all the boundary cutoffs.
+
+Simultaneous reversal of the two sets sends $H$ to $-H$.
+Consequently its left symmetric kernel has dimension at least
+$(j_R+1)-j_C=1+\Delta$, and the right symmetric kernel has
+dimension at least $1-\Delta$. Here symmetry means invariance
+under reversal. If $\Delta=0$ and $a<n\min(x_R,x_C)$, this
+gives a rank loss of at least one in an equal-size class. These
+losses are disjoint from the losses of unequal sizes counted in
+$\mathcal B$. All centers used are below $p/2$ and the two
+parities therefore give distinct square classes. Counting at
+spacing two proves the bound with $\mathcal S$, since the
+minimum of the two weighted widths vanishes when $|\Delta|=1$.
+
+For $\mathcal T$, select one term from each maximum. For each
+chosen row term take $1+\Delta$ independent symmetric left kernel
+vectors modulo $p$, lift symmetrically and copy them on $I_R$
+at every $a<n x_R$ of the chosen parity. Extend by zero. Use the
+corresponding construction on columns with $1-\Delta$ vectors.
+The offset inclusions give the kernel conditions against the
+whole opposite lattice modulo $p$. The vectors are independent
+on each side by disjointness of the classes.
+
+If selections occur on both sides with positive contributions,
+they have the same parity and $\Delta=0$. For a selected left
+vector $z$ and right vector $z'$ at distinct centers $a,b$,
+their pairing modulo $p^2$ is
+\[
+ \frac{p}{b^2-a^2}\sum_{i,j}z_i(u_i-u_j)z'_j .
+\]
+The sum vanishes modulo $p$ by the rectangular displacement identity
+\[
+ (u_i-u_j)_{ij}
+   = H\operatorname{diag}(j)-\operatorname{diag}(i)H .
+\]
+For the same center multiply the coordinates on either side by
+$1+ip/(2a)$ as in \cite[(6.5)]{O}. The transformed rectangle
+times $2a$ is $H+pG$ modulo $p^2$, with $G$ negated modulo $p$
+under simultaneous reversal. Thus the pairing of the symmetric
+lifts vanishes modulo $p^2$. Undoing the multipliers does not
+change the pairing modulo $p^2$, by the two kernel conditions.
+One may now complete to bases and divide all selected rows and
+columns by $p$, proving the bound with $\mathcal T$ and hence
+\eqref{local}.
+
+\smalltitle{A mixed selection.}
+Write $\Delta_\epsilon$ for $\Delta$ at parity $\epsilon$.
+If exactly one parity $b$ has $\Delta_b=0$, set $e=1-b$ and
+\[
+ \mathcal U=\tfrac12(r_b+c_b)+\tfrac14(r_e+c_e).
+\]
+In all other cases put $\mathcal U=0$. We have the additional
+bound $v_p(\det L)\ge n\mathcal U-O_h(1)$.
+
+Indeed take the row and column families of parity $b$ simultaneously,
+one common left and one common right kernel vector copied at their
+respective centers. Their mutual pairings vanish modulo $p^2$ by
+the rectangular displacement and reversal arguments just given.
+For parity $e$ the side with more virtual offsets has a symmetric
+kernel of dimension at least two. Write $z$ for the common vector
+of parity $b$ on the opposite side, and take a nonzero vector $z^*$
+in that symmetric kernel of parity $e$ satisfying
+\[
+  \left(\sum_i u_i^{(e)}z_i^*\right)\left(\sum_j z_j\right)
+  -\left(\sum_i z_i^*\right)\left(\sum_j u_j^{(b)}z_j\right)
+   =0 \pmod p.
+\]
+Here $u^{(e)},u^{(b)}$ denote the respective parity data.
+This is at most one linear constraint. Copy $z^*$ at every
+selected center of parity $e$ on the larger side, using the same
+offset inclusions as above. All these classes are disjoint from
+the classes of parity $b$, so the displayed congruence kills
+every additional cross-pairing modulo $p^2$ by the distinct-center
+formula, with the sign reversed if necessary. These independent
+families may therefore all be divided. Since $r_e+c_e$ is twice
+the selected width of parity $e$, counting centers gives the claim.
+
+\section{Lengthening the odd families}
+Let $\widetilde{\mathcal T},\widetilde{\mathcal U}$ denote
+$\mathcal T,\mathcal U$ with the odd cap $b_1^*$ increased
+from $1/2$ to $2/3$ in the definitions of $x_R,x_C$.
+We keep $\mathcal S$ unchanged. We claim
+\[
+  v_p(\det L)\ge n\max(\widetilde{\mathcal T},
+                       \widetilde{\mathcal U})-O_h(1).
+\]
+Only the case $\Delta_1=0$ needs consideration. Indeed
+$2t\Delta_1=s_C+v_C-s_R-v_R$ at odd parity.
+With the new cap, $x_R>t/2$ implies $s_R+v_R>t$ and
+$s_C+v_C<3t$, so $\Delta_1<1$. Hence a positive row
+contribution can increase only if $\Delta_1=0$, and similarly
+for columns. We verify the rectangular version of
+\cite[Proposition 6.3]{O} needed in that case.
+
+For odd parity use the refined $u_i,w_i$ of \cite[(6.8)]{O}
+on both sets of offsets, unchanged modulo $p$ from the first
+division data, and choose symmetric vectors in the exact rational
+kernels of the resulting rectangle $H$. The dimension bounds hold
+over the rationals. Independent reductions can be obtained by taking
+a basis of the locally integral solutions, a direct summand since
+the defining equations are linear over the rationals. In a mixed
+selection use the displayed linear constraint over the rationals
+with these refined values on the odd side, choosing the balanced
+vector first. This still leaves a primitive solution on the larger
+side of the unbalanced parity.
+
+On each selected odd side $D$ with $nx_D>p/2$, take all first
+divisions below $p/2$. Let $O,E$
+be the odd and even positive centers below $p/2$, and put
+\[
+ P_D=\{c\in E:c>p/3,\ p-c<n x_D\},\qquad
+ T_D=O\cup\{p-c:c\in P_D\}.
+\]
+The offset inclusions hold also at the added centers, by the
+same distances to the cutoffs. For each chosen vector $z_D$
+take the second vectors $Y_D$ of \cite[Lemma 6.6]{O} on $T_D$
+using the shifts $I_D$. Explicitly take residues $r_a$ for $a\in O$ with
+$F_0(s)=\sum_{a\in O}r_a/(s-a^2)$ satisfying
+$F_0(c^2)\equiv0\pmod p$ for $c\in(E\setminus P_D)\cup\{0\}$.
+Lift the residues and put $r_a=paF_0(a^2)$ on $T_D\setminus O$.
+Define
+\[
+ f(v)=\sum_{a\in T_D}\frac{2vr_a}{v^2-a^2},\qquad
+ h_a=\operatorname{reg}_{v=a}f(v),\qquad
+ Y_{D,ai}=z_{D,i}(r_a+iph_a),
+\]
+where $\operatorname{reg}$ means the constant Laurent coefficient.
+We adjoin $Y_D/p^2$ on this side for each lifted basis vector.
+These give at least $|O|-|E|+|P_D|-1=(nx_D-p/2)/2-O(1)$
+independent second divisions per vector. Indeed in the first
+enlarged lattice the coefficients on the first divided vectors
+reduce to the chosen independent residue solutions. Added
+centers are disjoint from the even centers below $p/3$.
+
+Here are details of the pairing checks. Write $S$ for the
+unscaled kernel. As in \cite{O}, $O_p(p^k)$ denotes an element of
+$p^k\Z_{(p)}$, entrywise for vectors or matrices. Steps 1 and 2 of \cite[Lemma 6.6]{O} apply
+entrywise with different shift sets on the two sides. For instance
+if $z_C$ is on the right, then
+$\sum_j H_{ij}jz_{C,j}=m_Cu_i-q_C$ for every row shift,
+where $m_D=\sum_i z_{D,i}$ and $q_D=\sum_i u_i z_{D,i}$.
+Thus $S Y_C=O_p(1)$ on the virtual row sets over $T_C$,
+and the pairing with a first odd vector on the left is $O_p(p)$
+by the same reversal. Elsewhere $SY_C=O_p(1)$ follows from the
+imposed zeros exactly as in \cite[Proposition 6.3]{O}. The
+transpose statement holds too. In a mixed selection, the opposite
+first even vectors are supported below $p/3$ in the center
+variable. Their pairing with $Y_D$ is $O_p(p)$ by the argument
+of \cite[Section 3]{E}. The linear constraint cancels the pole
+term, reversal cancels the linear shift corrections, the imposed
+zero cancels the remaining constant term, and the simple pole
+parameters have distinct squares from these even centers.
+
+It remains to show $Y_R^{\mathsf T} S Y_C=O_p(p^2)$ if
+both sides use second divisions. Work first on the common center
+set $T_R\cup T_C$, imposing zeros only off that union. The
+interpolating kernel of Step 1 gives $O_p(p^2)$ by the same
+pole evaluations on each side separately. For the shift kernel
+of Steps 2--3 we have
+\[
+ D_R=\sum_i i^2z_{R,i}(m_Cu_i-q_C)
+     =\sum_j j^2z_{C,j}(m_Ru_j-q_R)=D_C.
+\]
+In fact the two sides are the contractions of $i^2jH_{ij}$
+and $ij^2H_{ij}$ against $z_{R,i}z_{C,j}$. Their difference
+vanishes by the displacement identity and symmetry of the vectors.
+Thus in the within-class cubic expansion of Step 3 the pure
+cubes still vanish, and the mixed monomials both contract to
+$D_R$. Between classes the quadratic monomials $i^2,ij,j^2$
+against $u_i-u_j$ contract to $D_R,0,-D_R$ respectively.
+For the lower powers, terms of even degree in the within-class
+expansion vanish by reversal, and terms of degree one by the
+two kernel identities. Between classes the constant contraction
+vanishes by the displacement identity and the linear terms by
+reversal. Consequently
+the coefficient of $p$ is the same symmetric bilinear expression
+in the two residue solutions as in that lemma, multiplied by the
+common moment. Indeed the contractions are exactly those of the
+three-shift model there multiplied by $D_R/2$, so the vanishing
+modulo $p$ follows by polarization of that model's Step 4.
+Returning to $T_D$ individually changes each vector by $O_p(p^2)$
+since at each missing added center $F_0$ vanishes modulo $p$
+on that side, giving $r_a=O_p(p^2)$ and $h_a=O_p(p)$.
+This preserves the estimate since the first pairing checks on
+the union give $S Y_C,Y_R^{\mathsf T} S=O_p(1)$ and
+$S=O_p(p^{-2})$. Hence all second divisions are legitimate,
+proving the extended caps.
+
+\section{The numerical certificate}
+Replace $\mathcal D(t)$ in the cost of \cite[Section 5]{E} by
+\[
+ \mathcal D^*(t)=
+ \begin{cases}
+ \max(\mathcal D(t),\mathcal S(t),\widetilde{\mathcal T}(t),\widetilde{\mathcal U}(t)),& h/16\le t\le6h,\\
+ \mathcal D(t),& 6h<t\le\alpha+h .
+ \end{cases}
+\]
+The modification is below both transition regions. All other
+terms in the cost and the additional Wieferich profiles stay
+unchanged. In the first row we vary both $d$ and $h$. The
+additional profile $\min(11t/12-1,t/3,1-t/12)_+$ is unchanged
+throughout this smaller range of $d$. Thus $808/9951$ serves
+only as its lookup key in \texttt{certificate.py}. Here are the
+resulting upper bounds.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$d$&$10^6h$&Upper bound on $10^{14}\mathcal R^*_{d,h}$\\
+\midrule
+0.080949&1356&235823616560401\\
+0.444375131262&3129&219000622955831\\
+0.436244529626&2923&220031563416757\\
+0.437155700616&2902&219916969579664\\
+0.436929727674&2914&219945411185987\\
+0.436980254422&2912&219939052988034\\
+0.436975889047&2912&219939602346734\\
+0.436977474282&2912&219939402854154\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion script \texttt{verify\_reflected.py} checks these
+bounds using rational arithmetic, integrating from $h/16$. Add $2\alpha,2\beta,6h$ to
+the numerators of the reciprocal grid of \cite[Section 5]{E}.
+The discontinuities of the floors on the new interval are covered
+by the numerators $\alpha\pm h,\beta\pm h$. All other changes
+of slope of $x_R,x_C$, or $\min(x_R,x_C)$ occur when two
+candidates agree. Comparison with $t/3$, $t/2$ or $2t/3$ uses multiples
+two or three of the same numerators. Comparing any two other
+candidates gives a signed sum or difference of those numerators,
+all covered by the augmented grid. Thus $\mathcal S$ and $\widetilde{\mathcal U}$ are affine
+on each open piece (the $\Delta_\epsilon$ are constant) and
+$\widetilde{\mathcal T}$ is convex there. The earlier
+$\mathcal D$ is convex on each piece by \cite{E}.
+Consequently the midpoint value of $\mathcal D^*$ times the
+interval length is a lower bound for its integral, even when
+an endpoint is a discontinuity. The implementation rounds any
+fractional units of the scaled widths down and rounds the area
+of each piece down in units of $10^{-24}$.
+
+Apply \cite[Section 5]{E} with these substituted costs. Using
+the same fifty triples and clipped integral of \cite{C} gives the
+first assertion, and multiplying the first cost by $385/1728$
+gives the second. This proves the theorem. \hfill$\square$
+
+For a separate check of Section 1, run the certificate with
+\texttt{--short}. Keeping the odd cap at $t/2$ in the new families
+and using the alternative parameter table in the script gives
+$0.6632319302809$ and $0.5254172109056$ respectively. This
+calculation does not depend on Section 2.
+
+\section{What the eight bounds permit}
+These eight numerical inequalities alone cannot prove density zero.
+In fact a set $A$ of primes exists with relative upper density above
+$0.6632319065652$ satisfying
+\[
+ \limsup_{n\to\infty}\frac1n\sum_{p\in A}P_d(p/n)\log p
+ \le R
+\]
+for each of the eight profiles and its corresponding table entry
+$R$ after division by $10^{14}$. This leaves a gap of less than
+$2.36\cdot 10^{-11}$ to our natural density bound. This model
+gives no lower bound for the density of $\W$.
+
+Use the construction of \emph{Limits of the unequal-cutoff
+inequalities}, Section 2. Let $V$ be the union of the 28 closed
+intervals in \texttt{reflected\_barrier.py}, taking their endpoints
+as given, without further shrinking. The script uses exact rational
+arithmetic to verify $|V|>0.6632319065652$ and
+$\max_{s>0}\int_{sV}P_d(t)\,dt<R$. It suffices to check the
+scales at which a scaled endpoint meets a profile knot and any
+interior maximum of each intervening quadratic piece.
+Take all primes in $\bigcup_{j\ge1}2^{j^2}V$ for $A$.
+The prime number theorem at the successive cutoffs $2^{j^2}$
+gives the claimed density bound. Since $\min V>0$, for large
+$n$ only one block can meet $[n,12n]$. The prime number theorem
+and partial summation on its intervals give the displayed
+inequality, with a uniform $o(1)$ error after division by $n$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\bibitem{C} F. Slaughter, \emph{Bounds and limitations for base-2 Wieferich primes},
+research draft.
+\bibitem{E} F. Slaughter, \emph{Nonsymmetric determinants and the density of
+base-2 Wieferich primes}, research draft.
+\end{thebibliography}
+\endgroup
+\end{document}
