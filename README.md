@@ -29,6 +29,19 @@ Taking complements gives the bounds below. For base 2 the [reflected determinant
 
 ## Weighted moments of Fermat quotient characters
 
+[Prime averages and the phase of a fixed base](output/pdf/phases.pdf) gives a test for **density zero at a single fixed base** $a$. For each prime $p$, let $F_{p,a}$ be the mean of the weighted second moment over the nonprincipal even twists with $\operatorname{Re}\psi(a)>0$. This selects approximately half the twists. If $W_a(X)$ counts Wieferich primes to base $a$, the draft obtains
+
+$$
+\frac{1}{\pi(X)\log X}\sum_{p\le X} F_{p,a}
+= 2+2C_a\frac{W_a(X)}{\pi(X)}+o(1),\qquad C_a>0.
+$$
+
+A sharp upper bound of $2+o(1)$ on the left is therefore equivalent to density zero for $a$. Theorem 2 bounds the mean error for phase arcs by $Q^{-9/20+o(1)}$. Theorem 4 improves the exponent from $1/4$ to $9/20$ for intervals of consecutive twists after separating the original moment. Its contribution remains exactly $\mathcal M_p/J$ for intervals of length $J$ starting at the principal character.
+
+Theorem 5 gives $\mathcal M_p\ll p^{1/4}(\log p)^{1/4}/\sqrt{K_{0.12}}$ for the **original untwisted family**, where $K_\alpha$ counts positive reduced fractions $u/v$ of height at most $p^\alpha$ with equal Fermat quotients. This raises the earlier height exponent from $0.001$ to $0.12$ and uses the full count. A logarithmic bound for the original prime mean remains open.
+
+Run `python3 verify_phases.py` for the [constants and finite Fourier checks](output/verification-phases.txt) and `python3 verify_square.py` for the [square class tests](output/verification-square.txt).
+
 [Multiplicative orders and twisted moments](output/pdf/orders.pdf) gives five results about the weighted moment.
 
 - **Theorem 4** gives the sharp mean $(2+o(1))\log p$ on every interval of consecutive twists of length at least $p^{1/4}(\log p)^{-3/4}\log\log p$ for most generators of the even character group modulo $p$. At a Wieferich prime for a fixed base the exponent $-3/4$ can be replaced by $-5/4$. The interval may start at the principal character. The theorem quantifies the loss from averaging and proves a converse. A sharp prime mean for any fixed interval length starting at the principal character would suffice for density zero.
@@ -140,7 +153,7 @@ Each note is self-contained as a TeX source. The collection includes previously 
 
 ```
 mkdir -p output/pdf
-for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing orders reflected extension barrier product partitions
+for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing orders phases reflected extension barrier product partitions
 do
     latexmk -pdf -outdir=output/pdf "$note.tex"
 done

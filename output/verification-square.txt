@@ -1,0 +1,5 @@
+Primes tested 20
+Square classes 325
+Extra roots within fixed squarefree parts 62
+Distinct products counted by prime 669
+All finite assertions passed.

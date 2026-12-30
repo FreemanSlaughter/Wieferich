@@ -1,0 +1,758 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Prime averages and the phase of a fixed base},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Prime averages and the phase of a fixed base}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\Large\bfseries Prime averages and the phase of a fixed base}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We relate the density of Wieferich primes for a fixed base $a$
+to a weighted second moment of Fermat quotient characters.
+Restricting the additional twists $\psi$ to $\Re\psi(a)>0$
+retains an explicit positive multiple of the Wieferich proportion.
+A sharp mean on this half of the twists is equivalent to density
+zero for $a$. Averaging over primes gives an error
+$Q^{-9/20+o(1)}$ for the distribution on arcs and improves
+the error exponent $1/4$ for intervals of consecutive twists.
+We also strengthen the pointwise estimate for the original
+moment using small fractions in the kernel. Its logarithmic
+upper bound and the density-zero problem remain open.
+\end{abstract}
+
+A count up to a finite cutoff cannot by itself establish density
+zero. Here we work on the entire sequence of intervals $(Q/2,Q]$.
+Averaging over all even twists suppresses the fixed-base
+contribution by character orthogonality. We show how to keep it
+by selecting twists according to the argument of $\psi(a)$.
+Theorems~\ref{phase-sectors} and~\ref{sample-prime} give two
+versions of this test. Formula~\eqref{halfmean} states the
+result directly in terms of the counting function up to $X$.
+
+\section{Recovering a fixed base from nonprincipal twists}
+
+Sections 1--3 use even, nonprincipal twists for the measurements.
+Let $R=\log p$, $R_Q=\log Q$, $L_p=\log R$, and let $\mathcal P_Q$
+be the primes in $(Q/2,Q]$. Write $\E_p^*$ for uniform expectation
+over nonprincipal even characters $\psi$ modulo $p$, with $p\ge5$, and $\PP_p^*$ for the corresponding probability.
+For $q_p(n)=(n^{p-1}-1)/p\bmod p$ and $p\nmid n$ put
+$\chi_{p,h}(n)=e(hq_p(n)/p)$, where $e(t)=\exp(2\pi it)$, and extend
+by zero on multiples of $p$. As in \cite[Section 5]{O}, put
+\[
+ f_p(\psi)=\frac{\mathcal M_{p,p-1}(\psi)}{2R}
+ =\frac1{2Rp}\sum_{h=1}^{p-1}
+ \frac{\int_{\mathbb R}|\Gamma(1/4+it/2)
+                  L(1/2+it,\chi_{p,h}\psi)|^2\,dt}
+      {\int_{\mathbb R}|\Gamma(1/4+it/2)|^2\,dt}.
+\]
+The original moment is $\mathcal M_p=2R f_p(1)$.
+A mean upper bound $(2+o(1))\log Q$ for $\mathcal M_p$ over
+$\mathcal P_Q$ would imply density zero for every fixed integer
+base $a\ge2$ by the positive contributions of $1,a,1/a$
+in the expansion below.
+For a positive reduced fraction $x=u/v$ with $p\nmid uv$ define
+$h(x)=\max(u,v)$, $r(x)=\sqrt{u^2+v^2}$ and
+$I_p(x)=\mathbf1_{q_p(u)=q_p(v)}$. Define the exact normalized weight
+\[
+ w_p(x)=\frac{\sqrt2}{Rr(x)}
+    \sum_{\substack{n\ge1\\p\nmid n}}
+       \frac{\operatorname{erfc}(\sqrt\pi\,nr(x)/p)}{n}.
+\]
+For convenience set $P_p=e^{\gamma/2}p/\sqrt{4\pi}$.
+
+\begin{theorem}\label{recover}
+For sufficiently large $p$ and $A=a/b\ne1$ positive and reduced, $H=\max(a,b)\le 2\sqrt p$,
+\[
+ \E_p^* \left[(f_p(\psi)-1)\overline{\psi(A)}\right]
+ = I_p(A)w_p(A)+O(H/p+p^{-3/4}).
+\]
+For all sufficiently large $p$, $w_p(A)\gg1/H$ uniformly in this
+range. In particular for each fixed $A$ the indicator $I_p(A)$ can
+be recovered for all large primes by dividing the real part of the
+expectation by $w_p(A)$ and rounding to the nearest integer.
+\end{theorem}
+
+\begin{proof}
+The theta calculation in \cite[Section 2, equation (9)]{O} at $d=p-1$
+gives the exact identity
+\begin{equation}\label{exact-recover}
+ f_p(\psi)=\sum_{x:I_p(x)=1}w_p(x)\psi(x)-B_p(\psi),\qquad
+ B_p(\psi)=\frac1{pRc_0}\int_{\sqrt\pi/p}^\infty
+     \left|\sum_{n\ge1}\psi(n)e^{-n^2y^2}\right|^2dy ,
+\end{equation}
+where $c_0=\int_0^\infty e^{-2t^2}\,dt$. The subtracted term is the
+imprimitive character added to complete the $h$ sum.
+The same Gaussian estimates give, with an absolute $c>0$,
+\[
+ w_p(x)\ll h(x)^{-1}\exp(-c h(x)^2/p^2),\qquad
+ w_p(x)=\frac{\sqrt2}{r(x)}
+          \frac{\log(P_p/r(x))}{R}+O(1/(pR))
+ \quad(r(x)\le p).
+\]
+For the second formula use the estimate for $w(t)$ in the proof of
+\cite[Theorem 1]{M}, observing that the omitted multiples of $p$
+in the series cost $O(1/p)$ before multiplication by $\sqrt2/(Rr)$.
+This proves the lower bound when $H\le2\sqrt p$.
+
+Let $\E_p$ include the principal character among all even characters.
+Then $\E_p B_p\ll1/p$. In fact orthogonality restricts the two
+arguments $m,n$ in the integral to $m\equiv\pm n\bmod p$.
+For $y\ge\sqrt\pi/p$ the sum of $\exp(-m^2y^2)$ in these two
+classes is $O(1+1/(py))=O(1)$. Summing over $n$ and integrating
+costs $O(R)$ before the prefactor, since the Gaussian sum is
+$O(1/y)$ up to one and decreases exponentially thereafter.
+Moreover $B_p(1)\ll1/R$ by the trivial Gaussian estimate.
+Positivity and \cite[Theorem 1]{P} now give
+\begin{equation}\label{sample-sup}
+ 0\le f_p(\psi)\le f_p(1)+B_p(1)\ll p^{1/4}.
+\end{equation}
+Passing between $\E_p$ and $\E_p^*$ therefore costs $O(p^{-3/4})$
+in any average of $f_p$ multiplied by a function of modulus at most one.
+
+For an arbitrary unit $z\bmod p$, orthogonality thus gives
+\begin{equation}\label{class-recover}
+ \E_p^*\big[f_p(\psi)\overline{\psi(z)}\big]
+ =\sum_{\substack{x:I_p(x)=1,\ h(x)\le p\\
+                   x\equiv\pm z\bmod p}}w_p(x)+O(p^{-3/4}).
+\end{equation}
+Indeed each sign determines a unique lift to the kernel modulo $p^2$,
+since reduction is bijective on that kernel. Two distinct reduced
+fractions of height at most $p$ cannot occupy the same lift since
+their cross determinant has absolute value in $(0,p^2)$.
+For height at most $T$ there are $O(1+T^2/p^2)$ fractions per lift
+by angular separation, since distinct primitive vectors in it have
+determinant of magnitude at least $p^2$. The Gaussian bound therefore
+makes the tail above $p$ of size $O(1/p)$ by dyadic summation.
+
+For $z=A$ any term other than $x=A$ in \eqref{class-recover} has
+$p\le |ub\pm va|\le2Hh(x)$ for the appropriate sign. Thus all
+such terms together cost $O(H/p)$. For sufficiently large $p$,
+$A\not\equiv\pm1\bmod p$, so subtracting the constant one from $f_p$
+in the expectation costs $O(1/p)$. This proves the assertion.
+\end{proof}
+
+\section{The phase of a fixed base over many primes}
+
+Fix an integer $a\ge2$ and write $\psi(a)=e(t_p(\psi))$ with
+$t_p(\psi)\in\mathbb R/\mathbb Z$. We restrict to $Q>2a$.
+For an arc $I$ of normalized length $|I|$ put
+\[
+ \mu_{p,a}(I)=\E_p^* [f_p(\psi)\mathbf1_{t_p(\psi)\in I}],
+ \qquad \nu_{p,a}(I)=\PP_p^*(t_p(\psi)\in I).
+\]
+Define a bounded continuous function on the circle by
+\[
+ G_{p,a}(t)=w_p(1)+2 I_p(a)\sum_{k\ge1}w_p(a^k)\cos(2\pi kt).
+\]
+The series converges uniformly since $w_p(a^k)\ll a^{-k}$.
+
+\begin{theorem}\label{phase-sectors}
+For fixed $a$,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ \sup_I\left(
+  \left|\mu_{p,a}(I)-\int_I G_{p,a}(t)\,dt\right|
+   +\left|\nu_{p,a}(I)-|I|\right|\right)
+ \le Q^{-9/20+o(1)}.
+\]
+In particular let $\delta_a(Q)$ be the proportion of primes in
+$\mathcal P_Q$ with $I_p(a)=1$, and set
+\[
+ c_k(a)=\frac{\sqrt2}{\sqrt{1+a^{2k}}},\qquad
+ C_a(I)=\frac{2}{|I|}\sum_{k\ge1}c_k(a)\int_I\cos(2\pi kt)\,dt .
+\]
+Uniformly for $|I|\ge Q^{-9/20+\epsilon}$, with fixed $\epsilon>0$,
+\[
+ \frac{\sum_{p\in\mathcal P_Q}\mu_{p,a}(I)}
+      {\sum_{p\in\mathcal P_Q}\nu_{p,a}(I)}
+   =1+C_a(I)\delta_a(Q)+O_{a,\epsilon}(1/R_Q).
+\]
+\end{theorem}
+
+For $I=(-1/4,1/4)$ the selection is $\Re\psi(a)>0$ and
+\[
+ C_a(I)=\frac4\pi\sum_{j\ge0}
+             \frac{(-1)^j c_{2j+1}(a)}{2j+1}>0
+\]
+by alternating decrease. For arcs centered at zero with $|I|\to0$, $C_a(I)\to2\sum_{k\ge1}c_k(a)>0$.
+Hence the upper bound $1+o(1)$ for either selected normalized
+mean is equivalent to density zero for this fixed base, using
+dyadic summation. The phase restrictions in
+these averages preserve the contribution from $a$.
+The estimate for the selected mean still contains $\delta_a(Q)$.
+
+\begin{proof}
+Write $\widehat\mu(k)=\int e(-kt)d\mu(t)$ and similarly for functions.
+At $k=0$, \eqref{class-recover} with $z=1$ gives
+$\widehat\mu_{p,a}(0)=w_p(1)+O(p^{-3/4})$, since a different
+fraction congruent to $\pm1$ has height at least $p/2$.
+At $1\le k\le\sqrt Q$ it gives the contribution
+$I_p(a)w_p(a^k)$ up to an error $O(p^{-3/4})$ and a sum over
+\begin{equation}\label{unwanted}
+ I_p(x)=1,\quad h(x)\le p,\quad x\ne a^k,\quad
+ x\equiv\pm a^k\bmod p.
+\end{equation}
+Indeed $I_p(a^k)=I_p(a)$ for $k<p$ and a term of height above $p$
+is $O(1/p)$. We show
+\begin{equation}\label{phase-cost}
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+  \sum_{1\le k\le\sqrt Q}\frac1k
+    \sum_{x\ {\rm in}\ \eqref{unwanted}} w_p(x)
+   \le Q^{-9/20+o(1)} .
+\end{equation}
+
+\smalltitle{Divisibility across primes.}
+Group $K/2<k\le K$ and $T/2<h(x)\le T$ in dyadic blocks, with
+$K\le\sqrt Q$ and $T\le Q$. Each pair $(k,x)$ with $x\ne a^k$
+can occur only at primes dividing the nonzero integer
+$u^2-a^{2k}v^2$. There are $O_a((K+\log(2T))/R_Q)$ such primes.
+There are $O(KT^2)$ choices of the pair and the weight including
+$1/k$ is $O(1/(KT))$. By the prime number theorem the mean cost
+of the block is therefore
+\begin{equation}\label{phase-first}
+ \ll_a T(K+\log(2T))/Q .
+\end{equation}
+
+\smalltitle{Products in the same block.}
+For fixed $p$, let $B_p(T,K)$ count the distinct fractions in the
+block, with each counted once regardless of $k$.
+For any fixed positive integer $j$,
+\begin{equation}\label{phase-packing}
+ B_p(T,K)^j\le Q^{o(1)} K(1+T^{2j}/p^2).
+\end{equation}
+Color primes at random with two colors, retaining fractions with
+numerator primes of one color and denominator primes of the other.
+The bound $2^{\omega(uv)}=Q^{o(1)}$ ensures a coloring retaining
+$B_p(T,K)Q^{-o(1)}$ fractions. Their $j$-fold products are reduced
+and have multiplicity $Q^{o(1)}$ by the fixed-order divisor bound
+applied to both coordinates. Each product belongs to the kernel
+and reduces modulo $p$ to $\pm a^s$ with $1\le s\le jK$, hence
+occupies one of $O_j(K)$ lifts modulo $p^2$. Apply determinant
+separation at height $T^j$ to prove \eqref{phase-packing}.
+
+Let $d_p$ be the order of $a$ modulo signs in $\mathbb F_p^\times$.
+Each fraction has at most $1+K/d_p$ indices in the block.
+For $d\le K$ at most $O_a(d/R_Q)$ primes have $d_p=d$, since
+they divide $a^{2d}-1$. Thus
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+           (1+K/d_p)\ll_a 1+K^2/Q\ll_a1 .
+\]
+Using the uniform bound \eqref{phase-packing} and averaging this
+multiplicity gives the second cost estimate
+\begin{equation}\label{phase-second}
+ Q^{o(1)} K^{-1+1/j}T^{-1}\max(1,T^2/Q^{2/j})
+\end{equation}
+as an upper bound for the same block.
+
+\smalltitle{Optimizing the exponents.}
+Put $K=Q^\kappa$, $T=Q^t$. Apart from $o(1)$, the logarithm to
+base $Q$ of the cost is at most $t+\kappa-1$ by \eqref{phase-first}.
+Let $j$ be the largest integer up to five satisfying $jt\le1$.
+By \eqref{phase-second} a second upper bound is
+$-t-(1-1/j)\kappa$. If $\kappa\le j/10$, their average is
+$-1/2+\kappa/(2j)\le-9/20$. Otherwise $j<5$ and $(j+1)t>1$.
+Use \eqref{phase-second} also at $j+1$ and average the two product
+bounds to get
+\[
+ -\frac1{j+1}-\left(1-\frac1{2j}-\frac1{2(j+1)}\right)\kappa
+ \le -\frac{2j^2+19}{20(j+1)}\le-\frac9{20}.
+\]
+The last inequality is $(2j-5)(j-2)\ge0$ for integer $j$.
+This proves \eqref{phase-cost} on summing $O(R_Q^2)$ blocks.
+The unweighted measure $\nu_{p,a}$ has coefficients for $k>0$
+bounded in absolute value by $\mathbf1_{d_p\mid k}+O(1/p)$
+by orthogonality. Their mean is $\ll_a k/Q$ since the primes
+in question divide $a^{2k}-1$, which is more than sufficient.
+
+\smalltitle{Passing to arcs.}
+The approximation below only uses boundedness of $G_{p,a}$. Put $D=Q^{-9/20}$ and
+$n=\lfloor\sqrt Q/10\rfloor$. Normalize
+$|\sum_{j=0}^{n-1}e(jt)|^{20}$ to have integral one, calling the
+result $F$. Its degree is at most $\sqrt Q$. Its mass outside
+$\|t\|\le D$ is $O((nD)^{-19})$, by the geometric sum estimate and
+the lower bound $\gg n^{19}$ for the normalizing integral obtained
+on $\|t\|\le1/(10n)$.
+Enlarge and contract $I$ by $D$ at each end, allowing full or
+empty arcs. Convolving these two indicators with $F$ and adding
+or subtracting the tail mass gives upper and lower polynomials
+for $\mathbf1_I$. Their nonconstant coefficients are $O(1/|k|)$
+and their $L^1$ distances from $\mathbf1_I$ are $O(D)$ by integration.
+Integrate the inequalities against the positive measure $\mu_{p,a}$,
+and compare each polynomial integral to that against $G_{p,a}$ by
+the coefficients just estimated. The error from replacing the
+polynomial by $\mathbf1_I$ against $G_{p,a}$ is $O(D)$ by boundedness.
+The same proof applies to $\nu_{p,a}$ against one. This gives the
+first assertion uniformly over arcs.
+
+Finally the weight estimates give uniformly in $t$
+\[
+ G_{p,a}(t)=1+2 I_p(a)\sum_{k\ge1}c_k(a)\cos(2\pi kt)+O_a(1/R).
+\]
+Indeed for $a^k\le p/2$ the error per coefficient is
+$O_a((k+1)a^{-k}/R+1/(pR))$, and both tails are $O_a(1/p)$.
+Dividing the prime means by $|I|$ makes their discrepancy errors
+$O(Q^{-\epsilon+o(1)})$. This proves the selected mean formula.
+\end{proof}
+
+\section{One nonprincipal twist per prime}
+
+Independent sampling across primes allows a single realization of
+the twists to test many rational bases at once.
+For positive reduced $A=a/b\ne1$ of height $H=\max(a,b)<Q/2$ put
+\[
+ \delta_A(Q)=\frac1{|\mathcal P_Q|}
+        \sum_{p\in\mathcal P_Q} I_p(A).
+\]
+
+\begin{theorem}\label{sample-prime}
+Choose $\psi_p$ independently with law $\PP_p^*$ for each prime
+$p\ge5$. With probability one, simultaneously for all sufficiently
+large integer $Q$ and all such $A$ of height $H\le\sqrt Q$,
+\[
+ \left|\frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+   \frac{(f_p(\psi_p)-1)\Re\psi_p(A)}{w_p(A)}
+       -\delta_A(Q)\right|
+ \ll \frac{H R_Q\sqrt{\log R_Q}}{\sqrt Q}+\frac{H^2}{Q}.
+\]
+In particular this error tends to zero uniformly for
+$H=o(\sqrt Q/(R_Q\sqrt{\log R_Q}))$.
+
+Alternatively, fix $a\ge2$ and choose independently for each large
+prime a uniform nonprincipal even twist conditioned on
+$\Re\psi_p(a)>0$. Then almost surely, for $I=(-1/4,1/4)$,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}f_p(\psi_p)
+ =1+C_a(I)\delta_a(Q)+O_a(1/R_Q)
+\]
+simultaneously for all sufficiently large integer $Q$.
+\end{theorem}
+
+\begin{proof}
+By \cite[Theorem 3]{O}, even after removing the principal twist,
+\[
+ \E_p^* |f_p(\psi)-1|^2\ll L_p.
+\]
+For the first assertion divide each summand by $H$. The resulting
+independent real variables have second moment $O(\log R_Q)$ by
+Theorem~\ref{recover}, and absolute value $O(Q^{1/4})$ by
+\eqref{sample-sup}. For $n_Q=|\mathcal P_Q|\asymp Q/R_Q$,
+Bernstein's inequality bounds the probability that the mean differs
+from its expectation by more than $s$ by
+\[
+ 2\exp\left(-\frac{c n_Q s^2}{\log R_Q+Q^{1/4}s}\right)
+\]
+for an absolute $c>0$. Taking
+$s=C R_Q\sqrt{\log R_Q}/\sqrt Q$ with $C$ sufficiently large gives
+probability $O(Q^{-5})$. A union bound over at most $Q$ choices
+of $A$ and the first Borel--Cantelli lemma prove the simultaneous
+claim about fluctuations, after restoring the factor $H$.
+No independence between overlapping prime intervals is needed.
+By Theorem~\ref{recover} the bias before division by $H$ is
+$O(H^2/Q+HQ^{-3/4})$, giving the stated result.
+
+For the conditional assertion, $p\mid a^{2d_p}-1$ implies
+$d_p\gg_a R$. Over all even twists $\psi(a)$ is uniform among
+the $d_p$th roots of unity. Thus
+$\nu_{p,a}(I)=1/2+O_a(1/R)$ even after excluding the principal
+character. In particular conditioning costs at most a factor of
+three in the second moment for large $p$. The same Bernstein and
+Borel--Cantelli argument shows that the sampled mean differs from
+the mean of $\mu_{p,a}(I)/\nu_{p,a}(I)$ by $O(s)$ almost surely.
+Since $\mu_{p,a}(I)\le\E_p^* f_p\ll1$ by \eqref{class-recover}
+at $z=1$, that mean differs from
+$\sum_p\mu_{p,a}(I)/\sum_p\nu_{p,a}(I)$ by $O_a(1/R_Q)$, with
+both sums over $\mathcal P_Q$. Theorem~\ref{phase-sectors}
+finishes the proof.
+\end{proof}
+
+For the conditional sample, an upper bound $1+o(1)$ on the left
+would imply density zero for this fixed base. Sampling controls the
+difference from the expectation. It does not bound that expectation
+sharply or establish density zero.
+
+\smalltitle{Removing the logarithmic bias.}
+For the conditional sample let
+\[
+ b_{p,a}=\frac4\pi\sum_{j\ge0}
+          \frac{(-1)^j w_p(a^{2j+1})}{2j+1}.
+\]
+Then $b_{p,a}=C_a(I)+O_a(1/R)\gg_a1$ for large $p$. Almost surely
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+       \frac{f_p(\psi_p)-w_p(1)}{b_{p,a}}
+ =\delta_a(Q)+O_a(Q^{-9/20+o(1)}).
+\]
+Indeed the conditional expectation of $f_p$ differs from
+$2\int_I G_{p,a}(t)\,dt=w_p(1)+I_p(a)b_{p,a}$ by at most a
+constant times the arc discrepancy in Theorem~\ref{phase-sectors},
+since $\nu_{p,a}(I)\ge1/3$. Divide by $b_{p,a}$ after centering.
+The prime mean of the discrepancy gives the stated error and
+the same Bernstein estimate as above gives a smaller fluctuation.
+
+\smalltitle{Sampling with moment weights.}
+Alternatively choose $\psi_p$ independently with probabilities
+proportional to $f_p(\psi)$ on the nonprincipal even characters.
+The denominator is positive for all large $p$ by
+\eqref{class-recover} at $z=1$. Then almost surely, uniformly
+in the same range $H\le\sqrt Q$,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+       \frac{w_p(1)}{w_p(A)}\Re\psi_p(A)
+ =\delta_A(Q)+O(H R_Q/\sqrt Q+H^2/Q).
+\]
+Indeed the expectation of $\Re\psi_p(A)$ is
+$I_p(A)w_p(A)/w_p(1)+O(H/p+p^{-3/4})$ by
+\eqref{class-recover} and Theorem~\ref{recover}.
+The summands divided by $H$ are absolutely bounded.
+Hoeffding's inequality at threshold $C R_Q/\sqrt Q$, followed
+by the same union bound and summation over $Q$, proves the claim.
+Constructing this distribution can require evaluating the entire
+twisted family. Neither sampling theorem supplies an efficient
+substitute for testing a particular congruence directly.
+
+\subsection*{Explicit bounds for the half-circle}
+Let $F_{p,a}$ denote the conditional mean of
+$\mathcal M_{p,p-1}(\psi)$ given $\Re\psi(a)>0$ under $\PP_p^*$.
+Omit finitely many small primes where the definition might fail.
+Write $\pi(X)$ for the prime counting function and $W_a(X)$ for
+the count of odd primes $p\le X$, $p\nmid a$, with $I_p(a)=1$.
+For $I=(-1/4,1/4)$,
+\begin{equation}\label{halfmean}
+ \frac1{\pi(X)\log X}\sum_{p\le X}F_{p,a}
+ =2+2C_a(I)\frac{W_a(X)}{\pi(X)}+o_a(1).
+\end{equation}
+Indeed the arc discrepancy and the lower bound on $\nu_{p,a}(I)$
+show that the mean absolute difference between $F_{p,a}/(2R)$
+and $1+C_a(I) I_p(a)$ tends to zero on dyadic prime intervals.
+Dyadic summation gives this also up to $X$. Replacing
+$\log p/\log X$ by one on the bounded comparison term costs
+$o_a(1)$ by the prime number theorem.
+Since $C_a(I)>0$, an upper bound of $2+o(1)$ on the left for this
+one half-circle is necessary and sufficient for density zero
+at $a$.
+
+Inserting the proposed upper densities from \cite{R,T,V} gives
+the following bounds for the limsup on the left of \eqref{halfmean}.
+The last column uses the density bounds in those research drafts.
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+ a & C_a(I)\ \text{(rounded)} & \text{upper bound}\\ \hline
+ 2 &0.740384 & 2.982093\\
+ 3 &0.548569 & 3.025441\\
+ 5 &0.348444 & 2.676822
+ \end{array}
+\]
+The constants follow by alternating truncation of the series for
+$C_a(I)$. The accompanying script \texttt{verify\_phases.py}
+bounds square roots and $\pi$ by rationals. The estimate applies
+to the selected twists. It supplies no logarithmic upper bound
+for $\mathcal M_p$ alone.
+
+\section{A sharper mean error for intervals of twists}
+
+The same estimates improve the exponent $1/4$ in
+\cite[Theorem 5]{O} to $9/20$. They also recover an individual
+rational base from averages over generators, although those
+generators need not be orthogonal as a family.
+
+Let $\theta$ be uniform over the generators of the even character
+group modulo $p$, or uniform over the whole group. For $A>0$
+rational of height at most $\sqrt Q$, including $A=1$, put
+\[
+ T_{p,J}(A)=\E_\theta\frac1J\sum_{j=1}^{J}
+        f_p(\theta^j)\overline{\theta^j(A)}.
+\]
+\begin{theorem}\label{prog}
+For either choice of distribution, uniformly in $A$,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+   \sup_{J\ge1}\left|T_{p,J}(A)-I_p(A)w_p(A)\right|
+      \le Q^{-9/20+o(1)}.
+\]
+In particular, writing $D_p=2\log p+\gamma-\log(8\pi)$ and
+$\mathcal M_p=2R f_p(1)$, we have
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}\sup_{J\ge1}
+ \left|\E_\theta \frac1J\sum_{j=0}^{J-1}
+ \mathcal M_{p,p-1}(\theta^j)-\frac{\mathcal M_p}J
+ -\left(1-\frac1J\right)D_p\right|
+ \le Q^{-9/20+o(1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+In \eqref{exact-recover}, the term $x=A$ is the stated main term.
+For other $x$ let $m$ be the order of $x/A$ in
+$\Fp^\times/\{\pm1\}$. It divides $N=(p-1)/2$.
+Averaging the phase over the step and the indices $1\le j\le J$
+gives absolute value at most $\tau(m)/\varphi(m)$.
+Indeed for a generator the expectation at $j$ is a Ramanujan sum
+divided by $\varphi(m)$, with absolute value at most
+$(j,m)/\varphi(m)$. For unrestricted steps it is
+$\mathbf1_{m\mid j}$, and $\sum_{j\le J}(j,m)\le J\tau(m)$.
+These estimates include $m=1$.
+
+At each $m$ the permitted residues of $x$ lie in the translate
+by $A$ of the subgroup of order $2m$ modulo $p$. Each residue
+has just one lift to the kernel, so the contribution of $h(x)>p$
+is $O(p^{-1+o(1)})$ after summing over $m\mid N$, by the tail
+estimate in \eqref{class-recover}. For the other heights group
+$m$ and $h(x)$ into dyadic intervals $(K/2,K]$ and $(T/2,T]$
+with $K,T\le Q$.
+Writing $A=a/b$, each fixed pair $(m,x)$ occurs only at
+primes dividing
+\[
+ (ub)^{2m}-(va)^{2m}\ne0 .
+\]
+There are $O(K)$ such primes in $\mathcal P_Q$, since the
+integer has logarithm of absolute value $O(K\log Q)$.
+At most $O(KT^2)$ pairs occur and each costs
+$Q^{o(1)}/(KT)$. This gives a block mean
+$\le Q^{o(1)}KT/Q$.
+
+For a second estimate fix $p,m$. The $j$-fold products of the
+fractions being counted for this $m$ reduce modulo $p$ into
+one translate by $A^j$ of the subgroup of order $2m$.
+Thus the coloring and separation proof of \eqref{phase-packing}
+applies verbatim. Summing over at most $\tau(N)$ choices of $m$
+gives the bound \eqref{phase-second} for every fixed positive
+integer $j$. The same optimization applies with
+$0\le\kappa\le1$ by taking the largest $j\le10$ with
+$jt\le1$. If $\kappa>j/10$ then $j<10$ and $(j+1)t>1$,
+as required for the second case of that argument.
+All bounds are uniform in $J$.
+
+For completeness the subtracted term $B_p$ costs
+$O(p^{-1/2})$ on every nonprincipal character. The Gaussian sum
+in \eqref{exact-recover} is $O(\min(1/y,\sqrt p))$ by Gaussian
+domination before and after the theta transformation modulo $p$
+as in \cite[Section 6]{O}. The principal character occurs with
+mean frequency at most $\tau(N)/N$ since
+$\PP_\theta(\theta^j=1)\le(j,N)/N$. This proves the first
+assertion. Applying it at $A=1$ to the indices $1,\dots,J-1$
+and using $2Rw_p(1)=D_p+O(1/p)$ proves the second, the case
+$J=1$ being exact.
+\end{proof}
+
+The error is uniform in the length, including at $J=2$.
+The formula still keeps $\mathcal M_p/J$ exactly. Improving the
+error alone therefore cannot give a sharp upper bound for the
+original mean.
+
+\section{A uniform saving from small kernel fractions}\label{section:exactK}
+
+For a reduced positive fraction $x=u/v$ write $H(x)=\max(u,v)$.
+Let $\mathcal F_p(Y)$ consist of those $x$ with $H(x)\le Y$,
+$p\nmid uv$ and $q_p(u)=q_p(v)$. Put $A_p(Y)=|\mathcal F_p(Y)|$,
+$R=\log p$ and $K_\alpha=A_p(p^\alpha)$. In this section all
+estimates are pointwise in the odd prime $p$.
+
+\begin{theorem}\label{th:strongK}
+The original moment satisfies
+\[
+ \mathcal M_p\ll \frac{p^{1/4}R^{1/4}}{\sqrt{K_{0.12}}},
+ \qquad
+ \mathcal M_p\le \frac{p^{1/4+o(1)}}{\sqrt{K_{1/4}}}.
+\]
+In particular the first bound holds with the full count $K_{0.001}$
+of \cite[Theorem 1]{P}, with no loss in its exponent or logarithmic
+cutoff. For every fixed positive integer $j$ one also has
+\[
+ \mathcal M_p\le p^{1/4+o_j(1)} K_{1/(4j)}^{-j/2}.
+\]
+\end{theorem}
+
+We first prove the estimate at height $p^{1/4}$. We then enlarge
+the range of fractions that can be used in the logarithmically
+precise bound by adjoining squares. The key is to bound the size of each square
+class by taking ratios of square roots after stripping the
+squarefree parts.
+
+\begin{proof}
+Write $A=A_p$ locally. For $1\le U,V\le p$ we have
+\begin{equation}\label{eq:mixedHK}
+ A(U)A(V)\le p^{o(1)} A(UV).
+\end{equation}
+Indeed in each set separately color primes randomly with two
+colors and retain the fractions with numerator and denominator
+supported on their assigned colors. For suitable choices the
+resulting subsets $\mathcal U,\mathcal V$ retain at least
+$p^{-o(1)}$ of the respective sets, by the divisor bound.
+In each subset all internal products stay reduced and have at
+most $p^{o(1)}$ ordered representations. Thus the multiplicative
+energy, the number of quadruples with equal twofold products,
+is at most $p^{o(1)}$ times the squared subset size. By
+Cauchy--Schwarz on the representations of $u/u'=v'/v$,
+the number of solutions to $uv=u'v'$ with $u,u'\in\mathcal U$
+and $v,v'\in\mathcal V$ is at most the geometric mean of these
+two energies. A second application of Cauchy--Schwarz gives
+\eqref{eq:mixedHK}, since reduction can only decrease height.
+
+We use the elementary bounds of \cite[Section 1]{M},
+\[
+ A(Y)\ll p+Y^2/p,\qquad
+ A(T)^j\le p^{o_j(1)} A(T^j)\quad(T^j\le p,\ j\text{ fixed}).
+\]
+The first follows by angular separation within each residue
+modulo $p^2$. The second follows also by iterating
+\eqref{eq:mixedHK}. Thus $K_{1/4}\le p^{1/4+o(1)}$.
+For $p^{1/2}\le T\le p^{3/4}$ we have
+\[
+ A(T)\le p^{o(1)}\min\{T^2/\sqrt p,\ p/K_{1/4}\}
+\]
+by \eqref{eq:mixedHK} at $(T,T)$ and $(T,p^{1/4})$.
+For $p^{3/4}\le T\le p$, the trivial kernel bound $A(T)\le p$
+and the same mixed estimate give
+\[
+ A(T)\le p^{o(1)}\min\{p,\ T^2/(\sqrt p K_{1/4})\}.
+\]
+In both cases the geometric mean bounds $A(T)/T$ by
+$p^{1/4+o(1)}/\sqrt{K_{1/4}}$. For $T\le p^{1/2}$ the
+estimate $A(T)/T\le p^{1/12+o(1)}$ of \cite[Section 1]{M}
+suffices. Summing the primitive expansion of \cite[Theorem 1]{M}
+over dyadic heights costs only $O(R^2)$ times the maximum of
+$A(T)/T$. This proves the second bound. Since
+$K_{1/(4j)}^j\le p^{o_j(1)}K_{1/4}$, the last bound follows too.
+
+\medskip\noindent\textbf{Reduction to moderate counts.}
+Put $K=K_{0.12}$. If $K>p^{0.001}$, the last estimate with
+$j=2$ gives $\mathcal M_p\le p^{1/4+o(1)}K^{-1}$, which suffices.
+We therefore assume $1\le K\le p^{0.001}$.
+For $1\le x\le p^{0.12}$, $Y=(4x)^2$ and $Z=p^{0.245}$
+we claim
+\begin{equation}\label{eq:squareK}
+ A(Z)\gg K x^{-1/20} A(Y).
+\end{equation}
+If $x\ge p^{0.02}$, then $x^{1/20}\ge K$ and $Y\le Z$
+for sufficiently large $p$. For $p^{0.001}\le x<p^{0.02}$
+use \eqref{eq:mixedHK} with $U=Y,V=p^{0.12}$.
+Here $UV\le Z$ and the subpower loss is absorbed by $x^{1/20}$.
+
+\medskip\noindent\textbf{Square classes at small heights.}
+Suppose $x<p^{0.001}$. For arbitrary finite sets
+$\mathcal B,\mathcal C$ of reduced positive fractions of height
+at most $Y$, the same energy proof gives
+\begin{equation}\label{eq:littleHK}
+ |\mathcal B\mathcal C|\gg_\epsilon Y^{-\epsilon}
+             |\mathcal B|\,|\mathcal C|
+ \qquad(\epsilon>0).
+\end{equation}
+Indeed the coloring costs at most $\max_{n\le Y^2}2^{\omega(n)}$
+and the product multiplicities in either colored subset are at
+most $\max_{n\le Y^2}\tau(n)^2$. Both costs are $Y^{o(1)}$ as
+$Y\to\infty$, independently of $p$. In particular,
+$A(Y^2)\gg_\epsilon Y^{-\epsilon}A(Y)^2$.
+
+Partition $\mathcal F_p(Y^2)$ modulo squares of positive rationals.
+In one class, the primes occurring to odd exponent are fixed.
+There are $O_\epsilon(Y^\epsilon)$ ways to assign these primes
+to the numerator and denominator, by the divisor bound applied
+to any representative in $\mathcal F_p(Y^2)$. With this assignment
+fixed, the fractions have the form $(a/b)z^2$ for fixed coprime
+squarefree positive integers $a,b$. The positive fractions $z$
+have height at most $Y$, since we have stripped the squarefree
+parts separately on the two sides of a reduced fraction.
+Write $\mathcal B$ for this set of $z$. All its members have
+the same Fermat quotient because $p$ is odd. Applying
+\eqref{eq:littleHK} to $\mathcal B$ and its reciprocal set gives
+\[
+ Y^{-\epsilon}|\mathcal B|^2
+ \ll_\epsilon|\mathcal B/\mathcal B|\le A(Y^2).
+\]
+Thus each square class has $O_\epsilon(Y^{3\epsilon/2}\sqrt{A(Y^2)})$
+members. Writing $C$ for the number of occupied classes, we obtain
+\[
+ C\gg_\epsilon Y^{-3\epsilon/2}\sqrt{A(Y^2)}
+ \gg_\epsilon Y^{-2\epsilon}A(Y).
+\]
+Take $\epsilon=1/80$ and choose one representative $w$ per class.
+All fractions $wv^2$ with $v\in\mathcal F_p(p^{0.12})$ are
+distinct, since the square class recovers $w$ and positive square
+roots are unique. Their heights are at most
+$Y^2p^{0.24}\le256p^{0.244}\le Z$ for large $p$. Since
+$Y=16x^2$, this proves \eqref{eq:squareK}.
+
+\medskip\noindent\textbf{Transferring the bound.}
+At $p^{0.748}\le T\le p^{0.752}$ the proof of
+\cite[Section 3]{P} uses the count parameter only through
+$1\le K\le p^{0.001}$ and the growth inequality
+\eqref{eq:squareK}. More explicitly, with
+$U=\sqrt p R^{3/2}$, $P=p/K$ and $T_*=\sqrt{PU}$, the count
+of pairs with small factors in dyadic blocks of lengths $M,N$
+and remaining factors distinct large primes satisfies
+\[
+ B_{M,N}\ll \frac{T^2}{U}
+       \min\{1,x^{-19/40}\sqrt{A(Y)}\},\qquad
+ B_{M,N}\ll P x^{3/40}/\sqrt{A(Y)},\qquad x=MN .
+\]
+The first estimate is unchanged. For the second, each prime
+pair has $O(x^{1/40}\sqrt{A(Y)})$ possible small ratios. Choosing
+one fraction for each prime pair and multiplying by all fractions
+in $\mathcal F_p(Z)$ gives distinct fractions of height $<p$,
+so there are at most $p/A(Z)$ prime pairs.
+This yields the stated bound by \eqref{eq:squareK}.
+The same geometric interpolation and summation as in
+\cite[Section 3]{P}, including the unchanged contribution of
+medium divisors, gives
+\[
+ \frac{A(T)}{T}\ll \sqrt{P/U}
+ \min\{(T/T_*)^{1/2},(T_*/T)^{1/2}\}.
+\]
+Outside this height range $A(T)/T\le p^{0.248+o(1)}$ for $T\le p$
+as in \cite[Section 4]{P}. Summing the primitive expansion
+geometrically inside the range gives
+$\mathcal M_p\ll R\sqrt{P/U}+p^{0.248+o(1)}$, as required.
+\end{proof}
+
+In particular \cite[Theorem 4]{O} now gives the sharp short-interval
+mean for most steps whenever the minimum length divided by
+$p^{1/4}R^{-3/4}/\sqrt{K_{0.12}}$ tends to infinity.
+The upper bound for the original moment still carries
+a power of $p$ even at primes with a prescribed fixed base in the
+kernel.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{O} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/orders.pdf}{\emph{Multiplicative orders and twisted moments}}, research draft.
+\bibitem{M} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/moments.pdf}{\emph{Weighted moments of Fermat quotient characters}}, research draft.
+\bibitem{P} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/packing.pdf}{\emph{Small ratios and the Fermat quotient moment}}, research draft.
+\bibitem{R} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/reflected.pdf}{\emph{Reflected classes in unequal Bachmann determinants}}, research draft.
+\bibitem{T} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/base3.pdf}{\emph{A positive lower density for base-3 non-Wieferich primes}}, research draft.
+\bibitem{V} F. Slaughter, \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/base5.pdf}{\emph{A positive lower density for base-5 non-Wieferich primes}}, research draft.
+\end{thebibliography}
+\endgroup
+\end{document}
