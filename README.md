@@ -12,6 +12,17 @@ These research drafts give proposed upper bounds on the relative upper density o
 | 3 | 0.9346509 | [Base-3 note](output/pdf/base3.pdf) |
 | 5 | **0.9712065** | [Base-5 note](output/pdf/base5.pdf) · [Verification](BASE5.md) |
 
+## Weighted moments of Fermat quotient characters
+
+[Weighted moments of Fermat quotient characters](output/pdf/moments.pdf) studies the second moment in Theorem 3 of the diagonal paper. Theorem 1 gives a formula on the critical line in terms of reduced fractions, with bounded absolute error. The resulting upper bound is $O(p^{1/4}\sqrt{\log p})$. The desired mean upper bound of $(2+o(1))\log Q$ and even a fixed multiple of $\log Q$ remain open.
+
+- Theorem 2 extends the collision estimate to short intervals. If $\log T=(\log Q)^{b+o(1)}$ for fixed $0<b\le 1/2$, the mean collision count is at most $T^{2-(5+\sqrt{65})b/10+o(1)}$.
+- Theorems 3 and 4 bound shifted moments. For $2/3\le \sigma<1$ a short sum over reduced fractions recovers the moment with mean absolute error tending to zero.
+- Theorem 5 gives the proposed exponent $4286/2353=1.821504\ldots$ on $\log p$ for the least positive integer with nonzero Fermat quotient, using the additive energy estimate of [Shkredov, Solodkova and Vyugin](https://arxiv.org/abs/1302.3839v3).
+- Theorem 6 gives an $O(\log\log p)$ bound at $\sigma=1$ and within a fixed multiple of $1/\log\log p$ to its left. The final sections give a cubic moment estimate and sufficient conditions using amplified sums.
+
+Run `python3 verify_moments.py` with `verify_collision.py` in the same directory for the [finite checks](output/verification-moments.txt). These include tests of the Gaussian expansion and the sieve weights. The checks use exact fractions and floating-point arithmetic.
+
 ## The diagonal in Fermat quotient collisions
 
 [The diagonal in Fermat quotient collisions](output/pdf/diagonal.pdf) studies H = floor(exp(log Q / L)) with L = log log Q. In bounds of the form H^(1 + (c + o(1)) log L / L), the proposed mean coefficient c decreases from 2/3 to 71/117 and the pointwise coefficient from 1 to 64/71. The mean is over primes in (Q/2, Q]. The proof groups prime powers by frequency and estimates the entropy gained by permuting them among independent products.
@@ -92,7 +103,7 @@ Each note is self-contained as a TeX source. The collection includes previously 
 
 ```
 mkdir -p output/pdf
-for note in base2 unequal base3 base5 varying uniform collisions diagonal extension barrier product partitions
+for note in base2 unequal base3 base5 varying uniform collisions diagonal moments extension barrier product partitions
 do
     latexmk -pdf -outdir=output/pdf "$note.tex"
 done

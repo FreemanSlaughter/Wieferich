@@ -1,0 +1,9 @@
+Python 3.12.14
+Cutoffs and slopes verified. Pointwise threshold 4286/2353
+Rectangle endpoints and breakpoints checked: 7
+Selberg weight identities checked at 40 integer cutoffs.
+Gaussian weight expansion checked at 12 scales.
+Primitive slopes and Gaussian expansions: 671 slopes across 25 odd primes
+Fejer and geometric weight evaluations: 4636
+All finite checks passed. Numerical approximations are used for the
+kernel, Fejer and root checks. These tests do not prove asymptotic bounds.

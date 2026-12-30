@@ -1,0 +1,1300 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Weighted moments of Fermat quotient characters},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Weighted moments of Fermat quotient characters}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\Large\bfseries Weighted moments of Fermat quotient characters}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We express a weighted second moment for the characters of order
+$p$ modulo $p^2$ as a sum over reduced fractions, with absolute
+error $O(1)$ on the critical line. This gives the upper bound
+$O(p^{1/4}\sqrt{\log p})$. On $\Re s=2/3$ a much shorter sum
+suffices in the mean, and within a fixed multiple of $1/\log\log p$
+to the left of $\Re s=1$ we obtain a bound of order $\log\log p$.
+The proof also bounds the least integer with nonzero Fermat
+quotient and extends a collision estimate to shorter intervals.
+The critical logarithmic estimate needed for density zero remains open.
+\end{abstract}
+
+For odd primes $p$ put $q_p(n)=(n^{p-1}-1)/p\bmod p$ for $p\nmid n$.
+Write $e(t)=\exp(2\pi it)$ and let
+$\chi_{p,h}(n)=e(hq_p(n)/p)$ on the units and zero elsewhere.
+For $1\le h<p$ these characters are even and primitive modulo $p^2$,
+since $q_p(-1)=0$ and $q_p(1+p)=-1$. We study
+\[
+ \mathcal M_{\sigma,p}=\frac1p\sum_{h=1}^{p-1}
+ \frac{\int_{\mathbb R}|\Gamma((\sigma+it)/2)L(\sigma+it,\chi_{p,h})|^2\,dt}
+ {\int_{\mathbb R}|\Gamma((\sigma+it)/2)|^2\,dt},
+ \qquad \mathcal M_p=\mathcal M_{1/2,p}.
+\]
+Let $\mathcal P_Q$ be the primes in $(Q/2,Q]$. A bar and subscript
+$Q$ denote their arithmetic mean. Let $D_p(T)$ count ordered pairs
+$m,n\in[1,T]\cap\mathbb Z$ with $p\nmid mn$ and $q_p(m)=q_p(n)$,
+and $A_p(T)$ the count of coprime pairs. For $T<p$ write
+$C_p(T)=D_p(T)$. All logarithms are natural.
+
+\smalltitle{The target.}
+By \cite[Theorem 3]{D}, a bound $\overline{\mathcal M}_Q\le
+(2M+o(1))\log Q$ would imply $\overline C_Q(H)\le(M+o(1))H$
+for integers $H\ge1$ with $\log H=o(\log Q)$. For fixed $a\ge2$,
+every prime with $q_p(a)=0$ contributes at least
+$2\sum_{j\ge1}\lfloor H/a^j\rfloor$ extra pairs from multiplication
+by powers of $a$. Taking $M=1$ and $H\to\infty$ would therefore
+prove relative density zero for every fixed base. No fixed $M$
+is obtained here.
+
+\smalltitle{Principal results.}
+Theorem~\ref{central} identifies the critical moment up to bounded
+error. Theorems~\ref{thm:rough}--\ref{thm:trunc} shorten the sum
+on shifted lines. Theorem~\ref{cut} bounds the least integer
+with nonzero quotient by $(\log p)^{4286/2353+o(1)}$.
+Theorem~\ref{strip} shows that near one only small prime factors
+matter. The final sections give a cubic estimate and two ways of
+amplifying the critical moment, one for a fixed base and one for
+the full interval of bases.
+\clearpage
+
+\section{The Gaussian moment at one prime}
+Here $R=\log p$, $L=\log R$. Write $\mathcal A$ for the ordered
+coprime pairs $u,v\ge1$ with $p\nmid uv$ and $q_p(u)=q_p(v)$.
+Write $r=\sqrt{u^2+v^2}$, $h=\max(u,v)$.
+Locally let $A(T)$ count these pairs with $h\le T$ and let $D(T)$
+count all such pairs without imposing coprimality.
+
+\begin{theorem}\label{central}
+For $P=e^{\gamma/2}p/\sqrt{4\pi}$ with Euler's constant $\gamma$,
+\[
+ \mathcal M_p
+ =2\sqrt 2\sum_{\substack{(u,v)\in\mathcal A\\ r\le P}}
+          \frac{\log(P/r)}r+O(1)
+ \ll p^{1/4}\sqrt{\log p}.
+\]
+\end{theorem}
+
+\begin{proof}
+\smalltitle{Primitive expansion.}
+Completing the character sum in the theta argument of Theorem~3
+of \cite{D} and keeping all pairs gives
+\[
+ \mathcal M_p
+ =2\sqrt 2\sum_{(u,v)\in\mathcal A}\frac1r
+   \sum_{d\ge1,\ p\nmid d}
+     \frac{\operatorname{erfc}(\sqrt{\pi}dr/p)}d+O(1).
+\]
+The extra principal term has modulus at most $\sqrt2$.
+The ratio $u/v\bmod p^2$ lies in a group of order $p-1$.
+Distinct primitive vectors of length $\le T$ in one residue
+have nonzero determinant divisible by $p^2$, so their angles
+are separated by at least $p^2/T^2$. Thus $A(T)\ll p+T^2/p$.
+For $r>p$, dyadic summation and Gaussian decay give $O(1)$.
+For $r\le p$, adding terms with $p\mid d$ costs $O(1/p)$ per pair.
+
+Put $w(t)=\sum_{d\ge1}\operatorname{erfc}(\sqrt\pi dt)/d$.
+Writing $H_n=\sum_{j=1}^n1/j$, we have
+$w(t)=2\int_0^\infty e^{-\pi x^2}H_{\lfloor x/t\rfloor}dx$.
+Consequently $w(t)+\log t$ tends as $t\downarrow0$ to
+$\gamma+2\int_0^\infty e^{-\pi x^2}\log x\,dx
+=(\gamma-\log(4\pi))/2$ by the differentiated gamma integral.
+Dominated convergence follows from
+$|H_{\lfloor x/t\rfloor}+\log t|\ll 1+|\log x|$ for $0<t\le1$.
+Poisson summation gives
+$w'(t)+1/t=1-(2/t)\sum_{n\ge1}e^{-\pi n^2/t^2}=O(1)$
+on this interval. Thus $w(r/p)=\log(P/r)+O(r/p)$ for $r\le p$.
+The summed error is $O(1)$, as is the contribution for $P<r\le p$.
+
+\smalltitle{Initial packing.}
+For each fixed $j\ge1$ and $1\le T\le p$,
+$A(T)^j\le p^{1+o(1)}(1+T^{2j}/p^2)$.
+Indeed color the primes independently in two colors and retain
+pairs with numerator primes in one color and denominator primes
+in the other. The expected retained proportion is at least
+$p^{-o(1)}$ by coprimality and the divisor bound.
+With such a coloring, products of $j$ pairs remain reduced and
+have at most $p^{o(1)}$ representations by the fixed-order
+divisor bound. Apply angular spacing at height $T^j$.
+For $1/(j+1)\le t=\log_p T\le1/j$ the bounds with $j,j+1$ give
+$A(T)/T\le p^{\min(1/j-t,t-1/(j+1))+o(1)}$.
+Use $j\le11$, $A(T)\le T^2$ below $p^{1/12}$, and
+$A(T)\ll T^2/p$ above $p$. Summing over common divisors gives
+for $0\le t\le2$
+\[
+ D(p^t)\le p^{t+\psi(t)+o(1)},\qquad
+ \psi(t)=
+ \begin{cases}
+  1/12&0\le t\le1/2,\\
+  \max(1/12,t-1/2)&1/2\le t\le3/4,\\
+  1/4&3/4\le t\le5/4,\\
+  t-1&5/4\le t\le2.
+ \end{cases}
+\]
+Indeed $\psi$ is nondecreasing and the harmonic sum costs $O(R)$.
+
+\smalltitle{Long rectangles.}
+Let $F$ be smooth, even and nonnegative, supported on $[-2,2]$
+and at least one on $[0,1]$. Put $I=\int_0^\infty F(x)dx$.
+For $p^{1.30}\le U,V\le p^{1.60}$ and all $c\bmod p$,
+\[
+ E_c(U,V):=\sum_{\substack{m,n\ge1,\ p\nmid mn\\q_p(m)-q_p(n)=c}}
+                F(m/U)F(n/V)
+ =\frac{UV}{p}(I^2+O(p^{-0.03})).
+\]
+In character orthogonality the principal term has this main term
+with relative error $O(1/p)$. For $h\ne0$, Poisson summation for
+even primitive characters gives
+\[
+ \sum_{n\ge1} F(n/U)\chi_{p,h}(n)
+ =\epsilon_h\frac{U}{p}\sum_{m\ge1}
+   \widehat F(mU/p^2)\overline{\chi_{p,h}}(m),\quad |\epsilon_h|=1.
+\]
+Truncate the dual sum at $p^{0.71}$ with error $O(p^{-10})$
+by rapid decay. Its mean square over $h\ne0$ with denominator $p$
+is $\ll D(p^{0.71})\le p^{0.96+o(1)}$ by adjoining $h=0$ and
+using orthogonality. Cauchy--Schwarz gives the stated error.
+
+We use two consequences for $p^{1.32}\le U,V\le p^{1.58}$.
+For pairs $m\le U,n\le V$ subject to the same quotient condition,
+\[
+ \sum \tau(m)\tau(n)\ll (UV/p)R^{2K},
+ \qquad \sum_{P^-(mn)>z}1\ll UV/(pR^2)
+ \quad(z=p^{0.001}),
+\]
+where $\tau=d_2$, $K=2^{401}$, and $P^-$ denotes least prime
+factor with $P^-(1)=\infty$.
+For the first, if $n\le p^2$ then
+$\tau(n)\ll\sum_{d\mid n,\,d\le p^{0.01}}d_K(d)$.
+Indeed at most $400$ prime factors with multiplicity exceed
+$p^{0.005}$. Group the rest greedily into packets of product
+$\le p^{0.01}$, each except the last exceeding $p^{0.005}$.
+There are at most $401$ packets, so the packet $d$ of largest
+divisor count gives $\tau(n)\le2^{400}\tau(d)^{401}
+\le 2^{400}d_K(d)$ by convexity on prime powers.
+Take $d=1$ if there are no packets. Factor out these short
+divisors, translate $c$, apply the long rectangle bound and use
+$\sum_{d\le p}d_K(d)/d\ll_K R^K$.
+
+For the second put $G=\sum_{r\le z}\mu(r)^2/\varphi(r)$,
+$y_r=\mu(r)/(\varphi(r)G)$ and
+$\lambda_d=d\sum_{k\le z/d}\mu(k)y_{dk}$.
+Then $\lambda_1=1$, $|\lambda_d|\le d$ and
+$\sum_{r\mid d,\,d\le z}\lambda_d/d=y_r$.
+Also $G\ge\sum_{n\le z}1/n$ by grouping by squarefree radicals.
+Here $[d,e]$ denotes the least common multiple. Hence
+$\sum_{d,e\le z}\lambda_d\lambda_e/[d,e]
+=\sum_{r\le z}\varphi(r)y_r^2=1/G$.
+Insert the nonnegative weight
+$(\sum_{d\mid m,\,d\le z}\lambda_d)^2
+ (\sum_{d\mid n,\,d\le z}\lambda_d)^2$ in $E_c(U,V)$.
+It is one on the desired pairs. Expansion scales $U,V$ by
+least common multiples $\le z^2$ and translates $c$.
+The main term is $I^2UV/(pG^2)$ and the error is
+$\ll(UV/p)p^{-0.03}z^8$, as required.
+
+\smalltitle{Critical heights.}
+We prove $D(T)\ll T^2p^{-1/2}L^2/R$ for
+$p^{0.748}\le T\le p^{0.752}$.
+Use uniform probability on $h\bmod p$ and write
+$S_X(h)=\sum_{n\le X}\chi_{p,h}(n)$, with $S_{\mathcal S}$
+for a subset. By orthogonality the squared $L^2$ norm is
+nondecreasing in nonnegative coefficients. Thus we may cover
+the interval by positive majorants and sum their norms.
+For $j\le3$ and $X^j\le p^2$ we have
+$\|S_X\|_{2j}^{2j}\le p^{o(1)}D(X^j)$ by convolution
+and the fixed-order divisor bound.
+
+For integers having a divisor in $[p^{0.06},p^{0.38}]$,
+group the divisors into $O(R)$ intervals $[A,2A]$ starting
+at $p^{0.06}$. Use $S_{2A}S_{T/A}$ as a coefficient majorant.
+Put $a=\log_p A$, $b=\log_p(T/A)$. For $a\le0.35$ its squared
+norm is at most
+\[
+ \|S_{2A}\|_4^2\|S_{T/A}\|_4^2
+ \le T p^{(\psi(2a)+\psi(2b))/2+o(1)}\le T p^{0.235+o(1)}.
+\]
+Indeed for $a\le0.13$ the sum is at most $1/12+0.384$ and
+for $0.13\le a\le0.35$ it is at most $0.20+0.25$.
+For $0.35\le a\le0.38$ use H\"older with norms $3,6$,
+interpolating the first between $2$ and $4$. The squared norm
+is bounded by
+\[
+ \big(\|S_{2A}\|_2^2\|S_{2A}\|_4^4\|S_{T/A}\|_6^6\big)^{1/3}
+ \le T p^{(\psi(a)+\psi(2a)+\psi(3b))/3+o(1)}
+ \le T p^{7/36+o(1)}.
+\]
+These bounds suffice since $\log_p(Tp^{-1/2})\ge0.248$.
+
+Next consider prime factors in $(R^B,p^{0.06}]$ with
+$B>8(K+5)$ fixed. For primes $\mathcal S$ in a dyadic
+interval $[A,2A]$, $R^B\le A\le p^{0.06}$, at most
+$O(A^{3/4})$ have a particular quotient. Indeed with
+$k=\lceil 2R/\log(2A)\rceil$, products of $k$ such primes
+belong to one coset of size $p-1$ and have at most $k!$
+representations. Thus the count is at most
+$(2k!(2A)^k/p)^{1/k}\ll k A p^{-1/k}\ll A^{3/4}$
+since $k=O(R)$ and $R/k\ge\log(2A)/(2+\log(2A)/R)$.
+Fixing three primes and counting the fourth gives
+$\|S_{\mathcal S}\|_4^4\ll A^{15/4}$.
+The first long rectangle consequence for $U=V=(T/A)^2$
+bounds $\|S_{T/A}\|_4^4$ by convolution. Hence
+\[
+ \|S_{\mathcal S}S_{T/A}\|_2^2
+ \le\|S_{\mathcal S}\|_4^2\|S_{T/A}\|_4^2
+ \ll T^2p^{-1/2} A^{-1/8} R^K
+ \ll T^2p^{-1/2} R^{-5}.
+\]
+Summing the norms over $O(R)$ intervals is harmless.
+
+Every remaining integer is $m\ell$ with $m<p^{0.06}$
+supported on primes $\le R^B$ and $\ell$ one or a prime
+exceeding $p^{0.38}$. Indeed there is at most one such prime,
+and a larger small-prime part would give a divisor in
+$[p^{0.06},p^{0.38}]$ by taking successive partial products.
+
+For each fixed $m$, the sum over primes $\ell\le T/m$ exceeding
+$p^{0.38}$ has fourth moment $\ll (T/m)^4/(pR^2)$.
+Indeed each product has at most two ordered representations
+and is free of primes up to $z$, so apply the second rectangle
+estimate at $U=V=(T/m)^2$. Its $L^2$ norm is at most its
+$L^4$ norm, and multiplication by $m$ preserves the norm.
+Summing these norms costs $\sum_m1/m\le\prod_{\ell\le R^B,\
+\ell\ {\rm prime}}(1-1/\ell)^{-1}\ll_B L$ by Mertens' theorem.
+The terms with $\ell=1$ have norm $\le p^{0.06}$. Together
+with the earlier estimates this proves
+$D(T)\ll T^2p^{-1/2}L^2/R$.
+
+We sharpen this for primitive pairs. The set of already treated
+integers (having a medium divisor, a prime factor in
+$(R^B,p^{0.06}]$, or size $\le p^{0.06}$) has squared norm
+$\ll T^2p^{-1/2} R^{-3}$ by the above estimates including
+the sum over intervals. Therefore pairs involving any such integer
+contribute $\ll T^2 p^{-1/2} L/R^2$ by Cauchy--Schwarz against
+$D(T)^{1/2}$.
+
+It remains to count primitive pairs $u=m\ell,v=n\ell'$ with
+both primes large, hence distinct. Work in dyadic blocks
+$M\le m<2M$, $N\le n<2N$. Write $x=MN$, $Y=(4x)^2$.
+We have $Y<p^{0.25}$ and $TY<p$ for sufficiently large $p$.
+Let $B_{M,N}$ count this block. The two prime sums have
+$L^4$ norms $\ll (T/M)p^{-1/4}/\sqrt R$ and
+$\ll (T/N)p^{-1/4}/\sqrt R$. Majorize the block by all
+products in these independent ranges. The two short sums
+can be bounded trivially by $2M,2N$, or by their $L^4$ norms
+using H\"older. Since for any fixed $\epsilon>0$
+\[
+ \|S_{2M}\|_4^4\ll_\epsilon M^{\epsilon}D(4M^2)
+  \ll_\epsilon M^{2+\epsilon}A(Y)
+\]
+by the divisor bound and removal of common factors, we have
+\[
+ B_{M,N}\ll_\epsilon \frac{T^2}{\sqrt p R}
+ \min\{1,x^{-1/2+\epsilon}\sqrt{A(Y)}\}.
+\]
+
+For fixed $\ell,\ell'$, the available reduced fractions $m/n$
+have a common quotient difference. If there are $b$ of them,
+coloring their primes as in the initial packing argument and
+forming twofold products gives $\gg_\epsilon b^2 x^{-2\epsilon}$
+distinct fractions by the divisor bound at height $O(x^2)$.
+Divide each by the square of one fixed $m_0/n_0$ in the class.
+After reduction all resulting fractions belong to $\mathcal A$
+at height at most $Y$. Thus $b\ll_\epsilon x^\epsilon\sqrt{A(Y)}$.
+For each prime pair occurring in the block choose one $u/v$.
+Multiply it by every fraction in $\mathcal A$ up to height $Y$.
+The results are distinct even across prime pairs, since $\ell,\ell'$
+are recovered as the only primes $>p^{0.38}$ on their respective
+sides. All have height $\le TY<p$, so distinct reduced fractions
+give distinct residues modulo $p^2$ by the determinant bound.
+There are at most $p-1$ such residues. This proves
+$B_{M,N}\ll_\epsilon p x^\epsilon/\sqrt{A(Y)}$.
+
+Taking geometric means with the second bound in the minimum and
+using $\epsilon=1/20$ gives
+$B_{M,N}\ll T p^{1/4}R^{-1/2} x^{-1/5}$.
+Write $T_*=p^{3/4}\sqrt R$.
+For $T\le T_*$ a further geometric mean with the first bound
+in the minimum gives
+\[
+ B_{M,N}/T\ll p^{1/4}R^{-1/2}(T/T_*)^{1/2}(MN)^{-1/10}.
+\]
+This sums geometrically over dyadic $M,N$. The already treated
+pairs satisfy the same aggregate bound, since $T/T_*\le1$.
+
+Finally each interval $T/2<h\le T$ contributes
+$\ll RA(T)/T$ to the primitive expansion.
+Outside the critical range $A(T)/T\le p^{0.248+o(1)}$
+for $T\le p$, by the initial packing bound.
+Inside the range sum the last bound geometrically over dyadic
+$T\le T_*$ and use $A(T)/T\ll p/T$ above $T_*$.
+The resulting moment bound is $O(p^{1/4}\sqrt R)$.
+\end{proof}
+
+
+\smalltitle{An equivalent target.}
+The term $(1,1)$ is $2\log p+O(1)$. Thus the sharp upper bound
+$\overline{\mathcal M}_Q\le(2+o(1))\log Q$ is equivalent to
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ \sum_{\substack{(u,v)\in\mathcal A,\ u\ne v\\r\le P}}
+   \frac{\log(P/r)}{r}=o(\log Q).
+\]
+Here $P$ and $\mathcal A$ depend on $p$. Replacing $o$ by $O$
+is equivalent to the existence of some fixed moment constant $M$.
+This off-diagonal estimate remains open even with $O$.
+
+\section{Shorter intervals by removing small prime factors}
+Write $R=\log Q$, $L=\log R$, and let $A_p(T)$ count pairs of
+coprime positive integers $u,v\le T$ with $p\nmid uv$ and
+$q_p(u)=q_p(v)$. Put
+\[
+ d_0=\frac{\sqrt{65}-5}{10},\qquad
+ f(d)=\frac{2+2d}{6+5d},\qquad
+ b_0=\frac12+\frac{1}{(6+5d_0)^2+2}.
+\]
+\begin{theorem}\label{thm:rough}
+If $\log T=R^{b+o(1)}$ with fixed $0<b\le1/2$, then
+\[
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} C_p(T)
+ \le T^{2-(1+d_0)b+o(1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $A=\log T$, $K=\lfloor3R/A\rfloor$, and $D(n)=d_K(n)$,
+the number of ordered factorizations into $K$ positive factors.
+Fix $0<t<b/(1-b)$ and $t(1-b)<\gamma<b$.
+Call integers with all prime divisors exceeding $Y=R^\gamma$ rough.
+The unit is rough. We have
+\begin{equation}\label{roughmom}
+ \sum_{\substack{n\le T\\ n\ {\rm rough}}}D(n)^t
+ \le T\prod_{Y<\ell\le T,\ \ell\ {\rm prime}}(1-K^t/\ell)^{-1}
+ \le T^{1+o(1)}.
+\end{equation}
+Indeed $D(\ell^i)\le K^i$, $K^t=o(Y)$ and the log product
+is $O(K^t\log\log T)=o(A)$. The removal of small primes permits
+$t<1$, when the same estimate on all integers can fail.
+
+Fix the full parts $a,b'$ of the coordinates supported on primes
+$\le Y$. There are at most $(1+A/\log 2)^{2Y}=T^{o(1)}$ choices.
+On dividing by them we need only count coprime rough pairs
+$u,v\le T$ satisfying $q_p(u)-q_p(v)=c_p$, with
+$c_p=q_p(b')-q_p(a)$. We allow arbitrary $c_p$ and write
+$\mathcal F_p$ for this family. Put
+\[
+ Z_p=\sum_{(u,v)\in\mathcal F_p}\frac1{D(u)D(v)}.
+\]
+Ignore empty families. For fixed $j\ge1$ and $X^j\le Q$,
+\begin{equation}\label{roughpack}
+ A_p(X)^j Z_p^k\le Q^{1+o(1)},\qquad
+ k=\left\lfloor\frac{\log(Q/X^j)}{\log T}\right\rfloor.
+\end{equation}
+This is the mixed packing argument of Section 3 of \cite{C}.
+We give the details of its uniformity here.
+A two-coloring of primes keeps $Q^{-o(1)}$ of the pairs at height
+$X$ with numerator and denominator of prescribed separate colors.
+The resulting $j$-fold coordinatewise products yield at least
+$A_p(X)^jQ^{-o(1)}$ distinct reduced pairs $(U,V)$ by the ordinary
+divisor bound. Let $S$ consist of the primes dividing $UV$.
+On writing $u=e x,v=g y$ with $e,g$ the parts on $S$,
+\[
+ \sum_{e\ {\rm supported\ on}\ S}D(e)^{-1}
+ = (1+1/(K-2))^{|S|}=T^{o(1)}
+\]
+since $|S|\ll R/L$. The local identity follows by summing
+$D(\ell^i)^{-1}=(K-1)\int_0^1 z^i(1-z)^{K-2}\,dz$.
+Some fixed $e,g$ thus leave residual pairs of weight
+$\sum 1/(D(x)D(y))\ge Z_p T^{-o(1)}$ since $D$ is multiplicative.
+A second coloring keeping separate colors in $x,y$ costs a factor
+$T^{o(1)}$. In $k$-fold coordinatewise products $(x',y')$ each
+product has total weight at most one, since its multiplicity is at
+most $d_k(x')d_k(y')$ and $d_k(mn)\le d_k(m)d_k(n)$, $k\le K$.
+For $k=0$ take $(1,1)$. The reduced pairs $(Ux',Vy')$ have height
+$\le Q$ and quotient difference $k(c_p-q_p(e)+q_p(g))$, with at
+most $T^2=Q^{o(1)}$ possible values. For each such difference the
+ratios lie in a coset of size $p-1$ modulo $p^2$. Each residue
+allows only $O(1)$ reduced pairs by determinant separation. Each
+final pair determines $U,V$ up to $Q^{o(1)}$ choices by the divisor
+bound. This proves \eqref{roughpack}.
+
+Taking $X=j=1$ yields $Z_p\le T^{1+o(1)}$. Partition the primes
+according to $Z_p=T^{1-d+o(1)}$, using mesh $1/L$ in the exponent,
+where we allow $d=1$ for all $Z_p\le1$. For each box with $0\le d<1$
+the sieve in Section 3 of \cite{C} holds with
+$E=d/(2+2d)$, $\lambda=3-E=1/f(d)$,
+\[
+ \sum_{p\ {\rm in\ box}}\ \sum_{h=1}^{p-1}
+ \left|\sum_{n\le Q^\lambda}a_n\chi_{p,h}(n)\right|^2
+ \le Q^{3+o(1)}\sum_n|a_n|^2.
+\]
+Indeed the only input concerning $Z_p$ is \eqref{roughpack}.
+For $x=\log X/\log Q\in[1/(j+1),1/j]$ it gives
+$A_p(X)\le XQ^{d(1/j-x)+o(1)}$. The ordinary product count at
+$j+1$ gives $A_p(X)\le XQ^{x-1/(j+1)+o(1)}$. The lesser exponent is
+at most $E$. As usual, truncate to fixed $j\le J$ and use the trivial
+bound for smaller $X$, then let $J\to\infty$. Summing over common
+divisors gives $C_p(X)\le XQ^{E+o(1)}$ up to $Q$ with multiples
+of $p$ omitted. This is precisely the input used in that sieve.
+
+Write $w(n)=D(n)^{(t-1)/2}$ for rough $n\le T$, and zero otherwise.
+For $p$ in this box let $B_p$ count all pairs of equal quotient
+weighted by $w(u)w(v)$. The corresponding weighted count with
+difference $c_p$ is at most $B_p$, by Cauchy--Schwarz applied
+to the vector of total weights in the quotient classes and its
+translate. We have
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\ {\rm in\ box}} B_p
+ \le T^{1+f(d)+o(1)} .
+\]
+Indeed let $m=\lfloor\lambda R/A\rfloor$ and take $a_n$ to be
+the $m$-fold multiplicative convolution of $w$. Cauchy--Schwarz
+over factorizations and $d_m(n_1\cdots n_m)\le\prod_i D(n_i)$
+give $\sum_n|a_n|^2\le(\sum_nD(n)w(n)^2)^m\le T^m Q^{o(1)}$
+by \eqref{roughmom}. Orthogonality and the power mean inequality
+give
+\[
+ \left(B_p-\frac{(\sum_n w(n))^2}p\right)^m
+ \le\frac1p\sum_{h=1}^{p-1}\left|\sum_n a_n\chi_{p,h}(n)\right|^2 .
+\]
+Apply the sieve and take the $m$th root after averaging, using
+$Q^{1/m}=T^{f(d)+o(1)}$ and $\sum w(n)\le T$.
+
+For each $p$, the sum of $(D(u)D(v))^t$ on $\mathcal F_p$ is at
+most $T^{2+o(1)}$ by \eqref{roughmom}. Interpolating with
+$Z_p$ gives
+\[
+ |\mathcal F_p|\le T^{2-t(1+d)/(1+t)+o(1)}.
+\]
+This handles $d\ge d_0$, including $d=1$. When $d<d_0$
+the exponent $(t-1)/2$ of the weight in $B_p$ is negative.
+Interpolate the shifted count at this exponent with the
+moment at $t$. H\"older over the pairs and then over the primes,
+with the full denominator, gives
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\ {\rm in\ box}}|\mathcal F_p|
+ \le T^{[2t(1+f(d))+2(1-t)]/(1+t)+o(1)}
+ = T^{2-2t(1-f(d))/(1+t)+o(1)}.
+\]
+Since $f$ increases and $2(1-f(d_0))=1+d_0$, both cases give
+the same upper bound with exponent $2-t(1+d_0)/(1+t)+o(1)$.
+Sum over the boxes and the frozen parts, then let $t$ increase
+to $b/(1-b)$. This proves the claim for $A_p(T)$.
+For $C_p(T)$ split primitive heights into dyadic ranges above
+$T^\eta$ with $0<\eta<1-(1+d_0)b$ fixed. All these heights
+have the same limiting $b$, so the primitive bound is uniform
+by taking subsequences. A range $(U/2,U]$ contributes at most
+$(2T/U)A_p(U)$. Heights below $T^\eta$ contribute at most
+$2T^{1+\eta}$, proving the theorem.
+\end{proof}
+
+\section{Moving the weighted moment off the critical line}
+For $1/2\le\sigma<1$ put
+\[
+ W_{\sigma,p}(X)=
+ \sum_{\substack{u,v\le X,\ (u,v)=1\\p\nmid uv,\ q_p(u)=q_p(v)}}
+ \left(\frac{2}{u^2+v^2}\right)^\sigma .
+\]
+
+\begin{theorem}\label{thm:shift}
+For each fixed $1/2<\sigma<1$ one has
+\[
+ \mathcal M_{\sigma,p}=\zeta(2\sigma)W_{\sigma,p}(p)
+ \bigl(1+O_\sigma(p^{-(2\sigma-1)^2/(2\sigma)})\bigr).
+\]
+For fixed $1/2<\sigma<2/3$ one has
+$\mathcal M_{\sigma,p}\ll_\sigma p^{1-3\sigma/2}(\log p)^{-\sigma}$.
+For fixed $2/3\le\sigma<1$,
+\[
+ \log\mathcal M_{\sigma,p}
+ \ll_\sigma\left(\frac{\log p}{\log\log p}\right)^{2-2\sigma}.
+\]
+\end{theorem}
+
+A mean upper bound $\zeta(2\sigma)+o(1)$ for any one fixed
+$1/2<\sigma<1$ suffices to prove relative density zero for
+Wieferich primes to every fixed integer base $a\ge2$.
+Indeed $W_{\sigma,p}(p)$ always includes $(1,1)$ and includes
+both $(1,a)$ and $(a,1)$ for $p>a$ if $q_p(a)=0$. Apply the
+relative formula and sum over dyadic prime intervals.
+The mean upper bound is unproved. This fixed-line criterion
+targets the individual bases. Its weight at height $k$ decays
+as $k^{-2\sigma}$, too quickly to bound $C_p(H)/H$ directly
+with a uniform constant.
+
+\begin{proof}
+Put $y_0=\sqrt\pi/p$ and $c_\sigma=\int_0^\infty y^{2\sigma-1}e^{-2y^2}\,dy$. Define
+\[
+ \Theta_\chi(y)=\sum_{n\ge1}\chi(n)e^{-n^2y^2},\qquad
+ P_p(y)=\frac1p\sum_{h=1}^{p-1}|\Theta_{\chi_{p,h}}(y)|^2.
+\]
+Mellin Plancherel and Poisson summation as in the proof of
+Theorem~3 of \cite{D} give
+\[
+ c_\sigma\mathcal M_{\sigma,p}
+ =\int_{y_0}^\infty P_p(y)
+ \left(y^{2\sigma-1}+y_0^{4\sigma-2}y^{1-2\sigma}\right)\,dy.
+\]
+In fact $P_p(y)=(y_0/y)^2P_p(y_0^2/y)$. Completing to all
+$h\bmod p$ adds $O_\sigma(p^{1-2\sigma})$, since the second
+weight is at most the first and the principal theta sum is $O(1/y)$.
+Orthogonality now gives a positive sum over equal-quotient pairs.
+
+Suppose first that $\sigma>1/2$. A primitive pair $(u,v)$ of
+height $k=\max(u,v)\le p$ contributes through multiples
+$(du,dv)$ with $p\nmid d$. After division by $c_\sigma$, integrating
+the first weight from zero and allowing all $d$ gives exactly
+$\zeta(2\sigma)(2/(u^2+v^2))^\sigma$. For $d\le p/k$ the missing
+initial interval costs $O_\sigma(p^{-2\sigma})$ per term.
+All $d>p/k$ together cost at most
+$O_\sigma(\sum_{d>p/k}(dk)^{-2\sigma})=O_\sigma(p^{1-2\sigma}/k)$
+for either weight. Excluding $d=p$ when $k=1$ costs
+$O_\sigma(p^{-2\sigma})$. The second weight for $d\le p/k$
+contributes at most
+\[
+ \ll_\sigma p^{2-4\sigma}\sum_{d\le p/k}(dk)^{2\sigma-2}
+ \ll_\sigma p^{1-2\sigma}/k.
+\]
+For $k>p$ the total per primitive pair is
+$\ll_\sigma k^{-2\sigma}\exp(-c(k/p)^2)$ for an absolute $c>0$,
+by Gaussian decay. There are $O(p+X^2/p)$ primitive pairs
+of height $\le X$. Indeed each of the $p-1$ kernel residues
+allows vectors separated in angle by $\gg p^2/X^2$, by the
+determinant condition. Thus the tail $k>p$ costs $O_\sigma(p^{1-2\sigma})$.
+
+For $k\le p^{1/(2\sigma)}$, the ratio of the per-pair error to
+its main term is $O_\sigma((k/p)^{2\sigma-1})$.
+For $p^{1/(2\sigma)}<k\le p$ the total error is
+$O_\sigma(p^{2-2\sigma-1/(2\sigma)})$. The latter exponent is
+$-(2\sigma-1)^2/(2\sigma)$ and $W_{\sigma,p}(p)\ge1$, proving
+the relative formula. At $\sigma=1/2$, the harmonic sum over
+$d\le p/k$ is $O(\log(2p))$, with the remaining tail bounded by
+Gaussian decay. Hence throughout $1/2\le\sigma<1$,
+$\mathcal M_{\sigma,p}\ll_\sigma W_{\sigma,p}(p)\log(2p)$.
+
+For any fixed integer $j\ge1$ one has
+\[
+ A_p(T)^j\le p^{o(1)}(p+T^{2j}/p).
+\]
+Color primes independently in two colors, retaining first coordinates
+using just the first color and second coordinates using just the other.
+This retains $p^{-o(1)}$ of the pairs for a suitable coloring since
+$\omega(uv)=o(\log p)$ for $u,v\le p$. Their $j$-fold products are
+primitive and of height $\le T^j$. Apply the angle estimate and the
+ordinary divisor bound on multiplicities for fixed $j$.
+For $T=p^x$, $1/(j+1)\le x\le1/j$, use this estimate at $j,j+1$
+to bound the contribution from heights in $(T/2,T]$ by
+\[
+ \ll_\sigma p^{\min\{1/j-2\sigma x,\ (2-2\sigma)x-1/(j+1)\}+o(1)}
+ \le p^{(1-\sigma)/j-\sigma/(j+1)+o(1)}.
+\]
+The last exponent is $\le\max(0,1-3\sigma/2)$ for all $j$.
+Indeed, while its numerator $(1-2\sigma)j+1-\sigma$ is positive,
+it is nonincreasing in $j$ and its denominator increases.
+Use fixed $j\le J$ and the trivial count below $p^{1/(J+1)}$,
+sum the dyadic intervals, then let $J\to\infty$.
+We can sharpen the bound around $x=3/4$.
+For $p^{0.748}\le T\le p^{0.752}$ put $T_*=p^{3/4}\sqrt{\log p}$.
+The primitive estimate from Theorem~\ref{central}
+applies below $T_*$. Combining it with $A_p(T)\le p$ above $T_*$
+gives
+\begin{equation}\label{eq:peak}
+ \frac{A_p(T)}{T^{2\sigma}}\ll
+ p^{1-3\sigma/2}(\log p)^{-\sigma}
+ \begin{cases}
+ (T/T_*)^{3/2-2\sigma},&T\le T_*,\\
+ (T/T_*)^{-2\sigma},&T>T_* .
+ \end{cases}
+\end{equation}
+For $1/2<\sigma\le2/3$ these factors sum geometrically.
+If $\sigma<2/3$, all other scales save a fixed power on the
+exponent $1-3\sigma/2$, since equality in the initial bound
+is possible only for $j=1$ and $x=3/4$, and the smallest
+scales are handled trivially. Use the relative formula to obtain
+the claimed upper bound.
+
+\smalltitle{The subpower estimate.}
+Let $2/3\le\sigma<1$, $\beta=2-2\sigma$, $R=\log p$,
+$L=\log R$, $A=\log T$ and $k=\lfloor R/A\rfloor$.
+Fix $t_0>1/(2\sigma-1)$ and consider
+$R^{\beta/2}\le A\le\epsilon R$ for a sufficiently small fixed
+$\epsilon>0$. Set
+\[
+ t=\min\{t_0,(L-\log L)/\log k\}.
+\]
+Here $1\le t\le t_0$ and $k^t\le R/L$ for large $p$.
+For $d_k(n)$ counting ordered factorizations into $k$ factors we claim
+\[
+ \sum_{n\le p}d_k(n)^t\le p\exp(O_{t_0}(R/L)).
+\]
+Apply Rankin's bound with exponent $s=1+1/L$. At primes
+$\ell\le\sqrt R$, the local series is at most
+$(1-\ell^{-s/t})^{-kt}$ by the inequality between the $t$-norm
+and the $1$-norm. The sum of its logarithms is
+$\ll_{t_0} k\sum_{n\le\sqrt R}n^{-1/t}
+\ll_{t_0} k L R^{(1-1/t)/2}=O_{\sigma,t_0}(R/L)$.
+For the last estimate use $k\le R^{1-\beta/2}$ and $k\le R^{1/t}$,
+which give $k R^{(1-1/t)/2}\le\sqrt{kR}$.
+At primes $\ell>\sqrt R$ the series is bounded by
+$(1-\ell^{-s})^{-k^t}$, by comparing successive local coefficients using
+$((k+i)/(1+i))^t\le(k^t+i)/(1+i)$ for $i\ge0$.
+Their log contribution is $O(k^t)$ since
+$\sum_{\ell>\sqrt R,\ \ell\ {\rm prime}}\ell^{-1-1/L}=O(1)$
+by partial summation with the prime counting bound.
+This proves the claim.
+
+The coloring above costs a factor $\exp(O_\sigma(A/L))$, by
+$\omega(uv)!\le uv\le T^2$. Apply H\"older to the multiplicities
+of the $O(p)$ distinct $k$-fold products to obtain
+\[
+ \left(A_p(T)\exp(-O_\sigma(A/L))\right)^k
+ \le (O(p))^{1-1/t}\left(\sum_{n\le p}d_k(n)^t\right)^{2/t}.
+\]
+Since $R/k=A+O(A^2/R)$, this yields
+\[
+ \log(A_p(T)T^{-2\sigma})\le
+ (1/t-(2\sigma-1))A+O_{\sigma,t_0}(A/L+A^2/R).
+\]
+If $t=t_0$ this is negative for small enough $\epsilon$ and large
+$p$. Otherwise $k\ge (R/L)^{1/t_0}$, so $A^2/R=O(A/L)$ and the
+last bound is at most
+\[
+ \frac{A}{L-\log L}\log\left(\frac{C_\sigma R^\beta L^{1-\beta}}A\right)
+ \ll_\sigma (R/L)^\beta,
+\]
+on fixing $t_0$ in terms of $\sigma$. Here $x\log(Y/x)\le Y/e$.
+For $A<R^{\beta/2}$ the trivial bound suffices, while $A>\epsilon R$
+is covered by finitely many fixed $j$ above. Their total
+contribution is $o(1)$. For $\sigma>2/3$ all these exponents are
+strictly negative. At $\sigma=2/3$ the only possible equality is
+at $x=3/4$ with $j=1$. Outside $p^{0.748}\le T\le p^{0.752}$
+there is still a fixed power saving. Inside, \eqref{eq:peak}
+gives a dyadic sum of order $O((\log p)^{-2/3})$.
+Summation proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:trunc}
+For fixed $2/3\le\sigma<1$ and
+$(2-2\sigma)/(1+d_0)<b<1$, let $X=\lfloor\exp((\log Q)^b)\rfloor$.
+One has
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ \left|\mathcal M_{\sigma,p}-\zeta(2\sigma)W_{\sigma,p}(X)\right|=o(1).
+\]
+In particular
+\[
+ \log\left(\frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}\mathcal M_{\sigma,p}\right)
+ \le (\log Q)^{(2-2\sigma)/(1+d_0)+o(1)}.
+\]
+\end{theorem}
+\begin{proof}
+We use
+\[
+ F(z)=\max_{0\le d\le d_0}\{2(1-z)f(d)-(2z-1)d\},
+ \quad \tfrac12\le z\le1.
+\]
+It is nonincreasing. For $1/2\le z\le b_0$ the maximum is
+at $d_0$ since $f'(d)=2/(6+5d)^2$.
+Hence $1+F(z)=2-(1+d_0)z$ there. As
+$b_0>(2/3)/(1+d_0)$, the bound for $b=b_0$ suffices for
+all $b>b_0$. Thus assume $b\le b_0$.
+For $X\le T\le\exp((\log Q)/\log\log Q)$ the mean of $A_p(T)$
+is at most $T^{2-(1+d_0)b+o(1)}$. Indeed, along any subsequence
+with $\log\log T/\log\log Q\to z\in[b,1]$, use
+Theorem~\ref{thm:rough} if $z\le1/2$ and Theorem~3
+of \cite{C} with exponent $1+F(z)$ otherwise.
+Higher scales up to $p^\epsilon$ for sufficiently small
+fixed $\epsilon>0$ satisfy $A_p(T)\le T^{2\sigma-c}$
+for some $c>0$ by the case $t=t_0$ above.
+Thus the dyadic contributions up to this point are bounded
+by a geometric series starting at $O(X^{-c'})$ for some $c'>0$.
+The remaining tail is $o(1)$ pointwise, including at $\sigma=2/3$,
+by the last paragraph of the previous proof.
+The relative error in Theorem~\ref{thm:shift} is absolutely $o(1)$
+by its subpower estimate. This proves the truncation.
+Apply the trivial bound on $W_{\sigma,p}(X)$ and let $b$ approach
+$(2-2\sigma)/(1+d_0)$ from above.
+\end{proof}
+
+\section{Primes with one common quotient}
+Put $R=\log Q$ and $L=\log R$. Define
+\[
+ B_{\rm pt}=\frac{4286}{2353}=1.821504\ldots,\qquad
+ B_{\rm av}=\frac{\sqrt{65}-5}{2}=1.531128\ldots,
+\]
+\[
+ F_p(X)=\max_{c\in\mathbb F_p}\#\{\ell\le X:\ell\ne p
+ \text{ prime},\ q_p(\ell)=c\}.
+\]
+\begin{theorem}\label{cut}
+For every $B>B_{\rm pt}$ there is $\eta>0$ such that
+$F_p(X)\le X^{1-\eta}$ for all sufficiently large $Q$, all
+$p\in\mathcal P_Q$ and all $R^B\le X\le p$. For $B>B_{\rm av}$
+the conclusion holds outside $O_B(Q^{1-\eta})$ primes in
+$\mathcal P_Q$. In particular the least positive integer $n$
+with $q_p(n)\ne0$ is at most $(\log p)^{B_{\rm pt}+o(1)}$.
+\end{theorem}
+
+The pointwise exponent in \cite[Theorem 28]{SSV} was $5977/3276$.
+We use the same additive energy bound. A large set of primes of
+one quotient would itself improve the auxiliary estimate for
+small reduced fractions.
+
+\begin{proof}
+For $R^8\le X\le p$ use $k=\lceil 2\log p/\log X\rceil$. Products
+of $k$ primes with the same quotient are in one coset modulo $p^2$,
+so
+\[
+ F_p(X)^k/k!\le 2 X^k/p,\qquad F_p(X)\le 2kX^{2/3}.
+\]
+Here $k\le3\log p/\log X\le 3R$, giving a fixed power saving.
+This range is uniform in both assertions.
+
+For the pointwise result we may take $B_{\rm pt}<B<2$.
+Failure of a fixed power saving would give a sequence with
+$R^B\le X\le R^8$, $p\in\mathcal P_Q$, and a set of $X^{1-o(1)}$
+primes up to $X$ with a common quotient.
+Work on this sequence. Put $d=2/B-1$. For $0\le x\le1/j$ and
+each fixed positive integer $j$ we claim
+\begin{equation}\label{fill}
+ A_p(p^x)\le p^{x+d(1/j-x)+o(1)} .
+\end{equation}
+Color primes to separate the two coordinates. A suitable coloring
+retains at least $p^{-o(1)}$ of the reduced pairs by
+$\omega(uv)\ll R/L$. Their $j$-fold products therefore give
+$A_p(p^x)^j p^{-o(1)}$ or more distinct reduced pairs $(U,V)$ by
+the divisor bound. Discard the primes dividing $UV$ from the common
+quotient set, losing $O(R/L)$, and split the rest into two equal
+parts up to rounding. Multiply $U,V$ by products of
+\[
+ k=\left\lfloor(1-jx)\log p/\log X\right\rfloor
+\]
+distinct primes from the respective parts. These pairs are reduced,
+have height at most $p$, and still have equal quotient. The number
+of choices per $(U,V)$ is at least
+$p^{2(1-jx)(1-1/B)-o(1)}$. Indeed for each part of size $m$ use
+$\binom{m}{k}\ge(m/k)^k$ and $\log k\le L+O(1)$ if $k>0$.
+A final pair recovers $(U,V)$ up to $p^{o(1)}$ choices. At most
+$p-1$ final pairs are possible, since their ratios lie in the
+kernel and two distinct reduced fractions of height at most $p$
+have nonzero determinant of magnitude less than $p^2$.
+This proves \eqref{fill}.
+
+For $1/(j+1)\le x\le1/j$, the ordinary $(j+1)$-fold product bound
+$A_p(p^x)^{j+1}\le p^{o(1)}(p+p^{2(j+1)x-1})$
+follows by the same coloring and determinant separation
+\cite[Section 2]{C}. Together these give
+\[
+ A_p(p^x)\le p^{x+\min\{d(1/j-x),x-1/(j+1)\}+o(1)}
+ \le p^{x+d/((1+d)j(j+1))+o(1)}.
+\]
+For $x\le1/5$ we can take $j\ge5$. To see uniformity, take
+$j\le J$ for a fixed $J$ with $1/(J+1)<(2-B)/60$, and use the
+trivial count at smaller scales. Summing over common divisors gives
+\begin{equation}\label{smallD}
+ D_p(Y)\le Yp^{E+o(1)},\qquad E=\frac{2-B}{60},\qquad
+ 1\le Y\le p^{1/5}.
+\end{equation}
+Choose a fixed $s$ satisfying
+\[
+ \frac{71}{39}+\frac E3<s<B .
+\]
+This is possible precisely because $B>B_{\rm pt}$. Let
+$\Gamma_p$ be the kernel of $q_p$ on the units modulo $p^2$.
+For any coset $C$ put $S_C(r)=\sum_{a\in C}e(ra/p^2)$.
+The additive energy estimate of \cite[Theorem 24]{SSV} gives
+\[
+ \sum_{r\bmod p^2}|S_C(r)|^4
+ =p^2 E_+(\Gamma_p)\le p^{2+32/13+o(1)} .
+\]
+Here $E_+$ counts ordered quadruples with equal pairwise sums.
+We have $S_C(rg)=S_C(r)$ for $g\in\Gamma_p$. Thus the fourth powers
+over unit coset representatives sum to at most $p^{1+32/13+o(1)}$.
+Put $Y=p^{2-s}<p^{1/5}$. Let $n_i$ count the positive frequencies
+up to $Y$ in each coset. By \eqref{smallD} and H\"older,
+\[
+ \sum_{1\le r\le Y}|S_C(r)|
+ \le Y^{1/2}\Big(\sum n_i^2\Big)^{1/4}
+             p^{(1+32/13)/4+o(1)}
+ \le p^{(3(2-s)+E+1+32/13)/4+o(1)}\le p^{1+o(1)} .
+\]
+Indeed $\sum n_i^2=D_p(Y)$. Majorize $[1,p^s]$ by a constant
+times $w(n/p^s)$, $w(z)=(\sin(\pi z/2)/(\pi z/2))^2$ with
+$w(0)=1$. Its Fourier transform is bounded and supported on
+$[-1/2,1/2]$. Poisson summation on residue classes therefore gives
+\[
+ \#\{n\le p^s:n\bmod p^2\in C\}
+ \ll p^{s-2}\sum_{|r|\le Y}|S_C(r)|\le p^{s-1+o(1)}.
+\]
+But products of $\lfloor s\log p/\log X\rfloor$ distinct primes
+from our set give at least $p^{s(1-1/B)-o(1)}$ different integers
+in one coset. This is a contradiction since $s<B$.
+The least nonzero assertion follows by the prime number theorem,
+using $B$ arbitrarily close to $B_{\rm pt}$ from above.
+
+For the mean assertion take $B_{\rm av}<B<8$ and use
+\cite[Section 4, eq.~(11)]{C}. Choose $\kappa>0$ sufficiently small
+that $2-(1+2\kappa)/B>\nu$, where $\nu=(35-\sqrt{65})/20$.
+Choose $0<\xi<\min(1/4,2-(1+2\kappa)/B-\nu)$.
+For $T=\lfloor\exp(\sqrt R\,L)\rfloor$, any
+$b\in[B,8]$ with $F_p(R^b)>R^{b-\kappa}$ gives, by taking
+products of $\lfloor\log T/(bL)\rfloor$ distinct primes,
+\[
+ C_p(T)\ge T^{2-(1+2\kappa)/b+o(1)}>T^{\nu+\xi}.
+\]
+This is uniform in $b$. The single exceptional set has size
+$O_\xi(Q^{1-\xi/2})$ by the cited estimate.
+Taking $\eta$ small enough proves the result.
+\end{proof}
+
+\section{An approximation near the line of absolute convergence}
+Write $\mathcal S(y)$ for all positive integers supported on primes
+$\le y$, including one. Let $\rho$ denote the Dickman function,
+equal to one on $[0,1]$ and satisfying $u\rho'(u)=-\rho(u-1)$
+for $u>1$. Define
+\[
+ \mathcal U_{\sigma,p}(y)=
+ \sum_{\substack{m,n\in\mathcal S(y)\\q_p(m)=q_p(n)}}
+          \left(\frac{2}{m^2+n^2}\right)^\sigma,\qquad
+ I(t)=\int_0^\infty e^{2tu}\rho(u)^2\,du.
+\]
+All occurrences of $y$ in these sums have $y<p$.
+
+\begin{theorem}\label{strip}
+Fix $Z\ge0$ and put $\sigma=1-z/L$ with $0\le z\le Z$.
+For fixed $B>B_{\rm pt}$ and $y=R^B$, uniformly in $p\in\mathcal P_Q$,
+\[
+ \mathcal M_{\sigma,p}=\mathcal U_{\sigma,p}(y)+o(1)
+ \le \big(\pi B I(Bz)+o(1)\big)L.
+\]
+For any fixed $B>B_{\rm av}$ we have
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ |\mathcal M_{\sigma,p}-\mathcal U_{\sigma,p}(R^B)|=o(1),
+ \qquad
+ \overline{\mathcal M}_{\sigma,Q}\le(\pi B I(Bz)+o(1))L.
+\]
+In particular the leading coefficients in these upper bounds at
+$\sigma=1$ can be taken to be $\pi B_{\rm pt} I(0)$ and $\pi B_{\rm av} I(0)$.
+\end{theorem}
+
+\begin{proof}
+For $9/10\le\sigma\le1$ the reflected integral from the proof of
+Theorem~\ref{thm:shift} has principal cost
+$O(p^{1-2\sigma}\log p)$ by Gaussian decay above one. Complete
+the first integral down to zero for primitive pairs of height
+$k\le p$. Summing over multiples first and using
+$\sum_{d\ge1} e^{-d^2 k^2 y^2}\ll1/(ky)$, the missing initial
+interval costs $\ll p^{1-2\sigma}/k$ per pair. The reflected weight
+costs the same by integrating $y_0^{4\sigma-2}y^{-2\sigma}/k$
+over $[y_0,\infty)$. Terms with $dk>p$ in the completed first
+integral cost $\ll p^{1-2\sigma}/k$ as well. The primitive tail
+$k>p$ costs $O(p^{1-2\sigma})$ by the earlier Gaussian estimate.
+Using $\sum_{k\le p}(A_p(k)-A_p(k-1))/k\le p^{1/4+o(1)}$
+from the initial packing bound gives, uniformly,
+\[
+ \mathcal M_{\sigma,p}=
+ \sum_{\substack{m,n\le p,\ p\nmid mn\\q_p(m)=q_p(n)}}
+           (2/(m^2+n^2))^\sigma+o(1).
+\]
+
+\smalltitle{Removing large prime factors.}
+For fixed $D>0$ and $u\ge0$ we have
+\begin{equation}\label{merten}
+ \sum_{m\in\mathcal S(R^D)}m^{-1+u/L}\ll_{D,u} L.
+\end{equation}
+Indeed compare the Euler product with that at one using Mertens'
+theorem. The difference of the logarithms is
+$O_{D,u}(1+L^{-1}\sum_{\ell\le R^D}(\log\ell)/\ell)=O_{D,u}(1)$,
+with $\ell$ prime. In particular the part with $m>p$ is
+$O_{D,Z}(L p^{-1/L})$ at exponent $\sigma$, by taking $u=Z+1$.
+
+Take $D>\max(8,B)$ and write $m=m_0 r,n=n_0 s$ with $m_0,n_0$
+supported on primes $\le R^D$ and all primes of $rs$ larger
+than $R^D$. For $R^D\le X\le p$ the number of such rough
+integers $r\le X$ with a specified quotient is at most $X^{1-1/6}$
+for sufficiently large $Q$. To see this, take
+$k=\lceil 2\log p/\log X\rceil$. Every product of $k$ such integers
+is in one coset, and has at most
+$k^{k\log X/(DL)}$ representations by distributing the prime
+factors. The count is at most
+\[
+ (2 X^k/p)^{1/k} k^{\log X/(DL)}
+ \le 2X^{1-1/3+1/D+o(1)} .
+\]
+Here we count only integers prime to $p$.
+
+If $rs>1$, take $r\ge s$ by symmetry and $X/2<r\le X$.
+For each $m_0,n_0,s$ the quotient of $r$ is specified.
+Bound the weight by $(mn)^{-\sigma}$. For fixed $m_0,n_0$
+the remaining sum over $r,s$ in this range costs at most
+\[
+ \ll X^{1-1/6-\sigma}\sum_{s\le X}s^{-\sigma}
+ \ll X^{-1/6+2Z/L}(1+\log X).
+\]
+Sum dyadically from the upper endpoint $p$ down to $R^D$,
+and apply \eqref{merten} twice. The total is $o(1)$.
+
+Among the remaining pairs suppose some prime factor exceeds $R^B$.
+Write $m=m_1\ell$ by symmetry, where $\ell>R^B$ is one such prime.
+Given $m_1,n$ the quotient of $\ell$ is fixed. By Theorem~\ref{cut},
+the sum of $\ell^{-\sigma}$ for this quotient over $R^B<\ell\le R^D$
+is $\ll R^{-B\eta/2}$ by dyadic summation, for all primes in the
+pointwise range and off the exceptional set in the mean range.
+Applying \eqref{merten} twice again gives $o(1)$.
+Extending the remaining smooth sums to infinity costs $o(1)$
+by the tail estimate after \eqref{merten}. On exceptional primes
+both moments are $O(L^2)$ already by the first removal step.
+This proves the assertions about absolute differences.
+
+\smalltitle{The leading coefficient.}
+Dropping the quotient condition we now show that, for $P=\log y=BL$,
+\begin{equation}\label{dick}
+ \sum_{m,n\in\mathcal S(y)}
+  (mn)^{-\sigma}\sech^{\sigma}(\log(m/n))
+ =(\pi I(Bz)+o(1))P .
+\end{equation}
+The summand is exactly $(2/(m^2+n^2))^\sigma$.
+Give each point $\log m$ with $m\in\mathcal S(y)$ mass $1/m$,
+and denote the resulting measure by $\mu$. Any interval of length
+one has bounded mass by comparison with all integers.
+Write $x=\log m$, $v=\log n$, and $t=Bz$. The integrand against
+$d\mu(x)d\mu(v)$ is
+$e^{t(x+v)/P}\sech^{\sigma}(x-v)$.
+For each $x$ the contribution from $|v-x|>K$ after integrating in
+$v$ is $\ll_{B,Z} e^{2tx/P} e^{-K/2}$, by summing over unit
+intervals. The total from $x>AP$ with any $v$ is
+$O_{B,Z}(e^{-A}P)$ by \eqref{merten} at a larger fixed exponent,
+and that from $x<\epsilon P$ is $O_{B,Z}(\epsilon P+1)$.
+
+For fixed $0<\epsilon<A$ and bounded $\alpha<\beta$ fixed, the
+classical Dickman theorem \cite{Dickman} and partial summation give
+\[
+ \mu([x+\alpha,x+\beta])=(\beta-\alpha)\rho(x/P)+o(1)
+ \quad(\epsilon P\le x\le AP).
+\]
+Indeed the count of smooth numbers up to $w$ is
+$w(\rho(\log w/P)+o(1))$ uniformly on such compact ranges.
+Uniformity follows also from the fixed-parameter limit by
+monotonicity in the smoothness bound and continuity of $\rho$.
+Using step functions on $[-K,K]$, the integral over $|v-x|\le K$
+therefore equals, uniformly on this range of $x$,
+\[
+ e^{2tx/P}\rho(x/P)\int_{-K}^K\sech(u)\,du+o(1).
+\]
+Apply the same interval estimate on successive unit intervals
+of $x$ and take a Riemann sum. Then let $K,A\to\infty$ and
+$\epsilon\downarrow0$. The tail bounds justify these limits
+uniformly in $z$, and $\int_{\mathbb R}\sech u\,du=\pi$.
+This proves \eqref{dick} and the theorem.
+\end{proof}
+
+\smalltitle{A saving when the quotient at two is nonzero.}
+At $\sigma=1$ and $q_p(2)\ne0$ the upper bound from
+\eqref{dick} for $\mathcal U_{1,p}(y)$ can be divided by three
+up to $o(L)$. Write $m=2^i a,n=2^j b$ for odd $a,b$.
+For each $a,b$ the quotient condition specifies $k=i-j$ modulo $p$.
+After summing over the common powers of two the weight for $k$ is
+\[
+ \frac{4}{3ab}\,2^{-|k|}\sech(\log(a/b)+k\log2)
+ \le \frac{4}{3ab}\sech(\log(a/b)).
+\]
+The inequality follows from $\cosh(x+y)\ge e^{-|y|}\cosh x$.
+There is at most one such $k$ of absolute value $<p/2$.
+The rest cost $O(2^{-p/2}L^2)$ by \eqref{merten}.
+For the sum over odd $a,b$ the interval estimate in the proof of
+\eqref{dick} has density $\rho(x/P)/2$, by subtracting the even
+terms. Thus the coefficient is multiplied by $(4/3)(1/2)^2=1/3$.
+
+Consequently if $\overline\delta_2$ denotes the upper relative
+density of Wieferich primes in base two, then
+\[
+ \limsup_{X\to\infty}
+ \frac{\sum_{2<p\le X}\mathcal M_{1,p}}{\pi(X)\log\log X}
+ \le \pi B_{\rm av} I(0)\,\frac{1+2\overline\delta_2}{3}.
+\]
+Indeed apply the two bounds on dyadic prime intervals, discard
+the power-saving exceptional sets using the pointwise estimate,
+then decrease $B$ to $B_{\rm av}$.
+
+\section{A cubic moment of the individual integrals}
+
+Put $\Theta_{\chi}(y)=\sum_{n\ge1}\chi(n)e^{-n^2y^2}$. Write $E_{p,h}$ for the ratio of integrals defining $\mathcal M_p$,
+so $\mathcal M_p=p^{-1}\sum_{1\le h<p} E_{p,h}$. By reflection,
+\[
+ E_{p,h}=\frac{2}{c}\int_{\sqrt\pi/p}^{\infty}
+                  |\Theta_{\chi_{p,h}}(y)|^2\,dy,
+ \qquad c=\frac{\sqrt\pi}{2\sqrt2}.
+\]
+Let $D_p(X)$ count positive pairs $m,n\le X$ prime to $p$ with equal
+Fermat quotients. Completing the sum over $h$ on this interval gives
+\begin{equation}\label{eq:feedback}
+ D_p(Q)\ll Q(\mathcal M_p+1),\qquad
+ \log Q\ll\mathcal M_p\ll Q^{1/4+o(1)} .
+\end{equation}
+Indeed the principal contribution is at most $\sqrt2$ as in the
+proof of the second moment criterion. On
+$[\sqrt\pi/p,2\sqrt\pi/p]$, the kernel
+$\exp(-(m^2+n^2)y^2)$ is bounded below by an absolute positive
+constant for $m,n\le Q$. Keeping only the diagonal over the full
+upper interval gives $\mathcal M_p\ge 2\log p-O(1)$.
+The upper bound follows from Theorem~\ref{central}.
+
+\begin{theorem}\label{thm:cubic}
+Uniformly as $Q$ tends to infinity,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+ \frac1{p\sqrt{\mathcal M_p}}
+ \sum_{h=1}^{p-1}E_{p,h}^{\,3}\le Q^{1+o(1)}.
+\]
+In particular the same average without the factor
+$\mathcal M_p^{-1/2}$ is at most $Q^{9/8+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+Restrict to a class $\mathcal S$ with
+$U\le\mathcal M_p<2U$, $U\ge1$. For $N=(Q\log Q)^3$ we claim
+\begin{equation}\label{eq:cubicsieve}
+ \sum_{p\in\mathcal S}\sum_{h=1}^{p-1}
+ \left|\sum_{n\le N}a_n\chi_{p,h}(n)\right|^2
+ \le Q^{3+o(1)}U^{1/2}\sum_{n\le N}|a_n|^2.
+\end{equation}
+We give the changes to the restricted sieve proof in Section~2 of
+\cite{C}. In the dual Gauss expansion
+the coefficients at frequencies $a/p^2$, $a$ a unit, are constant
+on a fiber $q_p(a)=z$ and have squared norm bounded by that of
+the original coefficients. Weighting the dual norm by a multiple
+of $w(n/N)$, where
+$w(x)=(\sin(\pi x/2)/(\pi x/2))^2$ and $w(0)=1$, Poisson
+summation and $2|bb'|\le |b|^2+|b'|^2$ reduce the bound to
+$O(N)$ times the largest average over a fiber of the number of
+neighbors within distance $1/N$ modulo one.
+
+The same prime contributes one neighbor. For $q\ne p$, a neighbor
+$b/q^2$ determines
+$m\equiv aq^2-bp^2\bmod p^2q^2$ with $|m|\le Q^4/N\le Q$.
+Conversely $p,q,m$ determine $a,b$ modulo the respective squares.
+The total for a fiber over all other primes is therefore bounded
+by the count of $q\in\mathcal S\setminus\{p\}$, $|m|\le Q$,
+$p\nmid m$ with $q_p(m)=z+2q_p(q)$. Majorize by a multiple of
+$w(m/Q)$ and apply orthogonality. The principal term is $O(Q)$.
+For $h\ne0$ put
+\[
+ U_h=\sum_{m\in\mathbb Z}w(m/Q)\chi_{p,h}(m),\qquad
+ V_h=\sum_{q\in\mathcal S\setminus\{p\}}\chi_{p,2h}(q).
+\]
+Poisson summation gives $U_h$ as $Q/p$ times a scalar of modulus
+one times a sum of $\overline{\chi_{p,h}}(r)$ with coefficients
+$\widehat w(rQ/p^2)$ supported on $|r|\le p^2/Q\le Q$.
+Orthogonality, separating the signs of $r$, gives
+\[
+ \frac1p\sum_{h\ne0}|U_h|^2\ll D_p(Q)\ll QU,\qquad
+ \frac1p\sum_{h\ne0}|V_h|^2\ll Q .
+\]
+In the second bound, unequal primes give reduced pairs with equal
+quotients, so determinant separation applies. Cauchy--Schwarz now
+bounds the fiber total by $O(Q\sqrt U)$. Division by $p-1$ proves
+\eqref{eq:cubicsieve}.
+
+The integral over $y\ge1$ is bounded absolutely. For
+$1/Q\le y\le1$ truncate $\Theta$ at $n\le Q\log Q$, with error
+smaller than any power of $Q^{-1}$. Denote the truncation by $T_{p,h}(y)$.
+H\"older with measure $dy/y$ yields
+\[
+ E_{p,h}^3\ll 1+(\log Q)^2
+       \int_{1/Q}^1 y^2|T_{p,h}(y)|^6\,dy .
+\]
+The coefficients $a_n(y)$ of $T_{p,h}(y)^3$ are supported up to
+$N$ and independent of $p,h$. Cauchy--Schwarz on the ordered
+factorizations gives
+\[
+ \sum_n |a_n(y)|^2\le
+ \max_{n\le N}d_3(n)
+ \left(\sum_{m\le Q\log Q}e^{-2m^2y^2}\right)^3
+ \le Q^{o(1)}y^{-3}.
+\]
+Thus \eqref{eq:cubicsieve} and integration bound
+$\sum_{p\in\mathcal S}\sum_{h=1}^{p-1}E_{p,h}^3$ by
+$Q^{3+o(1)}U^{1/2}$. Divide by $U^{1/2}$ and sum over the
+$O(\log Q)$ dyadic classes in \eqref{eq:feedback}. This gives
+the first bound by the prime number theorem and the second by
+\eqref{eq:feedback}.
+\end{proof}
+
+\section{An amplifier supported on powers of a fixed base}
+
+For a fixed integer $a\ge2$ and $1\le J<p$ put
+\[
+ F_J(z)=\frac1J\left|\sum_{j=0}^{J-1}z^j\right|^2,\qquad
+ \mathcal A_{p,a}(J)=\frac1p\sum_{h=1}^{p-1}
+ F_J(\chi_{p,h}(a))E_{p,h}.
+\]
+For sufficiently large $p$ the base is a unit. If $q_p(a)=0$,
+then $\mathcal A_{p,a}(J)=J\mathcal M_p$. At all other primes the
+values $\chi_{p,h}(a)$ run through the nonidentity $p$th roots
+and $p^{-1}\sum_{h=1}^{p-1}F_J(\chi_{p,h}(a))=1-J/p$.
+Consequently the relative frequency of Wieferich primes to base $a$
+in $\mathcal P_Q$ is at most
+\[
+ \frac{\overline{\mathcal A}_{Q,a}(J)}{J(2\log Q-O(1))}.
+\]
+For $J=1+\lfloor\eta\log Q/\log a\rfloor$, $\eta>0$ fixed, this
+uses powers at most $Q^\eta$. Any $o_a((\log Q)^2)$ upper bound on
+the numerator gives density zero by dyadic summation. An estimate
+$O_a(\log Q)$ would give relative frequency $O_a(1/\log Q)$.
+These mean estimates are unproved.
+
+\smalltitle{The contribution away from Wieferich primes.}
+The cubic moment gives an unconditional bound for one part of
+the amplified mean. At a prime with $q_p(a)\ne0$ we have
+\[
+ p^{-1}\sum_{h=1}^{p-1}F_J(\chi_{p,h}(a))^{3/2}\le J^{1/2},
+\]
+by $F_J\le J$ and its first moment. H\"older and
+Theorem~\ref{thm:cubic} therefore give
+\[
+ \frac1{|\mathcal P_Q|}\sum_{\substack{p\in\mathcal P_Q\\q_p(a)\ne0}}
+ \frac{\mathcal A_{p,a}(J)}{\mathcal M_p^{1/6}}
+ \le Q^{1/3+o(1)}J^{1/3}.
+\]
+In particular for $J=\lfloor Q^\eta\rfloor$ with $1/2<\eta<1$,
+the mean of $\mathcal A_{p,a}(J)/(J\mathcal M_p)$ differs from
+the Wieferich frequency by at most $Q^{(1-2\eta)/3+o(1)}$.
+This last test uses much longer powers. It leaves the Wieferich
+contribution itself to be estimated.
+
+\smalltitle{A single square-integrable weight.}
+A variant with a fixed singular profile is obtained from
+$w(z)=1-\log|1-z|$ on the unit circle with Haar probability.
+This function lies in $L^2$, has mean one and is bounded below by
+$1-\log2$. Its Fej\'er means are
+\[
+ w_J(z)=1+\sum_{j=1}^J\left(1-\frac{j}{J+1}\right)
+                  \frac{\Re(z^j)}{j}.
+\]
+Indeed expand $-\Re\log(1-rz)$ and let $r$ increase to one in
+$L^2$, using square summability of $1/j$.
+The means preserve the lower bound and satisfy
+$w_J(1)=1+\sum_{j=1}^J1/j-J/(J+1)=\log J+O(1)$.
+The same argument, replacing $F_J$ by $w_J$, now requires an
+$o(\log J\log Q)$ bound for the weighted mean. For example, at
+$J=\lfloor\log Q\rfloor$ any $O_a(\log Q)$ bound suffices.
+Regularization is essential because the unregularized weight is
+infinite at the very point to be detected.
+
+\section{Removing small prime factors in the twisted theta sum}
+
+Let $H=\lfloor\exp(\log Q/\log\log Q)\rfloor$ and
+$P_H=\prod_{\ell\le H,\ \ell\ {\rm prime}}\ell$. Write
+\[
+ B_H(\chi)=H^{-1/2}\sum_{b\le H}\chi(b),\qquad
+ \Theta_{\chi,H}(y)=\sum_{\substack{n\ge1\\(n,P_H)=1}}
+                   \chi(n)e^{-n^2y^2}.
+\]
+On $\Re s>1$ the Mellin transform of this last function is
+\[
+ \tfrac12\Gamma(s/2)L(s,\chi)
+          \prod_{\ell\mid P_H}(1-\chi(\ell)\ell^{-s}),
+\]
+where the product runs over primes. We use only the indicated
+part of its squared integral, without assuming a reflection identity
+after removing the Euler factors. Set
+\[
+ \mathcal R_p(H)=\frac1{pc}\sum_{h=1}^{p-1}|B_H(\chi_{p,h})|^2
+       \int_{H^2/p}^\infty|\Theta_{\chi_{p,h},H}(y)|^2\,dy.
+\]
+Then uniformly for $p\in\mathcal P_Q$,
+\begin{equation}\label{eq:roughclaim}
+ \mathcal R_p(H)+O(1/H)\ \ge\
+ (e^{-\gamma}+o(1))\frac{\log Q}{\log H}\frac{C_p(H)}H.
+\end{equation}
+Here $\gamma$ is Euler's constant. Hence a mean upper bound
+$(M e^{-\gamma}+o(1))\log Q/\log H$ for this integral suffices
+for $\overline C_Q(H)\le (M+o(1))H$. The upper bound remains open.
+
+\begin{proof}
+Complete the $h$ sum. Since $|B_H(\chi_{p,0})|^2=H$ and
+$\sum_{n\ge1}e^{-n^2 y^2}\le\sqrt\pi/(2y)$, the principal cost is
+at most $\pi/(4cH)$. By orthogonality all terms are nonnegative
+and satisfy $q_p(bn)=q_p(dm)$, $b,d\le H$.
+The integer identities $bn=dm$ force $b=d$ and $n=m$, since $n,m$
+have no prime factor up to $H$. This exclusion is important for
+a dense amplifier. Without it, many pairs with $b\ne d$ would
+already contribute for every prime.
+
+Keep the terms $n=m$, which allow all $C_p(H)$ choices for $b,d$.
+For $X=p/H^2$ the lower bound is $C_p(H)/H$ times
+\[
+ \sum_{\substack{n\ge1\\(n,pP_H)=1}}
+   \frac{\operatorname{erfc}(\sqrt2 n/X)}n
+ =\sum_{\substack{n\le X\\(n,P_H)=1}}\frac1n+O(1).
+\]
+This follows from the linear error of $\operatorname{erfc}$ at
+zero and Gaussian decay beyond $X$, noting $X<p$.
+
+For completeness let $V=\prod_{\ell\mid P_H}(1-1/\ell)^{-1}$,
+again over primes, and denote the last harmonic sum by $S(X)$.
+Factoring each integer uniquely as a product of an integer counted
+by $S$ and one supported on primes up to $H$ gives
+$\log X+O(1)\le V S(X)$. In the opposite direction, put
+$Y=\exp(\sqrt{\log X\log H})$. The sum of $1/d$ over integers
+supported on primes up to $H$ and exceeding $Y$ is at most
+\[
+ \frac{V}{\log Y}\sum_{\ell\mid P_H}\frac{\log\ell}{\ell-1}
+ \ll V\frac{\log H}{\log Y}=o(V).
+\]
+Here the sum over primes follows by summing $(\log d)/d$ with
+geometric series and using Chebyshev's bound.
+Keeping $n\le X$ and $d\le Y$ in the harmonic sum up to $XY$
+therefore gives $(1-o(1))VS(X)\le\log(XY)+O(1)$.
+Mertens' product theorem and $\log X\sim\log Q$ finish the proof.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Dickman} K. Dickman,
+\emph{On the frequency of numbers containing prime factors of a
+certain relative magnitude}, Ark. Mat. Astr. Fys. \textbf{22A}
+(1930), no.~10, 1--14.
+\bibitem{SSV} I. D. Shkredov, E. V. Solodkova and I. V. Vyugin,
+\emph{Intersections of multiplicative subgroups and Heilbronn's
+exponential sum}, \href{https://arxiv.org/abs/1302.3839v3}{arXiv:1302.3839v3},
+Theorems 24 and 28.
+\bibitem{C} F. Slaughter, \emph{Collisions of Fermat quotients},
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/collisions.pdf}{research draft}.
+\bibitem{D} F. Slaughter, \emph{The diagonal in Fermat quotient collisions},
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/diagonal.pdf}{research draft}.
+\end{thebibliography}
+\endgroup
+\end{document}
