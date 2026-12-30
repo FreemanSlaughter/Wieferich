@@ -1,0 +1,345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Bounds and limitations for base-2 Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Bounds and limitations for\\[4pt] base-2 Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+Using eight cutoff choices in the estimates of Ogarko gives a slight improvement in the
+upper relative density of base-2 Wieferich primes. We construct a single
+set of primes with relative density above $0.525$ meeting all eight
+inequalities. We also show a rigidity property of the even-shift diagonal
+entries of Bachmann's matrix. Both results concern the scope of the
+method. The relative density zero question remains unresolved.
+\end{abstract}
+Let $\W=\{p>2:p\text{ is prime},\ p^2\mid 2^{p-1}-1\}$ and let
+$W_2(X)=\#(\W\cap[1,X])$. We use relative natural density with
+denominator $\pi(X)$ and take upper and lower limits as necessary.
+\begin{theorem}\label{new}
+Using the estimates in \cite[Section 8]{O}, we have
+\[
+ \limsup_{X\to\infty}\frac{W_2(X)}{\pi(X)}<0.663232301874.
+\]
+\end{theorem}
+This improves $0.663232425$ from \cite[Theorem 1.1]{O} by a little over
+$10^{-7}$. We vary the cutoffs, scales and weights. For any fixed positive integer $k$ the same conclusion holds for the base
+$\pm2^k$, since $q_p(\pm2^k)\equiv kq_p(2)\bmod p$ for odd $p$, where
+$q_p(a)=(a^{p-1}-1)/p$. The companion file
+\texttt{certificate.py} contains the numerical data and exact verification.
+
+\section{What the determinant estimates give}
+The argument in \cite{S} counts the logarithmic mass of the complementary
+primes using Bachmann's determinant \cite{B}. Its lower bound $1/54$
+comes from subtracting the cost $13m^2$ from the all-prime contribution
+$(27/2)m^2$, up to lower-order errors. A positive upper density of
+$\W$ is compatible with this inequality. Ogarko uses a larger prime
+range, different cutoffs for even and odd shifts, and further local
+divisibility. We first describe precisely which of those estimates we use.
+
+Write $z_+=\max(0,z)$, $d_0=808/9951$, and let $\mathcal D$ consist of
+$d_0$ and the seven terminating decimals in the table on the next page.
+For $t\ge0$ put
+\begin{align*}
+ P_{d_0}(t)&=\min(11t/12-1,\ t/3,\ 1-t/12)_+,\\
+ P_d(t)&=\min(t-1-d,\ 5t/12-d,\ 1-d,\ 1-t/12)_+
+       \qquad(d\ne d_0).
+\end{align*}
+
+\newpage
+The proof of (8.2) in \cite{O} gives, along multiples of a fixed integer
+depending only on $d$,
+\begin{equation}\label{input}
+ \sum_{p\in\W}P_d(p/n)\log p\le(\widehat R_d+o(1))n
+ \qquad (n\to\infty).
+\end{equation}
+For $d_0$ take the upper bound from \cite[Section 8.4]{O}. For every
+other $d$ we have $0.43\le d\le0.45$. Sections 8.1--8.3 of \cite{O}
+apply to every rational number in this range. In (8.1) choose the fixed
+lower cutoff $\eta=\alpha/65536$, where $\alpha=1+d$, $\beta=1-d$.
+The following integers give $10^{11}\widehat R_d$.
+\begin{center}\small
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+$d$ & cost integer & $d$ & cost integer\\
+\midrule
+$d_0$ & 235823683802 & 0.436929727674 & 219945810429\\
+0.444375131262 & 219001002074 & 0.436980254422 & 219939452150\\
+0.436244529626 & 220031958633 & 0.436975889047 & 219940001517\\
+0.437155700616 & 219917368304 & 0.436977474282 & 219939802021\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity the unrounded cost at $d\ne d_0$ is
+\[
+ \begin{aligned}
+ &2+\tfrac76\alpha^2-\alpha^2\log2
+ -\int_{\eta}^{\alpha}C_d(t)\,dt
+ -\int_{12/11}^{\alpha}(5t/12+\min(\beta,t/2)-1)\,dt
+ \\
+ &\qquad -\tfrac7{24}(12/7-\alpha)^2
+ -\tfrac12(12d-12/5)(d-\alpha/6).
+ \end{aligned}
+\]
+Here $D_i(z,t)=\min_{k\equiv i\bmod2}|z-kt|$ and $C_d(t)$ is the larger
+of $\min(t/3,D_0(\alpha,t),D_1(\beta,t))$ and
+$\min(2t/3,D_1(\alpha,t),D_0(\beta,t))$. The last two terms subtract
+the areas under the two pieces of $N_d$ in \cite[Section 8.3]{O}.
+The appendix specifies the numerical integration.
+
+\begin{proof}[Proof of Theorem \ref{new}]
+Take finitely many triples $(d_i,s_i,y_i)$ with $d_i\in\mathcal D$,
+$s_i>0$ and $y_i\ge0$. Put $H(u)=\sum_i y_iP_{d_i}(s_i u)$.
+In \eqref{input} round $X/s_i$ down to an allowed $n_i=X/s_i+O(1)$.
+For $p\le X$ the change from $p/n_i$ to $s_i p/X$ is $O(1/X)$.
+The functions are 1-Lipschitz, so the weighted error after division by
+$X$ is $o(1)$ by the prime number theorem. By nonnegativity,
+\[
+ \frac1X\sum_{p\le X,\,p\in\W}\min(1,H(p/X))\log p
+ \le \sum_i y_i\widehat R_{d_i}/s_i+o(1).
+\]
+Sum over all primes by the prime number theorem and subtract. Each
+remaining prime contributes at most $\log X$, so
+\[
+ \liminf_{X\to\infty}\frac{\pi(X)-W_2(X)}{\pi(X)}
+ \ge \int_0^1\min(1,H(u))\,du-\sum_i y_i\widehat R_{d_i}/s_i .
+\]
+Use the triples in the appendix, also given in
+\texttt{certificate.py}, treating all decimals as exact rationals. To
+evaluate the integral, divide $[0,1]$ at every interior $t/s_i$ for the
+knots $12/11,12/7,12/5,12$ of $P_{d_0}$ or $1+d_i,12/7,12/5,12d_i,12$
+of the other functions. On each piece $H$ is affine. If its endpoint
+values $l\le h$ straddle $1$, the average of $\min(1,H)$ on the piece is
+$1-(1-l)^2/(2(h-l))$. Otherwise average the two clipped endpoint values.
+Exact rational summation gives
+\[
+ \int_0^1\min(1,H(u))\,du>0.817301032032028,\qquad
+ \sum_i y_i\widehat R_{d_i}/s_i<0.480533333905061 .
+\]
+The difference exceeds $0.336767698126967$, proving the bound.
+\end{proof}
+
+\newpage
+\section{Why optimizing these estimates cannot reach zero}
+Ogarko treats optimality for one inequality in \cite[Section 7]{O}.
+Here there is a simultaneous example for all eight numerical bounds.
+\begin{theorem}\label{barrier}
+There is a set $\mathcal A$ of odd primes of relative density
+\[
+ \rho=\frac{385}{1728}\cdot\frac{235823683802}{10^{11}}
+       =0.525417351063\ldots
+\]
+for which every inequality \eqref{input} holds with $\mathcal A$ in place
+of $\W$, even when $n$ runs over all positive integers.
+\end{theorem}
+\begin{proof}
+Write $I_d=\int_0^{12}P_d(t)\,dt$. Trapezoid summation at the knots
+listed above gives $I_{d_0}=1728/385$. For the seven other parameters
+the defining minimum decreases pointwise as $d$ increases, so their
+integrals are bounded by the integral at $d=0.43$, namely
+$539827/140000<3.86$. Each of their costs exceeds $2.18$. Therefore
+$\rho I_d\le\widehat R_d$ for all eight $d$, with equality for $d_0$.
+
+Enumerate the odd primes $p_1<p_2<\cdots$ and put $p_j\in\mathcal A$ if
+$\lfloor j\rho\rfloor>\lfloor(j-1)\rho\rfloor$. Exactly
+$\lfloor k\rho\rfloor$ of the first $k$ belong to $\mathcal A$.
+Partial summation and the prime number theorem give
+$\sum_{p\le X,\,p\in\mathcal A}\log p=\rho X+o(X)$. Integrating against
+each continuous piecewise linear function gives
+\[
+ \sum_{p\in\mathcal A}P_d(p/n)\log p=(\rho I_d+o(1))n.
+\]
+This proves all the assertions.
+\end{proof}
+The set $\mathcal A$ is a test of the information in \eqref{input}.
+It has no presumed connection with the Fermat quotient. The theorem
+shows that a proof from these eight upper bounds alone would have to
+apply to $\mathcal A$ as well. In particular, adding more scales to this
+specific system cannot force relative density zero. A proof could still
+use additional arithmetic information about the matrices.
+
+\section{Rigidity of the direct parity construction}
+Another possible approach is to shorten the interval $(p/3,p/2)$
+while keeping the same rational functions, thereby reducing the
+number of rank-one summands. We analyze just the diagonal entries at
+even indices. They do not require a vanishing Fermat quotient.
+
+\newpage
+Let $w$ be a rational-valued step function with rational breakpoints,
+zero near $0$ and outside $(0,1/2]$. Ignore values at the breakpoints.
+For $m\ge1$ and sufficiently large primes $p$, define in $\mathbb F_p$
+\[
+ A_{m,p}=\sum_{\substack{0<t\le p/2\\t\in2\mathbb Z,\ w(t/p)\ne0}}
+ w(t/p)\big((t+2m)^{-2}-(t-2m)^{-2}\big).
+\]
+\begin{theorem}\label{rigid}
+If for each fixed $m$ there is a rational number $A_m$ reducing to
+$A_{m,p}$ for all sufficiently large primes, then $w$ is a constant
+multiple of $\mathbf1_{(1/3,1/2)}$ almost everywhere.
+\end{theorem}
+\begin{proof}
+Write $w(v)=\sum_x c_x\mathbf1_{v<x}$ for $v>0$, combining equal
+endpoints and deleting zero coefficients. Then $\sum_x c_x=0$ and
+$0<x\le1/2$. Put $y_x=x/2$ and let $L$ be the least common multiple
+of their reduced denominators. The case of empty support is immediate.
+
+Take $p$ large in a unit class $s\bmod L$, and write
+$\theta_x=\{p y_x\}=\{s y_x\}$, where braces denote fractional part.
+After $t=2j$, the two shifts of $j$ telescope. The terms at the lower
+end cancel because $w$ vanishes there. At the upper end $p y_x$
+one obtains
+\[
+ A_{m,p}\equiv
+ \frac14\sum_x c_x\sum_{i=-m+1}^{m}(i-\theta_x)^{-2}\pmod p.
+\]
+For a direct verification, begin all the prefix sums at the same
+integer $j>m$ below every upper end, then subtract the shifted sums.
+Each class $s$ contains infinitely many primes by Dirichlet's theorem.
+Hence the rational expression on the right equals $A_m$ exactly.
+Subtracting the formula for $m$ from that for $m+1$ shows that
+\[
+ \sum_x c_x\big((z+\theta_x)^{-2}+(z+1-\theta_x)^{-2}\big)
+\]
+is the same rational function of $z$ for every $s$, since its values
+agree at all positive integers. Distinct $y_x$ lie in $(0,1/4]$ and are
+distinct modulo sign in $\mathbb Q/\mathbb Z$. Multiplication by a unit
+preserves this property, so comparing poles shows that the weighted
+endpoint set modulo sign is invariant under all units.
+
+If $y_x$ has reduced denominator $D$, every unit $a$ modulo $D$ must
+satisfy $\min(a,D-a)\le D/4$ for $1\le a<D$. Here we use surjectivity of
+the reduction of units from $L$ to $D$. For odd $D$ take $a=(D-1)/2$.
+For $4\mid D$ with $D\ge8$ take $a=D/2-1$. For $D\equiv2\bmod4$ with
+$D\ge10$ take $a=D/2-2$. Each choice contradicts the inequality.
+Thus $D=4$ or $6$. The only endpoints are $1/2$ and $1/3$, and their
+coefficients sum to zero.
+\end{proof}
+
+\newpage
+\subsection*{If the diagonal identities are imposed only at selected primes}
+Even a putative positive upper density imposes a restriction. Suppose the
+hypothesis of Theorem~\ref{rigid} is imposed only on a set of primes
+$\mathcal P$ of upper relative density $\delta>0$. For any endpoint
+$y_x=x/2$ of reduced denominator $D$ one then has
+\begin{equation}\label{limit}
+ \delta\,\varphi(D)\le (2+\sqrt2)\sqrt D .
+\end{equation}
+In particular all such denominators are bounded in terms of $\delta$
+alone, since $\varphi(D)\gg_\epsilon D^{1-\epsilon}$.
+
+To prove this, let $S$ be the unit classes modulo $L$ containing infinitely
+many members of $\mathcal P$. By the prime number theorem for arithmetic
+progressions, $|S|\ge\delta\varphi(L)$. Fix $s_0\in S$. The comparison of
+poles in the preceding proof now shows invariance under the subgroup
+$G$ generated by $s/s_0$ for $s\in S$. Its index is at most $1/\delta$.
+For $y_x=h/D$ in lowest terms, the image $G_D$ of $G$ modulo $D$ has
+index at most $1/\delta$ in the unit group. Write $B=hG_D$ and
+$b=|B|\ge\delta\varphi(D)$. Every $a\in B$ satisfies
+$\cos(2\pi a/D)\ge0$ by the restriction on the endpoints.
+
+Put $Z(r)=\sum_{a\in B}\exp(2\pi i r a/D)$. Parseval gives
+$\sum_{r\bmod D}|Z(r)|^2=Db$. The function $Z$ is constant on $G_D$
+and on $2G_D$, which have at least $b$ and $b/2$ elements, respectively.
+Consequently $|Z(1)|\le\sqrt D$ and $|Z(2)|\le\sqrt{2D}$. Summing
+$\cos^2 u\le\cos u$ over the angles in question gives
+$b+\Re Z(2)\le2\Re Z(1)$, proving \eqref{limit}.
+
+Thus a sequence of these direct constructions that each work for a
+set of primes of upper density at least a fixed $\delta>0$ has only
+finitely many available endpoints. Nonempty supports cannot shrink to
+length zero. This leaves open constructions with different pole sets,
+with separately treated thin residue classes, or with new divisibility
+estimates for the same matrix.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+\href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1}, Lemmas 1--4.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Sections 7--8 and Table 1.
+\bibitem{S} \emph{On the density of base-2 Wieferich primes}, unpublished note, Proposition 1.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\section*{Appendix. The revised coefficients}
+Each row gives one summand $y_iP_{d_i}(s_i u)$ of $H$. In the notation of \cite[Section 8.4]{O} all decimals are exact.
+The script \texttt{certificate.py} performs the clipped integration.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{rrr}
+\toprule
+$d_i$& $s_i$ & $y_i$\\
+\midrule
+0.444375131262 & 9.361526114443 & 0.641382029343\\
+$d_0$ & 9.685800451228 & 1.015012769903\\
+0.436244529626 & 52.975072757308 & 0.539227002403\\
+$d_0$ & 54.681585882175 & 0.745787221076\\
+$d_0$ & 56.620142688069 & 0.343397386751\\
+0.437155700616 & 305.237906363625 & 0.560761523210\\
+$d_0$ & 315.147272732674 & 0.674473306814\\
+$d_0$ & 325.060314179715 & 0.398475476915\\
+0.436929727674 & 1754.818586153503 & 0.555949140232\\
+$d_0$ & 1811.669782437900 & 0.689190956326\\
+$d_0$ & 1870.452423052463 & 0.387378329839\\
+0.436980254422 & 10094.154189700714 & 0.556880841392\\
+$d_0$ & 10421.332028612140 & 0.686029865050\\
+$d_0$ & 10757.094850952602 & 0.389853750369\\
+0.436975889047 & 58058.397181090004 & 0.556917692109\\
+$d_0$ & 59940.150409488408 & 0.686428239645\\
+$d_0$ & 61874.760110886018 & 0.389420379247\\
+0.436977474282 & 333932.444128187606 & 0.556660520992\\
+$d_0$ & 344752.684835349559 & 0.686699082643\\
+$d_0$ & 355897.801625335182 & 0.389386895118\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use these twenty rows, then add thirty more terms. For each $k=1,\ldots,10$,
+repeat rows 18--20 with their scales multiplied by $(5.7516148132)^k$.
+In each repetition give the middle row the weight $0.686587587504$.
+The three original rows keep their displayed weights. This choice uses
+near-geometric spacing to cover the region close to $u=0$ in the integral.
+No optimality assertion about the fifty terms is needed.
+
+\medskip
+The script \texttt{verify\_costs.py} reproduces the $d_0$ calculation
+of \cite[Section 8.4]{O} and checks the other seven upper bounds.
+For those seven, split $[1/\alpha,1/\eta]$ at all $j/r$ for positive
+integers $j$ and $r\in\{2\alpha,2\beta,3\alpha,3\beta,\alpha+\beta,
+\alpha-\beta\}$. This grid includes all turns and crossings of the
+linear pieces in $yC_d(1/y)$. On each reciprocal interval integrate
+$C_d$ by a trapezoid, rounding the result down to a multiple of
+$10^{-20}$. For $\log2$ use the first 25 terms of
+$\sum_{k\ge0}2/((2k+1)3^{2k+1})$. These lower sums give upper
+bounds on costs.
+\end{document}

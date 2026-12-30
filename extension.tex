@@ -1,0 +1,547 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Nonsymmetric determinants and the density of base-2 Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Nonsymmetric determinants and the\\[4pt] density of base-2 Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+An excess of odd rows forces a mixed minor in the determinant expansion.
+Splitting each row of this minor into two analytic parts gives two
+Vandermonde factors at the prime two. We combine the improved valuation
+with a count of unequal square classes and a calculation near the largest
+even index. This extends the unequal cutoff method to all eight
+inequalities of the short note.
+\end{abstract}
+Use the notation of \cite{U} throughout, with
+$\W=\{p>2:p\text{ prime},\ p^2\mid 2^{p-1}-1\}$. The proof uses the
+nonsingularity and real determinant theorem of \cite{U}, together with its
+first and second divisions at odd primes.
+\begin{theorem}\label{thm}
+The relative natural and weighted upper densities satisfy
+\begin{align*}
+ \limsup_{X\to\infty}\frac{\#(\W\cap[1,X])}{\pi(X)}
+ &<0.6632321441158,\\
+ \limsup_{X\to\infty}\frac{1}{\log X}
+   \sum_{\substack{p\le X\\p\in\W}}\frac{\log p}{p}
+ &<0.5254173108553.
+\end{align*}
+\end{theorem}
+Put $d_0=808/9951$. Use fixed rational parameters $d=d_0$ or
+$.436\le d\le .445$, and $0<h\le 1/400$. Write $\alpha=1+d$,
+$\beta=1-d$, $A=\alpha n$, $B=\beta n$, $H=hn$, taking $n$ through
+multiples of a fixed integer making $A,B,H$ even. The row cutoffs on
+even and odd indices are $A-H,B+H$, and the column cutoffs are
+$A+H,B-H$. Let $S_*$ be the resulting submatrix of the symmetric
+matrix in \cite[Section 2.2]{O}. Use $L$ of \cite[Section 2]{U},
+with row factors $2x$ and the two least common multiple scalings.
+On the side with cutoffs $A+r,B-r$, $r=\pm H$, the scaling at $x$
+is twice the least common multiple through
+\[
+ M_x=\begin{cases}
+ \max(A+H,B+r+x,3x)&x\text{ even},\\
+ \max(A+H,A-r+x)&x\text{ odd}.
+ \end{cases}
+\]
+The parity and divisibility proof of integrality applies throughout
+this range. In particular $A-H>B+H$ and $3x/2\le A-r+x$ for odd $x$.
+
+\section{A second contribution at two}
+\begin{lemma}\label{two}
+We have $v_2(\det L)\ge (\alpha^2+2h^2)n^2-O(n\log n)$.
+\end{lemma}
+\begin{proof}
+Let $m_-=(A-H)/2$ and $m_+=(A+H)/2$. Work first on $S_*$.
+On each side apply the divided differences $D_i$ of
+\cite[Section 4.2]{O} in the variables $y_{2j}=j^2$,
+$0\le i<m_\pm$, to the even indices. Divide the resulting
+row or column of order $i$ by $4^i$. Write $T$ for the matrix
+after both transformations. The valuation of the original determinant
+equals the valuation of $\det T$ plus
+\[
+ \sum_{m\in\{m_-,m_+\}}\big(V_m+m(m-1)\big)
+ =(\alpha^2+h^2)n^2+O(n\log n)
+\]
+by the evaluation of $V_m$ there. All entries of $T$ have valuation
+at least $-O(\log n)$ by the same estimates. We show
+$v_2(\det T)\ge H^2-O(n\log n)$.
+
+For odd $b$ and an even column of order $i$ we have
+\[
+ T_{b,i}=g_1(b)P_i(s_b)+Q_i(s_b),\qquad s_b=b^{-2}.
+\]
+The two series converge for $s\in\Z_2$. After multiplication by
+a common power $2^{O(\log n)}$, their coefficients are in $\Z_2$
+and tend to zero 2-adically. Indeed, with the $\gamma_e$ of
+\cite[Lemma 4.2]{O}, the mixed entry expansion there gives
+\[
+ g_1(b)P_i(s)+Q_i(s)=
+ \sum_{w\ge i}4^{w-i}D_i(y^w)\left(
+ -g_1(b)s^{w+1}+\sum_{e=1}^w\frac{\gamma_e}{4^e}s^{w-e+1}
+ \right).
+\]
+Here $D_i(y^w)$ is integral, and the inner coefficients have valuation
+$-v_2(2e)\ge-\log_2(2w)$ for $w\ge1$. The factor $4^{w-i}$
+proves the assertion, uniformly in $i<m_+$. Also
+$v_2(g_1(b))\ge-O(\log n)$.
+
+In each term of the Laplace expansion along the even columns, at least
+$m_+-m_-=H$ of the selected rows are odd. Expanding that minor further
+along its odd rows isolates a mixed minor of order $k\ge H$ on odd rows
+and transformed even columns. The other factors cost at most
+$O(n\log n)$ in valuation. Expand each odd row in the mixed minor into
+its two parts above. In each summand split the rows into the $r$ using
+$P_i$ and the $k-r$ using $Q_i$, factoring off $g_1(b)$ from each of
+the first group. Up to another $O(n\log n)$ loss, the determinant is
+divisible by the two Vandermonde products in the $s_b$, one for each
+group. Indeed, multiply through by the common power of two on
+each row, truncate both series, and use alternation in the variables
+of each group over $\Z_2$. Evaluation and passage to the 2-adic limit
+preserve the divisibility.
+
+For $j>0$ distinct odd indices the Vandermonde has
+valuation at least $2j^2-O(j\log(2j))$. Indeed every
+$s_b$ is $1$ modulo $8$. Modulo $2^{3+q}$ at most $2^q$ residues occur,
+so by Cauchy--Schwarz the number of coincident pairs is at least
+$(j^2/2^q-j)/2$. Sum this for $1\le q\le\lfloor\log_2 j\rfloor$
+and add $3\binom j2$. The two groups thus give at least
+\[
+ 2r^2+2(k-r)^2-O(n\log n)\ge H^2-O(n\log n).
+\]
+All summands obey the bound, which is preserved by the remaining
+integral scalings from $S_*$ to $L$.
+\end{proof}
+
+\section{Size at the real place}
+The total logarithm of the least common multiple scalings equals
+$(\mathcal H+o(1))n^2$, where
+\[
+ \mathcal H=\begin{cases}
+ 2\alpha^2+5\beta^2/4+(\alpha-\beta)h+21h^2/4&d=d_0,\\
+ 2+7\alpha^2/6+\alpha h/3+25h^2/6&d\ne d_0.
+ \end{cases}
+\]
+The first line follows from \cite[Section 2]{U}. For the second,
+$\beta+h<2(\alpha+h)/3$ gives the even integrand
+$\max(\alpha+h,3x)$. For $a=\alpha\pm h$, $b=\beta\pm h$ with
+the same sign, the even integral and the opposite odd integral are
+$3a^2/2+(\alpha+h)^2/6$ and $ab+b^2/2+(\alpha+h-a)^2/2$
+respectively. Average the two sums.
+
+The hypotheses in \cite[Section 1]{U} hold since $h<d$ and
+$2h<\beta-h$. Thus $L$ is nonsingular for all sufficiently large
+$n$, and $\log|\det L|\le(\mathcal H-\mathcal A+o(1))n^2$, where
+\[
+ \mathcal A=h^2\left(\frac32+\log\frac{d}{h\sqrt{1-d^2}}
+ -\frac{h^2}{12}\left(\frac1{d^2-h^2}+\frac1{1-h^2}\right)\right).
+\]
+For the within-band logarithms of sums of indices, use concavity as
+in \cite{U}. For the cross term let $U,V$ be independent uniform
+variables on $[-h,h]$. The logarithm of the difference of squares is
+\[
+ \log(4d)+\log\left(1+\frac{U-V}{2d}\right)
+           +\log\left(1+\frac{U+V}{2}\right).
+\]
+For either symmetric random variable $Z$ inside the logarithms
+$\log(1+Z)$, with $|Z|\le r<1$, use
+$\mathbb E\log(1+Z)=\frac12\mathbb E\log(1-Z^2)
+\ge-\mathbb E Z^2/(2(1-r^2))$.
+Here $\mathbb E(U\pm V)^2=2h^2/3$. Combining with the mean
+$\log(2h)-3/2$ of the within-band logarithm of absolute differences
+gives the claimed saving.
+
+\section{Small and intermediate odd primes}
+Set $t=p/n$, working first with $h/8\le t\le\alpha+h$. All least
+common multiple factors have valuation one at $p$ for large $n$.
+Put $D_i(x)=\min_{k\equiv i\bmod 2}|x-kt|$, $u=D_0(\alpha)$,
+$v=D_0(\beta)$ and $z_+=\max(z,0)$. Use the functions
+\begin{align*}
+ e_R&=\min(t/3,u-h,t-v+h)_+,&
+ o_R&=\min(2t/3,t-u-h,v+h)_+,\\
+ e_C&=\min(t/3,u+h,t-v-h)_+,&
+ o_C&=\min(2t/3,t-u+h,v-h)_+,\\
+ \mathcal C&=\tfrac12\big(\max(e_R,o_C)+\max(e_C,o_R)\big).
+\end{align*}
+Define
+\begin{align*}
+ 2\mathcal G&=\min\left(\frac t3,\max\left\{
+ \begin{array}{l}
+ 0,\ \min(h-u,t-v-h),\ \min(h-t+u,v-h),\\
+ \min(h-v,t-u-h),\ \min(h-t+v,u-h)
+ \end{array}\right\}\right),\\
+ 2\mathcal B&=\min\left(|u+v-t|,2\min_{k\in\Z}|h-kt|\right),\qquad
+ \mathcal D=\max(\mathcal C+\mathcal G,\mathcal B).
+\end{align*}
+\begin{lemma}\label{small}
+For $h/8\le t\le\alpha+h$ one has
+$v_p(\det L)\ge n\mathcal D(t)-O_h(1)$.
+\end{lemma}
+\begin{proof}
+As in \cite{U}, use $p^2S_*$ with a row factor $2x$ at multiples of
+$p$, up to unit scalings. The reduction is supported on equal square
+classes. There are $O_h(1)$ indices divisible by $p$.
+
+\paragraph{Counting unequal classes.}
+For each nonzero square take its unique even representative
+$0<c<p$. If the numbers of indices on the two sides in this class
+differ by $m_c$, the total corank is at least
+$\frac12\sum_c |m_c|$, by summing the smaller block dimensions.
+Only the extra bands contribute to the differences. Write $s=c/n$
+and $w=D_0(h)$. For $0\le y\le t$ put
+\[
+ N_y(s)=\mathbf1_{|s-y|<w}+
+         \mathbf1_{\min(s+y,2t-s-y)<w}.
+\]
+Endpoint choices cost $O_h(1)$ in the count. Then
+$|m_c|=|N_u(s)-N_{t-v}(s)|$.
+Indeed, writing indices as $|c+ip|$, even indices have even
+$i$ and odd indices have odd $i$. The extra even band counts the
+two intervals of radius $h$ about $\pm\alpha$ modulo $2t$,
+and the extra odd band those about $t\pm\beta$. Whole periods
+cancel. For one center $y$, a radius $2jt+w$ gives $2j$ plus
+the count at radius $w$, and a radius $2jt-w$ gives $2j$ minus
+that count away from the endpoints.
+
+For $0\le y\le z\le t$,
+\[
+ \int_0^t |N_y(s)-N_z(s)|\,ds
+ =2\min(z-y,2w,2t-2w).
+\]
+For $w\le t/2$ both integrals of $N$ are $2w$. The intersection
+of their level-one superlevel sets has length
+$(\min(t,y+w)-\max(0,z-w))_+$, and the intersection at level
+two has length $(w-z)_++(y+w-t)_+$. Their sum is
+$(2w-z+y)_+$. For $w>t/2$ complement the two counts using
+radius $t-w$ and centers $t-y,t-z$. As even representatives
+have spacing $2/n$ in $s$, the corank is at least
+$n\mathcal B-O_h(1)$.
+
+\paragraph{Additional divisions.}
+For $t\le h$ both $\mathcal C$ and $\mathcal G$ vanish. For
+$t>h$ the first and second divisions in \cite[Section 2]{U}
+give $n\mathcal C-O_h(1)$. Those arguments use bounded offsets,
+$p^2>3(A+H)$ and the inclusions for the virtual classes
+$I_\epsilon$ there. They apply to both ranges of $d$.
+
+Suppose $\mathcal G>0$ and fix one maximizing term. The four
+possibilities correspond to the following data, where $x$ is the
+band center and $D$ is its larger side. The parity $\epsilon$
+is that of the additional small center $c$.
+\[
+\begin{array}{ccccc}
+x&D&\epsilon&\delta&\delta'\\ \hline
+\alpha&C&0&u&t-v\\
+\alpha&C&1&t-u&v\\
+\beta&R&1&v&t-u\\
+\beta&R&0&t-v&u
+\end{array}
+\qquad 2\mathcal G=\min(t/3,h-\delta,\delta'-h).
+\]
+Here $\delta=|x-kt|$ for the nearest multiple of the prescribed
+parity, and $\delta'$ is the corresponding distance at the other
+band for offsets of the other parity. Thus $k\ge1$. For each
+$0<c<2n\mathcal G$ of parity $\epsilon$, both $kp\pm c$ lie
+strictly between the two cutoffs at $x$. Other multiples of this
+parity are at least $2t-\delta$ away in scaled units, and
+$2t-\delta>h+c/n$. The other cutoff cannot intervene since
+$\delta'>h+c/n$. Hence the two offset sets at $c$ are symmetric,
+of the form $I\cup\{-k,k\}$ on $D$ and $I$ on the other side,
+with $0\in I$. The leading block maps the symmetric subspace on
+the larger side to the antisymmetric subspace on the smaller,
+by reversal in \cite[Proposition 6.2]{O} since $c<p/3$.
+Its symmetric kernel therefore has dimension at least two over
+the residue field.
+
+The bound of parity $\epsilon$ on the side opposite $D$ vanishes.
+If no positive term was chosen on that opposite side, use any
+one additional kernel direction on $D$ independent of the possible
+first division at $c$. There are no cross pairings to check.
+Even if $D$ uses second divisions, the first basis can include
+these extra directions, since the second vectors still reduce
+to the same independent coefficients on the original first
+directions in the enlarged lattice.
+
+Otherwise all positive chosen terms have parity $1-\epsilon$.
+Indeed the two maxima pair opposite sides of opposite parity.
+The additional classes are disjoint from the first divisions and
+from any added centers $p-c'$ in the second divisions, for which
+$c'>p/3$. Use the extra-vector argument of \cite[Section 2]{U}.
+In detail, write $m=\sum_j z_j$, $q=\sum_j u_j z_j$ for the
+common kernel vector of the selected parity. Within the larger
+symmetric space choose a primitive locally integral vector $z^*$
+killing the leading rectangular block into $I$ and satisfying
+\[
+ m\sum_i u_i^* z_i^*=q\sum_i z_i^*,\qquad
+ u_i^*=\rho_1(|c+ip|).
+\]
+The same dimension count over the rationals leaves a nonzero
+solution, which can be scaled to a unit component. The equation
+kills the first-order cross pairings. For an opposite second
+division the selected parity is odd and $c$ is even. The proof in
+\cite{U} works with $c<p/3$ in place of $c<p/6$. In fact the
+simple-pole parameters of $G_0$ there have residues represented
+by even indices in $(p/3,p/2)$, so their squares are distinct
+from $c^2$. The opposite center condition still gives
+$F_0(c^2)=0$ modulo $p$. Thus the $G_0$ contribution is $O_p(p)$
+by \cite[Lemma 6.6, Step 1]{O}, the pole term vanishes by the
+displayed equation, the linear corrections by reversal and the
+remaining constant term by $F_0(c^2)=0$. This gives the required
+pairing $O_p(p)$ for $S_*$ against a second vector. These divisions
+add $n\mathcal G-O_h(1)$ factors, proving the lemma.
+\end{proof}
+
+\section{The two transitions at the even cutoffs}
+Let
+\[
+ V(t)=\tfrac12\sum_{r=\pm h}
+ \big(\min(\alpha+r,t/2)+\min(\beta+r,t/2)\big)-1-t/12 .
+\]
+We account for the terms to add to $\mathcal D$ on $[h/8,\alpha+h]$
+and all the terms above this interval. Write $P_d$ for the additional
+profile at Wieferich primes, exactly as in \cite{C}. All pointwise
+bounds in this section are for $v_p(\det L)/n$, up to $O_h(1/n)$.
+
+\paragraph{The case $d=d_0$.}
+For $\alpha-h<t\le\alpha+h$ we have
+$\mathcal C=t-\beta$, $\mathcal G=(h-|t-\alpha|)/2$ and
+$\mathcal B\le h<\mathcal C$. The special first-cutoff argument
+of \cite[Section 2]{U} gives $\mathcal C+(t-\alpha+h)/2$ here.
+Indeed the two chosen terms are even with bounds $t-\beta\pm h$
+below $t/3$, and their virtual offset set is $\{0\}$. The odd columns
+with $0<c<p-A+H$ have no row partner of the same square other than
+$c$, and both their boundary sums are integral. Divide them as
+well as the chosen even indices on both sides. The excess over
+$\mathcal D$ equals $(t-\alpha)_+$, of integral $h^2/2$.
+Above $\alpha+h$ use $V_+$ for Wieferich primes and $(V-t/3)_+$
+for all primes, by the rectangular restriction in \cite{U}. Since
+$d+h<1/7$ and $\alpha+h<12/11$, the triangular losses near $2$
+lie in the positive common profile. Hence
+\begin{align*}
+ P_{d_0}(t)&=\min(11t/12-1,t/3,1-t/12)_+,\\
+ \mathcal J_{d_0}&=2/35-2d^2-2h^2+h^2/2 .
+\end{align*}
+Here $\mathcal J_d$ denotes the integral of all common contributions
+beyond the already counted $\mathcal D$.
+
+\paragraph{The case $.436\le d\le .445$.}
+In the interval $12/11<t\le\alpha+h$ we have
+$A+H<4p/3$ and $B+H<2p/3$. We have $\mathcal C=t/3$,
+$\mathcal B\le h<t/3$ and
+$\mathcal G=(h-|t-\alpha|)_+/2$. We claim the lower bound
+\begin{equation}\label{transition}
+ \mathcal D+V+\mathbf1_{p\in\W}(t-\alpha)_+ .
+\end{equation}
+Write $E$ and $P$ for the even indices in $(0,p/3)$ and
+$(p/3,p/2)$, of sizes $e$ and $s$, and $O_R,O_C$ for the odd
+indices below $p/2$ on the two sides, of sizes $o_R',o_C'$.
+In particular $P=T_p$ of \cite{O}. Start with the local form
+$p^2S_*$, with row factors at multiples of $p$ as before.
+Divide the rows and columns in $E$ by $p$. Their boundary sums
+are integral and there are no further indices of the same squares,
+since $p-z>B+H$ and $2p-z>A+H$ for $z\in E$.
+
+For every $x\in O_R$ there is a column $y=p-x$ if $p\le A+H$.
+For $x\in O_C$ there is a row $y=p-x$ except for the set
+$U=\{x\in O_C:x<p-A+H\}$. Put
+\[
+ \ell=|U|,\qquad Z=\{x\in U:x\le A+H-p\},\qquad m=|Z|.
+\]
+Up to $O(1)$ we have $2\ell=n(t-\alpha+h)_+$ and
+$2m=n(h-|t-\alpha|)_+$. For $x\in U$ the only row of its
+square is $x$ itself, and its two boundary sums are integral.
+Divide the columns in $U$ by $p$ also. These operations preserve
+integrality, including at the intersections with $E$ rows.
+
+Retain on each side $E,P$ and its low odd indices. Retain also
+the columns $p-x$ for $x\in O_R$, the rows $p-x$ for
+$x\in O_C\setminus U$, and the columns $p+x$ for $x\in Z$.
+The numbers of retained rows and columns are, respectively,
+\[
+ r=e+s+o_R'+o_C'-\ell,\qquad
+ c=e+s+o_R'+o_C'+m .
+\]
+We give the rank calculation modulo $p$. For each $x\in O_R$,
+the low odd row $x$ has a unit in column $p-x$ and is zero
+elsewhere except possibly in column $p+x$ when $x\in Z$.
+Indeed the pole of $g_1(p-x)$ is $-1/p$, the two low odd sums
+are integral, and $((p-x)^2-x^2)/p$ is a unit. Between different
+squares all entries with both scalings $p$ vanish. The columns
+divided by $p$ have integral boundary sums, so the low odd rows
+also vanish on these columns, including at their diagonal entries.
+Use these row pivots to eliminate the columns $p-x$. For
+$x\in O_C\setminus U$ the column $x$ then has its only nonzero
+entry at the row $p-x$, a unit by the same calculation. These
+second pivots eliminate those rows. In particular the paired
+pivots have left the $E,P$ rows against the $E,P,U$ columns
+unchanged, and have affected the columns $p+x$ there only by
+subtracting multiples of the corresponding columns $p-x$.
+
+The $P$ block has nonzero diagonal $-9/(2z)$, $z\in P$,
+and is otherwise zero. On eliminating it, the $E$ rows against
+the $E$ columns vanish by \cite[Proposition 3.2]{O}, since
+all pole indices are present. Against the column $x\in U$ they
+are a multiple of
+\[
+ \left((x^2-z^2)^{-1}\right)_{z\in E}
+\]
+by the parity correction there, after removing the row factors
+$2z$. This multiple vanishes at a Wieferich prime. Each of the
+columns $p\pm x$ for $x\in Z$ originally vanished on $P$, since
+the squares are different. On $E$ each was also a multiple of
+the displayed vector, by the simple poles of $g_1$ and
+$(p\pm x)^2\equiv x^2$. Thus the retained rank is at most
+\[
+ k=s+o_R'+o_C'-\ell+
+ \begin{cases}\ell &p\notin\W,\\ m&p\in\W.\end{cases}
+\]
+The full corank is at least $r+c-k-n$. Including the $2e+\ell$
+earlier divisions, using $2e+s+o_R'+o_C'-n=nV+O(1)$,
+we get $2e+nV+m+O(1)$ as a lower bound in general, and
+$2e+nV+\ell+O(1)$ for Wieferich primes. Since
+$\ell-m=n(t-\alpha)_++O(1)$, this proves \eqref{transition}.
+The calculation replaces the small-prime argument in this interval,
+so it counts the term $\mathcal G=m/n+O(1/n)$ once.
+
+\paragraph{Above $\alpha+h$ for the larger $d$.}
+The low rectangle and \cite[Proposition 3.2]{O} give $V_+$ for
+Wieferich primes and $(V-\beta)_+$ for all primes. The extra rank
+from opposite parities is at most the sum of the two odd counts,
+namely $B$. For $\alpha+h<t<12/7$ we also have $1-7t/12$
+for all primes. To see this, retain $E,P$ on both sides. Only $P$
+among these even indices has scaling divisible by $p$. Retain
+the odd rows $p-A-H<x\le B+H$ and the corresponding columns
+$p-x$, as well as the odd columns $p-A+H<x\le B-H$ and the
+corresponding rows $p-x$. All these odd indices are below $p/2$,
+and both scalings in each pair contain $p$. The total number of
+pairs in both orientations is $2n-p+O(1)$. Their pivots work as
+above and leave the low even block unchanged, of rank at most $s$.
+Thus a square of order $e+s+2n-p+O(1)$ has rank at most
+$s+2n-p+O(1)$. Restoring omitted rows and columns gives
+corank at least $2e+s+n-p+O(1)=n-7p/12+O(1)$.
+
+Consequently the additional profile is
+\[
+ P_d(t)=\min(t-\alpha,5t/12-d,\beta,1-t/12)_+ .
+\]
+The common integral beyond $\mathcal D$ is
+\begin{align*}
+ \mathcal J_d={}&
+ \frac12(11\beta/6-1)(2\beta-12/11)\\
+ &+\frac12(\alpha+h-2\beta)
+   \left(11\beta/6-1+5(\alpha+h)/12-d\right)-h^2\\
+ &+\frac7{24}(12/7-\alpha-h)^2
+ +\frac12(12d-12/5)(d-\alpha/6)-h^2.
+\end{align*}
+The first two lines integrate $V$ between $12/11$ and $\alpha+h$.
+The last line integrates $1-7t/12$ to $12/7$ and $(V-\beta)_+$
+above $12/7$. For each of $x=\alpha,\beta$, replacing
+$\min(x,t/2)$ by the mean of $\min(x\pm h,t/2)$ removes a triangle
+of base $4h$ and height $h/2$ centered at $2x$. The triangle at
+$2\beta$ lies inside $(12/11,\alpha+h)$ and that at $2\alpha$
+inside $(12/5,12d)$. Their losses are entirely within the common
+contributions, giving the two subtractions of $h^2$.
+
+\section{Certificate}
+The prime number theorem on these finitely many pieces, integrality
+and Lemma~\ref{two} give
+\begin{align*}
+ \sum_{p\in\W}P_d(p/n)\log p&\le (\mathcal R_{d,h}+o(1))n,\\
+ \mathcal R_{d,h}&=\mathcal H-\mathcal A-(\alpha^2+2h^2)\log2
+ -\mathcal J_d-\int_{h/8}^{\alpha+h}\mathcal D(t)\,dt .
+\end{align*}
+The following choices of $h$ were found by numerical minimization.
+The proof needs only the upper bounds in the last column.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$d$&$10^6h$&Upper bound on $10^{14}\mathcal R_{d,h}$\\
+\midrule
+$d_0$ &720&235823665755301\\
+0.444375131262&1992&219000840492214\\
+0.436244529626&1962&220031766145623\\
+0.437155700616&2074&219917176526879\\
+0.436929727674&2071&219945619148355\\
+0.436980254422&2082&219939260860922\\
+0.436975889047&2082&219939810231591\\
+0.436977474282&2082&219939610734745\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{verify\_extension.py} verifies these bounds with rational
+arithmetic. It divides the interval of integration at $r/j$ for
+positive integers $j$ and
+\[
+ r\in\left\{\alpha,\beta,2h,\quad
+ k(x\pm h),\quad \alpha\pm\beta+\ell h
+ \right\},\quad
+ k=1,2,3,\quad x=\alpha,\beta,\quad\ell=-2,0,2 .
+\]
+Both $\mathcal C+\mathcal G$ and $\mathcal B$ are affine on
+each open piece. Indeed the turns of $u,v$ have numerators
+$\alpha,\beta$ and the turns of $\min_j|h-jt|$ are covered by
+$2h$. Equating two candidate linear expressions for a maximum
+or minimum gives the remaining grid points. To check the inner
+maximum for $2\mathcal G$, first pair the first and fourth nonzero
+candidates and the second and third. The maximum including zero is
+\[
+ \tfrac12\big(|u+v-t|-
+ \min(|t-2h+u-v|,|t-2h-u+v|)\big)_+ .
+\]
+Thus a switch between the two pairs requires $t=2h$ or $u=v$,
+and the original four minima give the intersections with $0,t/3$.
+On each piece take the larger of the two trapezoid integrals,
+rounding down to units of $10^{-24}$. This lower bound needs no
+grid points for crossings between the two functions. The logarithm
+bounds use the first 26 terms of the positive series in \cite{U},
+after reducing the argument to $[1,2]$ by powers of two.
+
+Finally use the 50 triples and clipped integral of \cite{C}, replacing
+only the costs by the displayed upper bounds. The change in permitted
+multiples of $n$ has no effect on rounding in that argument. The
+script uses \texttt{certificate.py} from \cite{C} to check that one
+minus the clipped integral plus the total cost is below
+$0.6632321441158$. The averaging argument in \cite{U} applied to
+the first row gives a weighted upper density at most
+$(385/1728)\cdot 2.35823665755301<0.5254173108553$.
+This proves Theorem~\ref{thm}. \hfill$\square$
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\bibitem{C} F. Slaughter, \emph{Bounds and limitations for base-2 Wieferich primes},
+companion research draft, eight-cutoff version.
+\bibitem{U} F. Slaughter, \emph{Unequal row and column cutoffs for base-2 Wieferich
+primes}, companion research draft.
+\end{thebibliography}
+\endgroup
+\end{document}

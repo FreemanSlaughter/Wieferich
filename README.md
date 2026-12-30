@@ -1,0 +1,102 @@
+# Wieferich density research drafts
+
+Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+
+These research drafts give proposed upper bounds on the relative upper density of Wieferich primes. They do not settle density zero or cover all fixed bases. The numerical density certificates use exact arithmetic. The mathematical proofs still require external review. No claim of priority is made.
+
+| Base | Upper bound | Document |
+| --- | --- | --- |
+| 2 | **0.6632321441158** | [Nonsymmetric determinants](output/pdf/extension.pdf) · [Collected proofs](output/pdf/base2-collection.pdf) |
+| 2 | 0.663232301874 | [Short note](output/pdf/base2.pdf) |
+| 2 | 0.663232301768 | [Short note and supplement](output/pdf/base2-with-supplement.pdf) |
+| 3 | 0.9346509 | [Base-3 note](output/pdf/base3.pdf) |
+| 5 | **0.9712065** | [Base-5 note](output/pdf/base5.pdf) · [Verification](BASE5.md) |
+
+## The diagonal in Fermat quotient collisions
+
+[The diagonal in Fermat quotient collisions](output/pdf/diagonal.pdf) studies H = floor(exp(log Q / L)) with L = log log Q. In bounds of the form H^(1 + (c + o(1)) log L / L), the proposed mean coefficient c decreases from 2/3 to 71/117 and the pointwise coefficient from 1 to 64/71. The mean is over primes in (Q/2, Q]. The proof groups prime powers by frequency and estimates the entropy gained by permuting them among independent products.
+
+Theorem 2 gives three ranges of multiplicative orders contributing o(H) off the diagonal. Theorem 3 gives a sufficient weighted second moment estimate for a constant bound or the diagonal asymptotic. The needed moment bound remains open. Section 8 explains why the exponent bounds and product identity alone permit an unbounded normalized count.
+
+Run `python3 verify_diagonal.py` alongside `verify_collision.py` with assertions enabled for the [finite checks](output/verification-diagonal.txt). The entropy and Gaussian integral checks use floating-point arithmetic.
+
+## Collisions of Fermat quotients
+
+[Collisions of Fermat quotients](output/pdf/collisions.pdf) improves the proposed mean exponent in Theorem 3 of the simultaneous ranges draft from 7/5 to (35 − √65)/20 = 1.346887… throughout the same range. The proof combines a count of reduced fractions with a large sieve for characters of order p modulo p². Theorem 3 gives the dependence on the length of the interval of bases.
+
+For H equal to the integer part of exp(log Q / log log Q), the pointwise count is H^(1+o(1)). Section 4 gives an explicit rate, a bound on the number of exceptional primes, and a consequence for the least nonzero Fermat quotient. The collision estimate still permits a count of 3H at every prime. The diagonal asymptotic and fixed-base density zero remain open here.
+
+Run `python3 verify_collision.py` with assertions enabled for the [finite checks](output/verification-collisions.txt). These check reduced products, exact Fourier coefficients, nearby frequencies, weighted convolutions, the separation of prime factors in the packing argument, and exponent identities.
+
+## Simultaneous ranges of prime cutoffs
+
+[Wieferich primes over simultaneous ranges](output/pdf/uniform.pdf) studies what the growing-base average can say about a fixed base. Theorem 1 gives one exceptional set of bases for a whole interval of cutoffs. For almost all integer bases with largest prime factor L, the proportion is bounded by a constant times L^(-1/25) simultaneously for L ≤ X ≤ exp(L^(1/4)). The upper endpoint is finite for each fixed base.
+
+Theorem 2 constructs comparison maps that preserve the average and product identities with arbitrary prescribed behavior at 2. These maps do not satisfy the unrestricted congruences of real Fermat quotients. Section 4 gives two sufficient estimates for fixed-base density zero and a partial bound toward the second. Neither sufficient estimate has been proved.
+
+Run `python3 verify_uniform.py` with assertions enabled for the [finite checks](output/verification-uniform.txt). The estimates for growing parameters still require independent mathematical review.
+
+## Larger bases
+
+See the [base-5 and varying-base notes](BASE5.md) for the results, verification scripts and build instructions. The [base-5 draft](output/pdf/base5.pdf) gives the same bounds for 25, 125 and all signed positive powers of 5. The [average over larger bases](output/pdf/varying.pdf) tends to zero when the range of bases grows faster than every fixed power of log(X). This leaves individual bases such as 7 and 11 open.
+
+## New base-2 results
+
+Start with the [collected proofs](output/pdf/base2-collection.pdf). The first four notes contain the new arguments and the last two supply the earlier results used in the first note.
+
+- [Nonsymmetric determinants](output/pdf/extension.pdf) improves the proposed upper bound from 0.663232301768 to 0.6632321441158. The corresponding logarithmically weighted upper bound is 0.5254173108553. An additional contribution at the prime two and estimates at odd primes allow unequal cutoffs for all eight profiles.
+- [Limits of the inequalities](output/pdf/barrier.pdf) gives a model set with upper relative density exceeding 0.663232144102 that satisfies all eight numerical inequalities at every scale. A second set exceeds 0.66313 with the integral costs throughout the parameter ranges of Theorem 1. These sets show why combining those estimates alone cannot prove density zero. They give no lower bound on the density of Wieferich primes.
+- [Exact product and rank tests](output/pdf/product.pdf) evaluates determinants of one parity. Section 7 gives an exact congruence for certain mixed minors with unequal row and column sets. Section 8 shows where the rank bound for the new matrices is sharp.
+- [Changes of row and column sets](output/pdf/partitions.pdf) gives a general estimate at the prime two and a formula for optimizing the distribution of single indices at any one prime.
+
+The larger family of all possible nonsymmetric determinants is outside the scope of the obstruction. No optimality claim is made for that family.
+
+## Earlier estimates
+
+The base-2 bounds use [Vitaliy Ogarko, More than one third of primes are non-Wieferich, v2](https://arxiv.org/abs/2612.36233v2). The short argument uses eight cutoff choices and 50 scales. The supplement gives a separate proof of the improved cost at the first cutoff, using unequal row and column sets. Its local argument relies in particular on Ogarko's Lemmas 6.5 and 6.6. The supplementary estimate gives an upper bound of 0.525417350881 for the logarithmically weighted upper density. The model set in the two notes explains why even the improved numerical inequalities alone allow a positive density.
+
+The base-3 note uses common multiples of three, different nonzero residue classes and a large nonzero minor. It gives a lower relative density exceeding 0.0653491 for non-Wieferich primes, and a weighted lower bound of 0.10317538. For each base the bounds also hold for its signed positive powers. The weighted density here uses the sum of log(p)/p divided by log(X).
+
+## Checking the calculations
+
+Run these commands in the directory containing this file with Python 3.9 or later and assertions enabled. Only the standard library is used.
+
+```
+python3 verify_extension.py
+python3 verify_barrier.py
+python3 verify_product.py
+python3 verify_mixed.py
+python3 verify_partitions.py
+python3 verify_balance.py
+python3 certificate.py
+python3 verify_costs.py
+python3 verify_unequal.py
+python3 certificate3.py
+python3 verify_base3.py
+```
+
+The first six commands check the nonsymmetric determinant arguments. The two numerical certificates use exact rational bounds and the scales from `certificate.py`. The remaining four programs compare the structural formulas with direct finite calculations. These include the primes 1093 and 3511. See the [new verification log](output/verification-nonsymmetric.txt).
+
+For the final five commands the following details apply.
+
+- The first two programs verify the combination of 50 terms and all eight cost bounds. The second integrates over several million intervals and may take a minute.
+- The third verifies the two additional integrals and the improved combination in the supplement. It uses the first program's table.
+- The fourth verifies the exact piecewise integrals and the combination of 16 scales for base 3.
+- The last checks the local base-3 calculations on 154 large-prime cases with 188,507 retained entries and 145 small-prime cases modulo prime cubes. These checks are finite consistency tests.
+
+The [verification log](output/verification.txt) contains the results. The scripts assume the analytic estimates in the drafts and their cited sources.
+
+## Rebuilding the PDFs
+
+Each note is self-contained as a TeX source. The collection includes previously built PDFs. Use a TeX distribution with the Palatino and Courier fonts and the pdfpages package.
+
+```
+mkdir -p output/pdf
+for note in base2 unequal base3 base5 varying uniform collisions diagonal extension barrier product partitions
+do
+    latexmk -pdf -outdir=output/pdf "$note.tex"
+done
+latexmk -pdf -jobname=base2-collection -outdir=output/pdf collection.tex
+```
+
+The earlier combined base-2 PDF places the short note before the supplement. The two parts have independent pagination and references.

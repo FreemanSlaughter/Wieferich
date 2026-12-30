@@ -1,0 +1,285 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Divisibility under changes of row and column sets},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Divisibility under changes of row and column sets}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+We quantify how redistributing indices between rows and columns
+changes the valuation of a Bachmann determinant. At the prime two
+an imbalance among odd rows and columns forces extra powers even
+if the sets have gaps. At each prime separately a single choice of
+allocation balances the residue classes for all its powers.
+\end{abstract}
+\section{A bound at two for arbitrary row and column sets}
+Let $R,C$ be sets of $n$ distinct positive integers each, contained in
+$[1,N]$. They may intersect. Put $L=\lceil\log_2(8N^2)\rceil$. Write
+$R_0,C_0$ for their even subsets and $R_1,C_1$ for their odd subsets.
+Use the matrix $S$ with entries
+\[
+ S_{ab}=\frac{g_1(a)-g_1(b)}{b^2-a^2}\quad(a\ne b),
+ \qquad S_{aa}=\frac{g_2(a)}{2a},
+\]
+where the boundary sums are those of Ogarko \cite[(2.1)]{O}. We take
+$v_2(0)=+\infty$. For a multiset $U$ of positive integers, write
+\[
+ m_{k,r}(U)=\#\{x\in U:x^2\equiv r\pmod {2^k}\},
+ \qquad
+ V(U)=\sum_{k=1}^L\sum_{r\bmod 2^k}\binom{m_{k,r}(U)}2.
+\]
+Thus $V$ counts each pair of samples with weight
+$\min(L,v_2(x^2-y^2))$, including weight $L$ for equal samples.
+\begin{theorem}\label{thm:general-two}
+With absolute implied constants,
+\begin{align}
+ v_2(\det S_{R,C})
+ &\ge V(R_0)+V(C_0)
+   +\frac14\sum_{k=1}^L\sum_{r\bmod 2^k}
+      \bigl(m_{k,r}(R_1)-m_{k,r}(C_1)\bigr)^2
+      -O(nL) .\label{eq:two-residues}
+\end{align}
+In particular, with $e_R=|R_0|$ and $e_C=|C_0|$,
+\begin{equation}\label{eq:two-counts}
+ v_2(\det S_{R,C})\ge
+ 2e_R^2+2e_C^2+(e_R-e_C)^2-O(nL).
+\end{equation}
+The same lower bounds hold after multiplying rows or columns by
+nonzero integers.
+\end{theorem}
+
+\begin{proof}
+\par\smallskip\noindent\emph{A determinant with repeated samples.}
+Let $U=R\sqcup C$, counting a common index twice. At $z=a^2$ prescribe
+$f(z)=g_1(a)$ and, at common indices, $f'(z)=-g_2(a)/(2a)$.
+Take a polynomial $f$ over $\mathbb Q$ with these values and derivatives,
+which exists by Hermite interpolation. Let $T$ be the matrix with columns
+\[
+  1,Z,\ldots,Z^{n-1},\qquad f(Z),Zf(Z),\ldots,Z^{n-1}f(Z).
+\]
+Its rows evaluate these columns at the distinct squared nodes of $U$,
+with one additional row evaluating their first derivatives at each
+repeated node. Then
+\begin{equation}\label{eq:confluent-cross}
+ \det T=\pm\det S_{R,C}
+   \prod_{\substack{a\in R,\ b\in C\\ a\ne b}}(a^2-b^2).
+\end{equation}
+For disjoint sets put $D(Z)=\prod_{a\in R}(Z-a^2)$.
+Replace each polynomial block's monomial basis by the Lagrange basis
+$D(Z)/((Z-a^2)D'(a^2))$ for the row nodes. This divides the determinant
+by the square of their Vandermonde. Subtract $f(a^2)$ times the
+corresponding first-block column from each second-block column.
+The upper left block is the identity and the upper right is zero.
+The lower right entries are
+$-D(b^2)S_{ab}/D'(a^2)$ in row $b$, column $a$.
+Taking determinants gives \eqref{eq:confluent-cross}. To allow overlap,
+move each repeated column node $a^2$ to $a^2+\epsilon$, using $f$ at
+the moved node. Divide by $\epsilon$ for each such pair after
+subtracting its unchanged evaluation row, and let $\epsilon$ tend to
+zero. The diagonal limit in the divided difference is $-f'(a^2)$.
+This proves the identity in general. In particular,
+$\det S_{R,C}$ divided by the two within-side Vandermondes is independent,
+up to sign, of the allocation of the single samples between $R$ and $C$.
+
+\par\smallskip\noindent\emph{The even samples.}
+Expand $\det T$ by the rows at even indices. Every square minor using
+all these rows has valuation at least
+\[
+ V(R_0\sqcup C_0)-O(nL).
+\]
+Indeed on these samples we may replace $f(Z)$ by $\Gamma(Z/4)$ using
+Ogarko, Lemma 4.2. The derivative agrees at repeated nodes by the
+second identity there. The coefficient of $Z^j$ in $\Gamma(Z/4)$
+has valuation $-v_2(2j)$ for $j\ge1$. Each of the columns now has
+coefficients at degree $j$ of valuation at least $-\log_2(2j+2)$.
+Order equal nodes consecutively and take successive Newton divided
+differences, using first derivatives at repeats. The determinant
+is divided, up to sign, by the product of differences over all pairs
+of unequal squared samples, with multiplicities. This follows from
+the triangular Newton interpolation formula, whose diagonal at the
+second occurrence of a node is the product over preceding unequal
+nodes. The difference between the valuation of this product and
+$V(R_0\sqcup C_0)$ is at most $nL$.
+For order $i$ the divided difference of $Z^j$ is zero for $j<i$,
+and for $j\ge i$ it is a homogeneous integral polynomial of degree
+$j-i$ in the nodes. This follows by applying the divided difference
+to $(1-Zw)^{-1}$ and extracting the coefficient of $w^j$, with
+coincident nodes allowed by continuity. The nodes are multiples of
+four, so the term at degree $j\ge i$ has valuation at least
+$2(j-i)-\log_2(2j+2)\ge-L$, since $i<2n$.
+The bound tends to infinity with $j$ for fixed $i$, which justifies
+the series calculation. Each transformed entry therefore costs at
+most $L$ powers of two. This proves the minor bound.
+
+\par\smallskip\noindent\emph{The odd samples.}
+In the complementary minor expand by the two remaining groups of
+columns, those with and those without $f$. This assigns the odd
+samples to a partition $P\sqcup Q=R_1\sqcup C_1$. In the group
+containing $f$, the product rule expands each derivative as two
+terms. Each scalar value of $f$ or $f'$ used here has valuation
+at least $-3L$ by the boundary sums. The remaining determinants
+have monomial columns, possibly with gaps in their degrees, and
+evaluation or first derivative rows.
+For any such determinant on a multiset $P$ the valuation is at least
+$V(P)-|P|L$. To see this, first treat the squared nodes as independent
+variables. The evaluation determinant is an integral polynomial
+divisible over $\mathbb Z$ by their Vandermonde, since it is alternating.
+Differentiate in the variables corresponding to derivative rows,
+then specialize the variables. In each term of the product rule at
+most $|P|$ Vandermonde factors have been differentiated away. Any
+remaining factor from identical samples makes the term zero, and
+each discarded factor had weight at most $L$. The same reasoning
+applies to $Q$. Thus the odd minor costs at most $O(nL)$ relative to
+$V(P)+V(Q)$ for the least favorable partition.
+
+\par\smallskip\noindent\emph{Combining the estimates.}
+The cross product in \eqref{eq:confluent-cross} has unit factors at
+opposite parities. Its valuation at parity $j$ is at most
+$\sum_{k,r}m_{k,r}(R_j)m_{k,r}(C_j)$, since we may include the equal
+pairs with weight $L$. For the even samples subtracting this quantity
+from $V(R_0\sqcup C_0)$ leaves $V(R_0)+V(C_0)$.
+For the odd samples fix $k,r$, and put $u=m_{k,r}(R_1)$,
+$v=m_{k,r}(C_1)$, $w=m_{k,r}(P)$. We have
+\[
+ \binom w2+\binom{u+v-w}2-uv
+ =\frac{(u-v)^2}4-\frac{u+v}2
+   +\left(w-\frac{u+v}2\right)^2 .
+\]
+The linear terms sum to $O(nL)$, proving \eqref{eq:two-residues}.
+
+For the count estimate, let $b_x$ be real weights with $|b_x|\le1$
+on a set of at most $2n$ distinct indices of a single parity.
+Write $b(q;k)=\sum_{x\equiv q\bmod 2^k} b_x$ and $B=\sum_x b_x$.
+Since $v_2(x^2-y^2)=v_2(x-y)+v_2(x+y)$ off the diagonal,
+\begin{align*}
+ \sum_{x,y} b_x b_y\min(L,v_2(x^2-y^2))
+ &=\frac12\sum_{k=1}^L\sum_{q\bmod 2^k}
+     \bigl(b(q;k)+b(-q;k)\bigr)^2+O(nL)\\
+ &\ge \sum_{k=1}^L \frac{2 B^2}{2^{k-1}}-O(nL)
+  =4B^2-O(nL).
+\end{align*}
+The error in the identity comes only from $x=y$. The inequality uses
+Cauchy--Schwarz on the $2^{k-1}$ residues of the given parity.
+With unit weights on $R_0$ or $C_0$ this gives
+$V(R_0)\ge 2e_R^2-O(nL)$ and the counterpart for $C_0$.
+With weights $\mathbf1_{R_1}-\mathbf1_{C_1}$ the left side is
+exactly the sum of squares in \eqref{eq:two-residues}, and
+$B=e_C-e_R$. This proves \eqref{eq:two-counts}.
+\end{proof}
+
+\par\smallskip\noindent\emph{Which splits give the extra factor?}
+If $N=O(n)$, $e_R=(\alpha-h)n/2+O(1)$ and
+$e_C=(\alpha+h)n/2+O(1)$, the right side of
+\eqref{eq:two-counts} is $(\alpha^2+2h^2)n^2-O(n\log n)$.
+The second $h^2$ follows from the difference in odd counts alone.
+There is no condition on the order, spacing or separation of the
+extra samples for this local assertion. Nonsingularity and the
+ordinary absolute value still require separate arguments.
+
+More generally the odd term of \eqref{eq:two-residues} has positive
+lower limit after division by $n^2$ exactly when, for some fixed
+$K$ and $c>0$, the largest absolute difference in counts of odd
+squares modulo $2^K$ is at least $cn$ for every sufficiently large
+$n$. Indeed, on odd integers each square has at most four roots
+modulo $2^k$, since one of $x-y,x+y$ has valuation one and the
+other must have valuation at least $k-1$ when the squares agree
+modulo $2^k$ and $k\ge3$. The tail $k>K$ in the sum of squares
+is therefore $O(n^2 2^{-K}+n\log n)$ for $N=O(n)$.
+Each coarser count is a sum of finitely many counts modulo $2^K$.
+This proves the criterion in both directions. Thus equal odd counts
+can still give a gain, for example if one side has a linear excess
+of odd indices congruent to $\pm1\bmod8$ and the other side a linear
+excess congruent to $\pm3\bmod8$, detected by squares modulo $16$.
+\subsection{A simultaneous balancing of all powers of one prime}
+There is a useful way to optimize the allocation of the single samples
+at any one prime $p$. Keep the common indices on both sides. Sort the
+single indices by the base-$p$ digits of their squares, comparing from
+the least significant digit first, and give them alternately to
+$R'$ and $C'$. The number of single indices is even, so both sides
+still have $n$ indices. Every residue class modulo any power $p^k$
+forms a contiguous run in this order. Hence the two counts of squares
+in that class differ by at most one, simultaneously for all $k$.
+
+Write $d_{k,r}$ for the difference between the original counts of
+squares in $R$ and $C$ in a residue class $r\bmod p^k$.
+For a nonsingular minor the partition identity
+\eqref{eq:confluent-cross} gives
+\begin{equation}\label{eq:exact-reallocation}
+ v_p(\det S_{R,C})-v_p(\det S_{R',C'})
+   = \sum_{k\ge1}\sum_{r\bmod p^k}
+       \left\lfloor\frac{d_{k,r}^2}4\right\rfloor .
+\end{equation}
+Indeed, the valuation of the product of the two within-side
+Vandermondes is obtained by adding $\binom u2+\binom v2$ for the two
+counts in each class. At fixed $u+v$ this is smallest when
+$|u-v|\le1$, and the difference from that minimum is
+$\lfloor(u-v)^2/4\rfloor$. All but finitely many levels contribute
+zero. Thus the balanced allocation minimizes the determinant valuation
+among all allocations of the same samples.
+
+For $p=2$ this also proves \eqref{eq:two-residues} directly from
+Ogarko's even divided differences. Apply them separately to the
+even rows and columns in $S_{R',C'}$, in the variable $Z=a^2$.
+Their denominators cost exactly the two within-side even
+Vandermondes, which are recovered in passing back to the original
+matrix. The transformed entries have valuations at least $-O(L)$.
+Indeed, on two even indices the divided difference of
+$\Gamma(Z/4)$ is used, with repeated nodes allowed. Equivalently,
+the kernel is the series
+\[
+ -\sum_{j\ge1}\frac{\gamma_j}{4^j}
+       \sum_{d=0}^{j-1} Z^d W^{j-1-d}.
+\]
+At divided difference orders $i,l$, terms with $j<i+l+1$ vanish
+and all others have valuation at least
+$2(j-1-i-l)-\log_2(2j)$. For a mixed entry the expansion of
+$(b^2-Z)^{-1}$ at an odd $b$ has integral coefficients, and
+$v_2(g_1(b))\ge-L$. This gives the same $-O(L)$ bound in the
+single even variable. Untouched odd entries have this bound by
+the defining sums. Consequently the balanced minor has valuation
+at least $V(R'_0)+V(C'_0)-O(nL)$. On returning to $R,C$ in
+\eqref{eq:exact-reallocation}, the even classes give precisely the
+change in the even Vandermondes. The odd classes contribute
+$\tfrac14\sum_{k,r} (m_{k,r}(R_1)-m_{k,r}(C_1))^2-O(nL)$,
+since there are at most $2n$ occupied classes at each level $k\le L$.
+
+The gain in \eqref{eq:exact-reallocation} is local. For a fixed
+multiset of samples, a change of allocation multiplies the
+determinant by a rational quotient of Vandermondes. Its logarithm
+in the ordinary absolute value equals the sum of its valuations
+weighted by $\log p$, by unique factorization.
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

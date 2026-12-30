@@ -1,0 +1,9 @@
+Python 3.12.14
+Primitive product checks (p,T,k): 240
+Exact additive Fourier coefficients: 8274
+Ordered nearby frequencies at distinct primes: 1636
+Weighted convolution checks (T,K,t): 36
+Residual product checks across all classes: 7812
+Pairs with a nontrivial supported part: 1524
+Exponent identities checked exactly over Q(sqrt(65)).
+All finite assertions passed. Asymptotic estimates require the proofs.

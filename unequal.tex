@@ -1,0 +1,813 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Unequal row and column cutoffs for base-2 Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Unequal row and column cutoffs for\\[4pt] base-2 Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+A nonsymmetric minor of the Bachmann matrix has a Cauchy determinant
+as its leading factor in absolute value. We use rational interpolation
+to establish nonsingularity and to bound the remaining factors.
+Adapting Ogarko's local estimates to unequal row and column sets then
+gives a small further improvement to the upper relative density bound.
+\end{abstract}
+Let $\W$ be the primes $p>2$ with $p^2\mid 2^{p-1}-1$.
+This supplement uses the notation and local lemmas of \cite{O}, which
+build on \cite{B}. It replaces just the first cost in the numerical
+table of the companion note \cite{C}. That note is independent of the
+present argument.
+\begin{theorem}\label{main}
+For $F(t)=\max(0,\min(11t/12-1,t/3,1-t/12))$ we have
+\[
+ \frac1n\sum_{p\in\W} F(p/n)\log p\le 2.35823683720085+o(1)
+\]
+along the multiples specified in Section 2. Consequently
+\[
+ \limsup_{X\to\infty}\frac{\#(\W\cap[1,X])}{\pi(X)}
+ <0.663232301768.
+\]
+\end{theorem}
+The proof has two parts. The first identifies a saving in the ordinary
+absolute value. The second controls the changes in the valuations
+when some odd rows and even columns have no matching index on the
+opposite side. Neither estimate settles relative density zero.
+
+\section{Separating the odd rows from the even columns}
+Let $A,B$ be even integers with $A\asymp n$, $B\asymp n$,
+$A-B\gg n$, for fixed comparison constants. Let $0<H\le hn$ be even,
+where $h>0$ is fixed. We assume $B-H\gg n$, $A-B-2H\gg n$
+and $2hn/(B-H)\le 1$. These conditions hold for the ratios in
+Section 2.
+Write $E,J$ for the positive even integers up to $A-H$ and the
+positive odd integers up to $B-H$, respectively. The extra rows
+are the $H$ odd integers $u$ in $(B-H,B+H)$, the extra columns
+the $H$ even integers $v$ in $(A-H,A+H]$. Write $\mathcal X,\mathcal Y$
+for the respective sets of their squares. Use the symmetric matrix $S$ of \cite[Section 2.2]{O},
+with $S_{ab}=(g_1(a)-g_1(b))/(b^2-a^2)$ for $a\ne b$ and
+$S_{aa}=g_2(a)/(2a)$. Here the boundary sums are
+\[
+ g_j(a)=\sum_{\substack{0<k<2a\\k\ {\rm odd}}}(2/k)^j
+       -\sum_{\substack{0<k<3a\\3\nmid k\\ k\not\equiv a\bmod2}}(3/k)^j
+       \quad (j=1,2).
+\]
+\begin{theorem}
+The square submatrix $S_*$ with common indices $E\cup J$ and these
+extra rows and columns is nonsingular for all sufficiently large $n$.
+Moreover, for the Cauchy matrix
+$\mathsf C=((Y-X)^{-1})_{X\in\mathcal X,Y\in\mathcal Y}$,
+\begin{align*}
+ \log|\det S_*|&=\log|\det\mathsf C|-
+   \sum_{e\in E}\log e-\sum_{j\in J}\log j+O(n)\\
+ &=-H(H-1)\log(n/H)+O(H^2+n\log n).
+\end{align*}
+All constants are uniform for $0<H\le hn$.
+\end{theorem}
+\subsection{The two measures}
+Put $\lambda=2\log 2$ and define
+\[
+ \rho(y)=\frac{\sinh(\pi\sqrt y)}
+ {4\cosh(\pi\sqrt y)(\cosh(\pi\sqrt y)-1/2)},\qquad
+ \Phi(a)=\int_0^\infty \frac{\rho(y)}{y+a^2}\,dy.
+\]
+Then
+\[
+ g_1(a)=C_{a\bmod 2}+\Phi(a),\qquad
+ g_2(a)=L_{a\bmod 2}-\Phi'(a),
+\]
+where $C_1-C_0=\lambda$, $L_0=-\pi^2/2$, and $L_1=\pi^2/6$.
+Indeed the constants are the parity limits in Ogarko (2.1), by
+harmonic sum asymptotics and the evaluation of $\zeta(2)$.
+The difference $C_1-C_0$ comes from
+$3(1-1/3)\log 2$. For the remainder sum the differences in
+Ogarko (2.3) in steps of two. The resulting tail for $g_1$ is
+\[
+ \int_0^\infty e^{-au}
+ \frac{\cosh(2u/3)-\cosh(u/2)}{\sinh u}\,du.
+\]
+It equals $\Phi(a)$ since
+\begin{align*}
+ 2\int_0^\infty\rho(t^2)\sin(tu)\,dt
+ &=2u\sum_{k\ge1}\frac{\cos(k\pi/3)-\cos(k\pi/2)}{u^2+k^2\pi^2}\\
+ &=\frac{\cosh(2u/3)-\cosh(u/2)}{\sinh u}.
+\end{align*}
+Here the first identity follows by a geometric expansion in
+$e^{-\pi t}$, and the second by the cosine series of
+$\cosh((1-x)u)/\sinh u$ on $[0,1]$. Use $|\sin(tu)|\le tu$ to
+justify termwise integration. Integrate against $e^{-au}$ and substitute
+$y=t^2$. Differentiating the differences gives the $g_2$ identity.
+In particular $\int\rho(y)\,dy=7/72$ by taking the limit of
+$a^2 \Phi(a)$ in the Laplace integral, using the Taylor expansion at zero.
+
+Write $U_a(y)=(a^2+y)^{-1}$ and $\Phi_{ab}=\langle U_a,U_b\rangle_\rho$,
+where the inner product uses $\rho(y)\,dy$. With
+$D_{ee}=\pi^2/(4e)$ for $e\in E$, the even block is $-D+\Phi_{EE}$.
+The odd block is $\Phi_{oo}+\operatorname{diag}(\pi^2/(12u))$, and the
+mixed entries are $\Phi_{eu}-\lambda/(u^2-e^2)$, for even $e$ and odd $u$.
+The positive operator
+\[
+ T=\sum_{e\in E} d_e U_e\otimes U_e,\qquad d_e=4e/\pi^2,
+\]
+has norm bounded by its trace, at most
+$(7/72)(4/\pi^2)\sum_{e\in E}e^{-3}<1/2$.
+Thus the even block is negative definite.
+Eliminate it by a Schur complement. For this calculation embed the
+rows and columns in the full symmetric matrix on their union and
+retain only the desired entries afterwards. The remaining odd block is
+bounded below by $\operatorname{diag}(\pi^2/(12u))$, in the sense of
+quadratic forms. Its off-diagonal entries at $X=u^2$, $Y=v^2$ are
+\begin{align*}
+ K(X,Y)&=\lambda^2\sum_{e\in E}\frac{d_e}{(X-e^2)(Y-e^2)}
+       +\langle W_X,(I-T)^{-1}W_Y\rangle_\rho,\\
+ W_X(y)&=\frac1{X+y}
+     -\lambda\sum_{e\in E}\frac{d_e}{(X-e^2)(e^2+y)}.
+\end{align*}
+This follows by expansion of the Schur complement using the
+Woodbury identity, or by the convergent geometric series in $T$.
+
+For the second measure, put
+\begin{align*}
+ d\eta(-y)&=\pi^{-2}\coth(\pi\sqrt y/2)\,dy && (y>0),\\
+ \eta(\{e^2\})&=d_e &&(e>A-H,\ e\text{ even}),
+\end{align*}
+and take no other mass. Define $R_X(s)=1/(s-X)$.
+The key identity is
+\begin{equation}\label{split-form}
+ K(X,Y)=-\lambda^2\langle R_X,R_Y\rangle_\eta+
+ \langle W_X,(I-T)^{-1}W_Y\rangle_\rho\qquad(X\ne Y).
+\end{equation}
+Furthermore
+\begin{equation}\label{split-transform}
+ W_X(y)=-R_X(-y)-\lambda\operatorname{pv}
+                \int\frac{R_X(s)}{s+y}\,d\eta(s).
+\end{equation}
+For both identities consider
+\[
+ M(z)=\sum_{e\in E}\frac{d_e}{z-e^2}
+                  -\frac1\pi\cot\left(\frac\pi2\sqrt z\right)
+\]
+on the plane cut along the nonpositive real axis. The poles at $e^2$
+for $e\in E$ cancel. All remaining poles have residue $-d_e$,
+and $\Im M(-y+i0)=\pi^{-1}\coth(\pi\sqrt y/2)$. Hence
+\[
+ \frac{M(z)-M(w)}{z-w}=\int\frac{d\eta(s)}{(s-z)(s-w)} .
+\]
+Indeed integrate $M(\xi)/((\xi-z)(\xi-w))$ along the slit and
+circles of radii tending to zero and infinity. The small circle gives
+$o(1)$ since $M(\xi)=O_A(|\xi|^{-1/2})$ there. On the outer circles
+of radii $(2j+1)^2$ the cotangent is uniformly bounded, since
+$\sqrt\xi$ stays a fixed distance from the even integers. These circles
+also give $o(1)$. At odd squares the cotangent vanishes. Taking
+$z=X,w=Y$ gives \eqref{split-form}. Taking $z=X,w\to-y+i0$ and
+real parts gives \eqref{split-transform}, since the cotangent is purely
+imaginary there and the density is smooth near $-y$.
+
+
+
+\subsection{The remaining blocks}
+Write $G=(I-T)^{-1}$. For a function $F_0$ on the support of
+$\eta$ put
+\[
+ (\mathcal L F_0)(y)=-F_0(-y)-\lambda\operatorname{pv}
+             \int\frac{F_0(s)}{s+y}\,d\eta(s).
+\]
+Thus $W_X=\mathcal L R_X$. The odd row $u$, extra even column $v$
+entry after common even elimination is
+\begin{equation}\label{dir-mixed}
+ \frac{\lambda}{Y-X}+\langle W_X,G U_v\rangle_\rho,
+ \qquad X=u^2,\quad Y=v^2.
+\end{equation}
+This follows from the same Woodbury expansion. The $J$ principal
+block $P$ after common even elimination satisfies
+\begin{align}
+ P_{ij}&=\Delta_i\mathbf1_{i=j}
+       -\lambda^2\langle R_{i^2},R_{j^2}\rangle_\eta
+       +\langle W_{i^2},G W_{j^2}\rangle_\rho,
+   & \Delta_i&=\frac{\pi^2/12+\lambda^2/4}{i}.\label{dir-P}
+\end{align}
+Indeed the diagonal follows by differentiating $M$ at $i^2$.
+The negative of the cotangent term has derivative $1/(4i)$ there.
+For a real vector $c$ indexed by $J$ write
+\[
+ \|c\|_*^2=\sum_{j\in J}c_j^2/j,\quad
+ Wc=\sum_{j\in J}c_j W_{j^2},\quad Rc=\sum_{j\in J}c_j R_{j^2}.
+\]
+We have
+\begin{equation}\label{dir-bounded}
+ c^{\mathsf T}Pc\ge(\pi^2/12)\|c\|_*^2,
+ \qquad \|Wc\|_\rho+\|Rc\|_\eta\ll\|c\|_* .
+\end{equation}
+The first assertion follows from the signs of the blocks as above.
+For $W$ use Cauchy--Schwarz and
+\[
+ \|W_{j^2}\|_\rho\ll j^{-2}+\sum_{e\in E}\frac1{e|j^2-e^2|}
+ \ll \frac{\log(2j)}{j^2},
+\]
+by splitting at $j/2$ and $2j$. The bound for $R$ now follows
+from \eqref{dir-P} and the first assertion.
+
+\subsection{Rational interpolation}
+Set
+\[
+ f(s)=\frac{\prod_{X\in\mathcal X}(1-s/X)}
+            {\prod_{Y\in\mathcal Y}(1-s/Y)},\qquad q=1/f .
+\]
+Since $\max\mathcal X<\min\mathcal Y$, we have
+$0<f(j^2)\le1$ for $j\in J$ and $0\le q(t)\le1$ on the support of
+$\eta$. For the latter assertion, the even atoms are either zeros
+of $q$ or lie to the right of every $Y$. Let $\mathcal I$ interpolate
+values on $\mathcal X$ by the span of $(Y-s)^{-1}$,
+$Y\in\mathcal Y$. Existence and uniqueness follow by clearing
+the denominator, leaving ordinary polynomial interpolation in degree
+less than $H$. In particular the interpolant of $X\mapsto R_X(t)$
+evaluated at $s$ is
+\[
+ K_s(t)=\frac{1-f(s)q(t)}{t-s}.
+\]
+Indeed this has the required values and denominator, with the apparent
+pole at $s=t$ removable unless $t\in\mathcal Y$. In that case
+$K_s(t)=1/(t-s)$ already belongs to the span.
+The interpolant of $W_X$ is therefore $\mathcal L K_s$.
+We next give two estimates as $n\to\infty$. Their proofs follow below.
+\begin{align}
+ &\int_0^\infty
+ (\|K_{-x}\|_\eta^2+\|\mathcal L K_{-x}\|_\rho^2)\rho(x)\,dx=o(1),
+ \label{dir-a}\\
+ &\sum_{j\in J}j\|\mathcal L((q-1)R_{j^2})\|_\rho^2=o(1).
+ \label{dir-b}
+\end{align}
+
+Suppose a null vector after common even elimination has components
+$c$ on $J$ and $b_v$ on the extra even columns. Write
+$r(s)=\sum_v b_v/(v^2-s)$ and $r_-(y)=r(-y)$. By
+\eqref{split-form} and \eqref{dir-mixed} the extra row equations are
+\[
+ \lambda r(X)-\lambda^2\langle R_X,Rc\rangle_\eta
+       +\langle W_X,G(Wc+r_-)\rangle_\rho=0.
+\]
+Interpolate these equations and evaluate at $s=-x$. The interpolant of
+$r$ is $r$. By \eqref{dir-a} and \eqref{dir-bounded},
+\[
+ \|r_-\|_\rho\le o(1)(\|c\|_*+\|r_-\|_\rho),
+ \qquad\text{hence}\qquad \|r_-\|_\rho=o(1)\|c\|_*.
+\]
+At $s=j^2$, subtract the interpolated equation from the corresponding
+common odd row equation. Since $R_s-K_s=f(s)qR_s$, division by
+$f(j^2)$ gives
+\[
+ \frac{\Delta_j c_j}{f(j^2)}
+ -\lambda^2\langle qR_{j^2},Rc\rangle_\eta
+ +\langle\mathcal L(qR_{j^2}),G(Wc+r_-)\rangle_\rho=0 .
+\]
+Multiply by $c_j$ and sum. The first two terms together are at least
+their counterparts in $c^{\mathsf T}Pc$, by $f(j^2)\le1$ and
+$q\le1$. By \eqref{dir-b} and Cauchy--Schwarz,
+$\|\mathcal L(qRc)-Wc\|_\rho=o(1)\|c\|_*$. The last term thus differs
+from its counterpart by $o(1)\|c\|_*^2$. Equation \eqref{dir-bounded}
+forces $c=0$. Consequently $r_-=0$ in $L^2(\rho)$, so $r$ vanishes
+identically and all $b_v=0$. This proves nonsingularity.
+
+\subsection{Bounds for the interpolation errors}
+We record a direct estimate. Suppose $P_0\ge1$, $B_0>0$, and
+\begin{align*}
+ |F_0(-v)|+|\partial_v F_0(-v)|&\ll B_0 &&(v\ge0),\\
+ |F_0(-v)|&\ll B_0 P_0/v &&(v>2P_0),\\
+ |F_0(e^2)|&\ll B_0P_0/e^2 &&(e>A-H,\ e\text{ even}).
+\end{align*}
+Then
+\begin{align}
+ \|F_0\|_\eta&\ll B_0(\sqrt{P_0}+P_0/n),\nonumber\\
+ \|\mathcal L F_0\|_\rho&\ll B_0(\log(2P_0)+P_0/n^2).\label{dir-aux}
+\end{align}
+The first estimate follows by integration, since the negative-axis
+density is $O(1+v^{-1/2})$. The outer atoms contribute
+$O(B_0P_0/n^2)$ pointwise to $\mathcal L F_0$.
+For the remaining integral put $v=t^2$, $a=\sqrt y$ and $L=2(1+a)$.
+The integral becomes
+\[
+ \operatorname{pv}\int_0^\infty\frac{w(t)F_0(-t^2)}{a^2-t^2}\,dt,
+ \qquad w(t)=\frac{2t}{\pi^2}\coth(\pi t/2).
+\]
+On $(0,L)$ subtract the numerator at $t=a$. Its derivative is
+$O(B_0(1+L)^2)$ since $w(t)\ll1+t$ and $w'$ is bounded. The
+difference contributes $O(B_0(1+L)^3/a)$, while the constant term
+is bounded using
+$\operatorname{pv}\int_0^L(a^2-t^2)^{-1}dt
+ =(2a)^{-1}\log((L+a)/(L-a))$.
+On $[L,\max(L,\sqrt{2P_0})]$ the bound is $O(B_0\log(2P_0))$,
+and beyond that point it is $O(B_0)$. This proves \eqref{dir-aux}
+because $\rho(y)\ll\sqrt y$ near zero and
+$\rho(y)\ll\exp(-\pi\sqrt y)$ at infinity.
+
+For $v\ge0$, logarithmic differentiation gives
+\[
+ |\partial_v q(-v)|\ll 1/n,\qquad
+ |\partial_v^2 q(-v)|\ll1/n^2,
+ \qquad 1\le f(-v)\le\exp(C h\sqrt v).
+\]
+Indeed $0\le\log f(-v)\le H\sqrt v/(B-H)$ by pairing the factors
+and using $\log(1+t^2)\le t$ for $t\ge0$.
+The first and second logarithmic derivatives are $O(H/n^2)$
+and $O(H/n^4)$ respectively. Thus
+\[
+ K_{-x}(-v)= f(-x)\frac{q(-x)-q(-v)}{x-v}
+\]
+satisfies the hypotheses of \eqref{dir-aux} with
+$B_0=f(-x)/n$, $P_0=n+x$. Use the derivative bounds for the divided
+difference, and the trivial bound $0\le q\le1$ in the tail and at the
+atoms. Both norms tend to zero for fixed $x$. They are dominated by
+a polynomial in $1+x$ times $\exp(Ch\sqrt x)$, giving \eqref{dir-a}
+by dominated convergence since we can take $C=n/(B-H)$ in this bound and $2Ch\le1<\pi$.
+
+For $F_0=(q-1)R_{j^2}$ take $B_0=1/j^2$ and $P_0=j^2$,
+using $|e^2-j^2|\gg e^2$ at the atoms. It follows that
+$\|\mathcal L F_0\|_\rho\ll\log(2j)/j^2$.
+For fixed $j$ this norm tends to zero. Indeed $q(-v)\to1$ with
+first derivatives converging to zero uniformly on compact intervals.
+The subtraction argument above gives convergence of each principal
+value, first on compact intervals then by the integrable tail bound.
+The contribution of the atoms is $O(n^{-2})$ and the same pointwise
+majorant used for \eqref{dir-aux} is square integrable for fixed $j$.
+Dominated convergence in the sum now proves \eqref{dir-b}.
+
+\subsection{An exact leading term for the ordinary absolute value}
+The interpolation also gives the ordinary determinant estimate with
+the full Cauchy factor. Write $\mathsf R b=r_-$ and
+$(\mathsf W z)_X=\langle W_X,Gz\rangle_\rho$. The extra block
+after eliminating $E$ is
+$D_*=\lambda\mathsf C+\mathsf W\mathsf R$.
+The operator $\mathsf R\mathsf C^{-1}\mathsf W$ on $L^2(\rho)$
+has norm $o(1)$, since its value on $z$ is the function
+$x\mapsto\langle\mathcal L K_{-x},Gz\rangle_\rho$ by interpolation
+and \eqref{dir-a}. Thus all eigenvalues of
+$\mathsf C^{-1}\mathsf W\mathsf R$ have modulus $o(1)$, since
+each eigenvector for a nonzero eigenvalue maps under $\mathsf R$
+to a nonzero eigenvector of the operator just bounded. Consequently
+\[
+ \log|\det D_*|=\log|\det\mathsf C|+H\log\lambda+o(H).
+\]
+
+Now eliminate $D_*$ and write $P_*$ for the remaining block on $J$.
+For each $c$ solve the extra row equations for $b$ as above. The same
+argument gives $\|r_-\|_\rho=o(1)\|c\|_*$, and the formula for
+$(P_*c)_j$ is precisely
+\[
+ \Delta_jc_j+f(j^2)
+ \left(-\lambda^2\langle qR_{j^2},Rc\rangle_\eta
+       +\langle \mathcal L(qR_{j^2}),G(Wc+r_-)\rangle_\rho\right).
+\]
+Let $F_J=\operatorname{diag}(f(j^2))$ and $L_J=\operatorname{diag}(\sqrt j)$.
+By \eqref{dir-bounded} and \eqref{dir-b}, the matrix
+$U=L_JP_*L_J$ has uniformly bounded norm. In fact, by
+Cauchy--Schwarz the displayed expression paired with any vector $d$
+is $O(\|d\|_*\|c\|_*)$, since $0<f(j^2)\le1$.
+The quadratic form estimate from the nonsingularity proof gives
+\[
+ c^{\mathsf T} F_J^{-1}P_*c
+ \ge (\pi^2/12-o(1))\|c\|_*^2+
+       \sum_{j\in J}(1/f(j^2)-1)\Delta_j c_j^2 .
+\]
+Taking $c=L_J F_J^{1/2}z$ shows the quadratic form of
+$F_J^{-1/2}UF_J^{1/2}$ dominates a fixed positive multiple of
+$\|z\|_2^2$. By Cauchy--Schwarz this bounds its smallest singular
+value below by a fixed positive constant. Hence
+$\log|\det P_*|=-\sum_{j\in J}\log j+O(n)$.
+Similarly, $D/2\le D-\Phi_{EE}\le D$ gives the even contribution
+$-\sum_{e\in E}\log e+O(n)$. This proves the first estimate.
+
+Finally the Cauchy determinant formula gives
+\[
+ |\det\mathsf C|=
+ \frac{\prod_{X<X'}(X'-X)\prod_{Y<Y'}(Y'-Y)}
+      {\prod_{X,Y}(Y-X)}.
+\]
+Within each band the differences are comparable to $n$ times the
+index gap. There are $H-k$ pairs of gap $k$ for $1\le k<H$
+in each band, and $\sum_{k=1}^{H-1}(H-k)\log(k/H)=O(H^2)$.
+The cross gaps are comparable to $n^2$. This proves the second
+estimate.
+
+For fixed ratios $A=\alpha n$, $B=\beta n$, $H=hn$ let
+$I_a=[a-h,a+h]$ and
+$J_{ab}=\int_{I_a}\int_{I_b}\log|u^2-v^2|\,du\,dv$.
+The leading coefficient of $\log|\det S_*|/n^2$ is exactly
+\[
+ \frac{J_{\alpha\alpha}+J_{\beta\beta}-2J_{\alpha\beta}}8
+ =h^2\left(\log\frac{4h\sqrt{\alpha\beta}}{\alpha^2-\beta^2}
+             -\frac32\right)+O(h^4).
+\]
+The integral formula follows from the Cauchy products by Riemann
+summation with mesh $2/n$. The pairs of gap at most $\epsilon n$
+contribute $O(\epsilon\log(2/\epsilon))$ after scaling the squared
+nodes by $n^2$ and normalizing by $n^2$, so the logarithmic singularity
+is harmless. For the expansion average $\log|u-v|$ on $I_a^2$ to
+obtain $\log(2h)-3/2$, and expand the remaining smooth logarithms
+to first order on the symmetric intervals.
+\section{The local estimates for unequal row and column sets}
+Here we use the notation of Ogarko, Sections 2--6, including
+$O_p(p^j)=p^j\Z_{(p)}$, applied entrywise. Write
+\[
+ d=808/9951,\quad h=1/25000,\quad
+ \alpha=1+d,\quad\beta=1-d,\quad A=\alpha n,\ B=\beta n,\ H=hn
+\]
+and take multiples $n$ for which $A,B,H$ are even integers.
+Use the even and odd cutoffs $A-H,B+H$ on the rows
+and $A+H,B-H$ on the columns. Multiply the symmetric matrix
+$S_*$ by the row factors $2x$ of Ogarko (2.2) to obtain $K_*$.
+On each side with even cutoff $A+r$ and odd cutoff $B-r$,
+$r\in\{-H,H\}$, scale the coordinate $x$ by
+$2\operatorname{lcm}(1,\ldots,M_x)$, where
+\[
+ M_x=\begin{cases}
+ \max(A+H,B+r+x,3x)& x\text{ even},\\
+ \max(A+H,A-r+x)& x\text{ odd}.
+ \end{cases}
+\]
+Call the scaled matrix $L$. Indeed $B+r,A-r$ are the opposite
+side's cutoffs. Thus both $x+y$ and $|x-y|$ divide each of the
+two corresponding factors by the parity argument of Ogarko,
+Lemma 6.1. The same proof gives integrality of $L$. Write
+\[
+ \mathcal H=2\alpha^2+5\beta^2/4+(\alpha-\beta)h+21h^2/4.
+\]
+The total logarithm of the scalings is $(\mathcal H+o(1))n^2$.
+For $a=\alpha\pm h$, $b=\beta\pm h$ with the same sign,
+the even integral is $3a^2/2+b^2/4+(\alpha+h-b)^2/2$
+and the corresponding opposite odd integral is
+$ab+b^2/2+(\alpha+h-a)^2/2$. The prime number theorem
+gives the mean of the two sums. In these formulas the same sign for $a,b$ pairs an even range on one side with an odd range on the other.
+Also
+\[
+ v_2(\det L)\ge (\alpha^2+h^2)n^2-O(n\log n).
+\]
+Indeed the divided differences of Ogarko, Section 4.2, apply
+independently to the $m_-=(A-H)/2$ even rows and $m_+=(A+H)/2$
+even columns. With his $V_m=m^2+O(m\log(2m))$ the contributions
+are $V_m+m(m-1)$ on each side up to $O(n\log n)$.
+The estimates on the transformed entries hold with
+$\ell=\lfloor\log_2(3(A+H))\rfloor$.
+
+\subsection{Primes above the larger cutoff}
+Put $t=p/n$ and
+\[
+ V(t)=\tfrac12\sum_{r=\pm h}\bigl(\min(\alpha+r,t/2)
+                +\min(\beta+r,t/2)\bigr)-1-t/12 .
+\]
+For $p>A+H$ the valuation of $\det L$ is at least
+$n V(t)_+-O(1)$ at a Wieferich prime and $n(V(t)-t/3)_+-O(1)$
+in general. Take the rows and columns below $p/2$ separately.
+On their union the locally scaled symmetric principal block
+has rank at most $s(p)=p/12+O(1)$ at a Wieferich prime, with an
+additional allowance in general of at most twice the
+number of ordinary even indices ($a<p/3$), by Ogarko, Proposition 3.2.
+Our block is a rectangular restriction up to further integral
+scalings. Restoring each omitted row or column adds at most
+one to the rank. This gives the assertion.
+
+In particular the additional profile is
+$F(t)=\min(11t/12-1,t/3,1-t/12)_+$, as in Ogarko (7.1),
+and the integral of the common profile is
+\[
+ \mathcal N=2/35-2d^2-2h^2.
+\]
+Indeed $V$ is the mean of the two cutoffs with imbalances
+$d\pm h$ in Section 6.2 of that paper. The two triangular
+losses are supported strictly inside $(12/7,12/5)$ and the
+common profile remains positive there on their supports, since
+$d+h<1/7$. Also $\alpha+h<12/11$.
+
+\subsection{Primes at or below the larger cutoff}
+It suffices to treat $h\le t\le\alpha+h$.
+Define $D_i(x)=\min_{k\equiv i\bmod 2}|x-kt|$,
+$u=D_0(\alpha)$, $v=D_0(\beta)$. Thus
+$D_1(\alpha)=t-u$, $D_1(\beta)=t-v$. Set
+\begin{align*}
+ e_R&=\min(t/3,u-h,t-v+h)_+, &
+ o_R&=\min(2t/3,t-u-h,v+h)_+,\\
+ e_C&=\min(t/3,u+h,t-v-h)_+, &
+ o_C&=\min(2t/3,t-u+h,v-h)_+,\\
+ \mathcal C(t)&=\tfrac12\bigl(\max(e_R,o_C)+\max(e_C,o_R)\bigr).
+\end{align*}
+Define $\mathcal G(t)$ by the following rules.
+\begin{itemize}
+\item For $\alpha-h<t\le\alpha+h$ put
+$\mathcal G(t)=(t-\alpha+h)/2$.
+\item Elsewhere, if $t>6h$, $(x,y)$ is $(\alpha,\beta)$
+or $(\beta,\alpha)$, $|x-kt|<h$ for some integer $k\ge1$,
+and $\min_{j\in\mathbb Z}|y-jt|>3h$, put
+$\mathcal G(t)=(h-|x-kt|)/2$.
+\item Otherwise put $\mathcal G(t)=0$.
+\end{itemize}
+Endpoint conventions have no bearing on the integrals. We claim
+\begin{equation}\label{eq:directedlocal}
+ v_p(\det L)\ge n(\mathcal C(t)+\mathcal G(t))-O_h(1).
+\end{equation}
+
+Every scaling has valuation one here for large $n$. Work with
+the matrix $U=p^2 B_0 S_*$, where $B_0$ is diagonal on the rows,
+equal to $2x$ when $p\mid x$ and $1$ otherwise. It differs from
+$L$ by unit scalings. The local form is integral. As in Ogarko,
+Proposition 6.2, its reduction is supported on pairs of equal
+squares modulo $p$. We may enlarge the row and column lattices
+independently. Namely, to divide chosen primitive vectors by $p$
+on one or both sides, their reductions must be linearly independent
+on each side, their pairings with the opposite lattice must vanish
+modulo $p$, and their mutual pairings across sides must vanish
+modulo $p^2$. Each division removes one power of $p$ by basis
+completion. We also use this rule for already enlarged lattices.
+
+\paragraph{Selecting the first divisions.}
+For a parity $\epsilon\in\{0,1\}$ put $L_0=A,L_1=B$ with
+period two, and set
+\[
+ I_\epsilon=\{i\in\mathbb Z:|i|p<L_{i+\epsilon}\}.
+\]
+When a center $a$ of that parity satisfies the row bounds
+$a<ne_R$ or $a<no_R$, respectively, the row offsets for
+$|a+ip|$ contain $I_\epsilon$ and the column offsets are
+contained in $I_\epsilon$. In fact at $k=|i|$ write
+$z=L_{k+\epsilon}-kp$ and let $r=\pm H$ be the change
+in the row cutoff for this parity. The condition
+$a<|z|+r$ puts both $kp\pm a$ in the rows when $z>0$,
+and excludes both from the columns when $z\le0$.
+For $k=0$ it gives inclusion on the row side. Interchange the
+sides for the column bounds. The centers used at the first step
+are below $p/2$, and those on the odd side above $p/2$ will only
+enter at the second step.
+
+Choose one maximizing term from each maximum in $\mathcal C$.
+For each chosen side and parity take all positive centers of that
+parity up to the chosen bound, truncated just below $p/2$.
+For a fixed parity, the virtual class with offsets exactly
+$I_\epsilon$ gives the same leading symmetric matrix on every
+selected square, up to its factor $1/(2a)$, as in Ogarko (6.5).
+The proof of Proposition 6.2 there gives a common primitive
+symmetric kernel vector $z$ on $I_\epsilon$. Use its copies on
+the selected side, zero outside these offsets. We can use the original
+coordinates. In the self-pairing modulo $p^2$ the unit corrections
+$1+ip/(2a)$ in the proof of that proposition can be dropped since
+the leading block annihilates $z$ on both sides. Each copy pairs to
+zero modulo $p$ with the entire opposite lattice, by the two
+inclusions. If both sides are selected for the same parity,
+their pairings are zero modulo $p^2$ by the same proposition,
+since the entries used are exactly those of the virtual classes.
+If the two selected terms have different parity they are on the
+same side, with distinct squares. Thus these divisions are valid.
+Ties can be resolved arbitrarily.
+
+\paragraph{Second divisions for the odd centers.}
+If $o_C>t/2$, then $v>t/2+h$, $u<t/2+h$. This gives
+$e_R<o_C$ and $e_C\le(t/2-2h)_+\le o_R$.
+If $o_R>t/2$, the analogous inequalities follow from
+$u<t/2-h$ and $v>t/2-h$. In either case choose both odd
+terms. Here are the modifications of Ogarko, Proposition 6.3,
+needed when the two odd bounds differ. When either side uses a
+second division, choose the common kernel vector for (6.8) on both
+sides from the outset. Its reduction kills the same leading matrix
+at centers below $p/2$. As in \cite[Section 8.1]{O}, the condition
+$p\ge n/384$ can be replaced here by $p\ge hn$, since $h$ is fixed,
+the offsets are bounded in terms of $h$, and $p^2>3(A+H)$ for
+sufficiently large $n$.
+
+Use the sets $O,E$ of odd and even centers below $p/2$,
+and for $D=R,C$ put
+\[
+ P_D=\{c\in E:c>p/3,\ p-c<no_D\},\qquad
+ T_D=O\cup\{p-c:c\in P_D\}.
+\]
+On side $D$ with $o_D>t/2$ we have all first divisions indexed
+by $O$. Impose the congruences of Ogarko, Lemma 6.6,
+$F_0(c^2)=0$ modulo $p$ for $c\in(E\setminus P_D)\cup\{0\}$,
+and take his vectors $Y$ with support on the offsets $I_1$
+over $T_D$. These offsets are present on this side. At the
+opposite indices for squares represented by $T_D$, only
+offsets in $I_1$ can occur. Thus the estimates $SY=O_p(1)$ and
+$Z_a^{\mathsf T}SY=O_p(p)$ ($a\in O$) apply there by that lemma, using
+the virtual classes. They apply also to transposed pairings.
+For the other squares the proof of Proposition 6.3 uses
+$F_0(c^2)=0$ and applies unchanged, including at the zero
+square. If both sides use second divisions, apply Lemma 6.6
+on $T_R\cup T_C$ for their mutual pairings. An added center
+in this union missing from one side has $F_0(a^2)=0$ modulo
+$p$ on that side, so its prescribed coefficient $paF_0(a^2)$
+is $O_p(p^2)$ and its $h_a$ is $O_p(p)$ in the notation of
+that lemma. Omitting those coordinates changes the vector
+by $O_p(p^2)$, thus the mutual pairing by $O_p(p^2)$ since
+$SY=O_p(1)$ and $S=O_p(p^{-2})$ on the virtual classes.
+These estimates justify adjoining $Y/p^2$ on the corresponding
+side. As in that proposition the number of extra divisions is
+at least $|O|-|E|+|P_D|-1=(no_D-p/2)/2-O(1)$ on each side
+that uses them. This proves the contribution $n\mathcal C(t)-O(1)$.
+
+\paragraph{Extra divisions close to the first even cutoff.}
+For $A-H<p\le A+H$ the two selected terms are even.
+Their bounds in index units are $p-B+H$ on the row side
+and $p-B-H$ on the column side, both strictly below $p/3$.
+The offset set is $I_0=\{0\}$. Every odd $c$ with
+$0<c<p-A+H$ occurs on the column side and has no row partner
+of the same square except $c$ itself. Both boundary sums at $c$
+are integral at $p$. Its unit coordinate is consequently a column
+null vector modulo $p$, and pairs to zero modulo $p^2$ with
+each selected even row since their boundary sums are also integral.
+This gives the first case of $\mathcal G$.
+
+\paragraph{Extra divisions close to other multiples.}
+Suppose the second case in the definition of $\mathcal G$
+holds. Use the side with the larger cutoff at $x$, namely
+columns if $x=\alpha$ and rows if $x=\beta$.
+Take centers $0<c<n(h-|x-kt|)$ whose parity makes $kp+c$
+an index of the parity belonging to $x$. Thus for $x=\alpha$
+the parity of $c$ is that of $k$, and for $x=\beta$ the opposite.
+For each such center the two offset sets are symmetric, of the
+form $I\cup\{-k,k\}$ on the chosen side and $I$ on the other
+side. They contain $0$. Indeed both $kp\pm c$ fall strictly
+between the two cutoffs at $x$. For all other offsets neither
+boundary can intervene, by the distance condition at $y$ and
+$t>6h$. Since $c<p/6$, these are ordinary centers.
+The two previously selected terms have the parity opposite
+to $c$. To see this, the bounds for the parity of $c$ are
+at most $2h$, while both bounds for the opposite parity are
+larger than $2h$, by the same two distance conditions.
+Consequently the extra squares are disjoint from all previously
+used squares, including the added centers above $p/2$.
+
+Write $z_j$ for the common vector used by the selected parity,
+with shift values $u_j$ as in Ogarko, Proposition 6.2, or with
+the more precise values in (6.8) when a second division is used.
+Set $m=\sum_jz_j$, $q=\sum_j u_jz_j$. At $c$ put
+$u_i^*=\rho_1(|c+ip|)$ using Ogarko (5.3).
+There is a primitive locally integral symmetric vector $z_i^*$
+on $I\cup\{-k,k\}$ annihilating the leading rectangular
+block into $I$ and satisfying
+\[
+ m\sum_i u_i^* z_i^*=q\sum_i z_i^*.
+\]
+In fact the rational leading matrix without the factor $1/(2c)$
+is a restriction of the matrix in Ogarko, Proposition 6.2.
+It anticommutes with reversal, so maps the symmetric space
+of dimension $(|I|+3)/2$ to an antisymmetric space of dimension
+$(|I|-1)/2$. The extra equation still leaves a nonzero rational
+solution. Scale to have a unit component. The resulting vector $Z_c^*$
+is a null vector modulo $p$ on the chosen side. It pairs to zero
+modulo $p^2$ with every previously chosen first vector on the
+opposite side. Indeed the coefficient of $p$ is proportional to
+$\sum_{i,j}z_i^*z_j(u_i^*-u_j)=0$.
+
+It remains to check the pairings against a second division
+on the opposite side. In this case the selected parity is odd
+and $c$ is even. We show
+\[
+ (Z_c^*)^{\mathsf T}SY=O_p(p),
+\]
+using the symmetric form to cover both orientations. Denote
+by $G_0$ the simple-pole part of $G$ in Ogarko, Lemma 6.5.
+It is integral at all $X=c+ip$ since $c<p/6$. On the
+opposite selected classes at $V=a+jp$, $a\in T_D$, the
+double-pole correction $G-G_0$ is $O_p(p)$ by parity
+and $a<2p/3$. By (6.8) and (6.7) in that paper,
+\[
+ g_1(|V|)=G_0(V)+C_0+u_j/p+O_p(p).
+\]
+On the extra class write
+$g_1(|X|)=G_0(X)+b_i+u_i^*/p$ with $b_i$ locally integral.
+The divided-difference contribution of $G_0$ to $SY$ at
+$X$ is $O_p(p)$ by Step 1 of Ogarko, Lemma 6.6, since
+$L(t_0^2)=O_p(p)$ at every simple pole $t_0$ and
+$t_0^2-X^2$ is a unit. The remaining terms are
+\[
+ \sum_{a,i,j} z_i^*z_j\frac{r_a+jph_a}{(a+jp)^2-(c+ip)^2}
+ \left(\frac{u_i^*-u_j}{p}+b_i-C_0\right)+O_p(p).
+\]
+The terms of order $p^{-1}$ vanish by the displayed linear
+equation. The order-zero terms from differentiating the
+fraction vanish by simultaneous reversal of $i,j$. The other
+constant terms vanish modulo $p$ by
+$\sum_a r_a/(a^2-c^2)\equiv-F_0(c^2)\equiv0$,
+since $c\in E\setminus P_D$. This proves the claimed pairing.
+The extra vectors have disjoint supports and may now each be
+divided by $p$ on their side. Counting the centers proves
+\eqref{eq:directedlocal}.
+
+\subsection{The resulting cost}
+From the Cauchy determinant estimate for $S_*$ the saving
+in the coefficient of $n^2$ in the real logarithm is at least
+\[
+ \mathcal A=h^2\left(\frac32+\log\frac{d-h}{(1+h)h}\right).
+\]
+Indeed for the two within-band integrals bound the mean
+of $\log(u+v)$ by $\log(2a)$ on the band centered at $a$
+by concavity. The cross gap in the squares is at least
+$(\alpha-h)^2-(\beta+h)^2=4(d-h)$ and
+$\sqrt{\alpha\beta}\le1+h$. These suffice for the stated
+bound. By the prime number theorem on the finitely many
+pieces of the profiles and the integrality of $L$ we obtain
+\[
+ \sum_{p\in\mathcal W} F(p/n)\log p
+ \le (\mathcal R+o(1))n,
+\]
+where
+\[
+ \mathcal R=\mathcal H-\mathcal A-(\alpha^2+h^2)\log 2
+ -\mathcal N-\int_h^{\alpha+h}(\mathcal C+\mathcal G)(t)\,dt
+ <2.35823683720085.
+\]
+For a numerical certificate the script \texttt{verify\_unequal.py}
+gives the following lower bounds for the two integrals, in
+units of $10^{-24}$.
+\[
+ 180756018042360433343812,\qquad 13503698274723054.
+\]
+To check the first, use the grid in $1/t$ of all $j/r$
+for integers $j$ and positive $r$ in the list
+\[
+ \alpha,\beta,\quad
+ 2(x\pm h),\ 3(x\pm h),\quad
+ \alpha\pm\beta+\ell h,
+ \qquad x\in\{\alpha,\beta\},\ \ell\in\{-2,0,2\}.
+\]
+It includes every intersection of the affine pieces of each
+maximum defining $\mathcal C$ as well as turns of the distances.
+On these intervals use the trapezoid rule in $t$ and round
+down per interval. For $\mathcal G$ use instead the grid
+with $r=x+\ell h$ for $\ell=0,\pm1,\pm3$ and the midpoint
+rule on the pieces inside $[6h,\alpha+h]$. Add endpoints to
+both grids. The lower bounds for logarithms follow from
+truncating the positive series
+$\log x=2\sum_{i\ge0}((x-1)/(x+1))^{2i+1}/(2i+1)$
+at $i=25$ after reducing to $1\le x\le2$ by powers of two.
+
+\newpage
+\subsection{Combination of the bounds}
+Use the 50 triples of \cite[Appendix]{C}, replacing only the cost for
+$d_0=808/9951$ by $2.35823683720085$. Rounding $X/s_i$ down to the
+new allowed multiple still changes the weighted sum after normalization
+by $o(1)$, since the modulus is fixed and $F$ is Lipschitz.
+The integral in the proof of Theorem 1 of \cite{C} is unchanged,
+and the new sum of costs is below $0.480533333799740$. Subtraction
+gives
+\[
+ \liminf_{X\to\infty}\frac{\pi(X)-\#(\W\cap[1,X])}{\pi(X)}
+ \ge \int_0^1\min(1,H_{\rm sum}(u))\,du-\sum_i y_i\widehat R_{d_i}/s_i
+ >0.336767698232289,
+\]
+where $H_{\rm sum}(u)=\sum_i y_i P_{d_i}(s_i u)$ as in \cite{C}.
+The calculation in \texttt{verify\_unequal.py} uses the exact integral.
+This proves Theorem~\ref{main}. \hfill$\square$
+
+\smalltitle{Logarithmic weight and the obstruction to density zero.}
+Integrate the first inequality of Theorem~\ref{main}, extended to real
+scales $t$ by rounding, against $dt/t$ up to $X$. As in
+\cite[Section 7]{O}, each prime from a fixed lower threshold to $X$
+contributes $(\log p)/p$ times $\int F=1728/385$, by the substitution
+$u=p/t$. Consequently
+\[
+ \limsup_{X\to\infty}\frac1{\log X}
+ \sum_{\substack{p\le X\\p\in\W}}\frac{\log p}{p}
+ \le \rho_*=\frac{385}{1728}\cdot 2.35823683720085
+ <0.525417350881 .
+\]
+The construction of Theorem 2 in \cite{C} with $\rho_*$ in place of
+$\rho$ satisfies all eight inequalities with the improved cost.
+Thus even the strengthened system permits a model set of primes of
+relative density greater than $0.525$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+\href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1}.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\bibitem{C} F. Slaughter, \emph{Bounds and limitations for base-2 Wieferich primes},
+companion research draft, eight-cutoff version.
+\end{thebibliography}
+\endgroup
+\end{document}

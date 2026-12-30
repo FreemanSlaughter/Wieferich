@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Limits of the unequal-cutoff inequalities},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-2 Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Limits of the unequal-cutoff inequalities}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+How far can varying the scales improve the density estimate for
+base-2 Wieferich primes? We construct a set of primes satisfying
+the eight certified inequalities at every scale. Its upper relative
+density is within $1.4\cdot10^{-11}$ of the derived upper bound.
+A second model treats a continuum of cutoff choices. Neither result
+gives a lower bound for the density of Wieferich primes.
+\end{abstract}
+
+\section{The inequalities and the obstruction}
+Put $d_0=808/9951$, $\alpha=1+d$, $\beta=1-d$ and set
+\begin{align*}
+ P_{d_0}(t)&=\min(11t/12-1,t/3,1-t/12)_+,\\
+ P_d(t)&=\min(t-\alpha,5t/12-d,\beta,1-t/12)_+
+ \qquad (.43\le d\le .45).
+\end{align*}
+For a set $A$ of primes, a profile $P_d$ and a cost $R$, consider
+\begin{equation}\label{ineq}
+ \limsup_{n\to\infty}\frac1n\sum_{p\in A}P_d(p/n)\log p\le R.
+\end{equation}
+The profiles are from Ogarko \cite[Section 8]{O}. Write
+$\overline\delta(A)=\limsup_{X\to\infty}\#(A\cap[1,X])/\pi(X)$.
+The proof below works for real $n$ in \eqref{ineq}.
+
+\begin{theorem}\label{bar}
+There are sets of primes $A_1,A_2$ with the following properties.
+\begin{enumerate}
+\item $A_1$ satisfies \eqref{ineq} at all eight pairs $(d,R)$ in
+the table of \cite{E}, using the upper bounds in its last column
+divided by $10^{14}$. We have $\overline\delta(A_1)>0.663232144102$.
+\item $A_2$ satisfies \eqref{ineq} with the full integral costs
+$R=\mathcal R_{d,h}$ of \cite{E} for every
+$d\in\{d_0\}\cup[.436,.445]$ and $0<h\le1/400$.
+It also satisfies the symmetric inequalities $h=0$ at $d_0$ and
+throughout $[.43,.45]$, with the lower endpoint of integration taken
+to zero. We have $\overline\delta(A_2)>0.66313$.
+\end{enumerate}
+\end{theorem}
+The first part complements the upper bound $0.6632321441158$,
+which uses only the eight numerical inequalities and the prime
+number theorem. The second part treats the stronger integral
+inequalities. Other determinant estimates can impose further
+conditions.
+\section{The set of primes and the finite certificate}
+Let $U\subset (0,1]$ be the union of the 28 intervals specified in
+\texttt{verify\_barrier.py}. For each row $(l,r)$ of
+\texttt{ENDPOINTS} take
+$[l+10^{-k}(r-l),r]$, with $k=13$ for the first six rows and
+$k=9$ thereafter. All decimals are exact. The intervals are disjoint.
+For $0<\theta\le1$ rational, take a periodic subset of the primes in
+increasing order of proportion $\theta$. Intersect it with
+$\bigcup_{j\ge1}X_j U$, where $X_j=2^{j^2}$. Call the resulting set
+$A(\theta)$. By the prime number theorem,
+\begin{align*}
+ \overline\delta(A(\theta))&\ge \theta |U|,\\
+ \limsup_{n\to\infty}\frac1n\sum_{p\in A(\theta)}
+  P_d(p/n)\log p&\le\theta M_d,
+ \qquad M_d=\max_{s>0}\int_{sU}P_d(t)\,dt .
+\end{align*}
+Indeed take $X=X_j$ for the density bound. For the second bound,
+$[n,12n]$ meets at most one block for large $n$ since $\min U>0$
+and $X_{j+1}/X_j\to\infty$. Use $s=X_j/n$ for that block.
+The periodic restriction gives weighted counting function
+$\theta x+o(x)$ by partial summation. Its error divided by $n$
+tends uniformly to zero on $[n,12n]$, so partial summation on
+the fixed number of intervals is uniform in $s$.
+
+For a knot $t$ of $P_d$ let $\Delta_t$ be the jump in its slope,
+including the two endpoints of the support. Then
+\[
+ \int_{sU}P_d
+ =\frac12\sum_{[l,r]\subset U}^{*}\sum_t\Delta_t
+  \left((sr-t)_+^2-(sl-t)_+^2\right),
+\]
+where the star sums over the 28 component intervals after shrinking.
+This follows by integrating the piecewise linear function expressed
+as a sum of positive parts. Sort the events $s=t/r,t/l$. Between
+events the expression is quadratic. It suffices to check all endpoints
+and any interior vertex of a concave piece. The value is zero
+outside a compact interval. The script checks with rational arithmetic
+that $|U|>0.663232144102$ and $M_d$ is below each respective
+certified cost. Thus $A_1=A(1)$ proves Part 1.
+\section{Uniformity in the width}
+Use $\mathcal H,\mathcal A,\mathcal J_d,\mathcal C,\mathcal G,
+\mathcal B,\mathcal D$ as in \cite{E}. At $h=0$ write $C_0$ for
+$\mathcal C$, put $\mathcal A=0$, and integrate from zero.
+The subscript on $C_0$ denotes the width, with $d$ fixed.
+\begin{lemma}\label{loss}
+For the parameters in Part 2 with positive width,
+\[
+ \mathcal R_{d,h}\ge \mathcal R_{d,0}-28/400^2.
+\]
+\end{lemma}
+\begin{proof}
+Put $u=\min_{k\in2\Z}|\alpha-kt|$ and
+$v=\min_{k\in2\Z}|\beta-kt|$.
+Write $E=\min(u,t-v)$, $O=\min(t-u,v)$,
+$w=(u+v-t)/2$, $a=(t+u-v)/2$ and $b=t-a$.
+Thus $E=a-|w|$ and $O=b-|w|$. Set
+\[
+ f(x)=\max\{0,\min(t/3,a-x),\min(2t/3,b-x)\}.
+\]
+By the formulas of \cite{E}, $C_0=f(|w|)$ and
+$\mathcal C=(f(|w+h|)+f(|w-h|))/2$.
+Let $T(y)=(h-|y|)_+$. We have
+\[
+ \mathcal C-C_0\le \tfrac12 T(\max(E,O))
+          +\tfrac12 T(O-t/3).
+\]
+Indeed $f$ is nonincreasing, so one may replace the two arguments by
+$|w|\pm h$ for an upper bound on their average. If $a\le b$ only
+the capped second branch is needed. If $a>b$, the function equals
+$\min(t/3,(a-x)_+)+(\min(2t/3,b-x)-t/3)_+$.
+The centered average minus the central value for $(c-x)_+$
+is $T(c-x)/2$. Upper caps only subtract such terms.
+
+For $t\ge 3h$ we have $\mathcal B\le h$ and
+$C_0\ge\min(t/3,\max(E,O))$. Also
+$\max(E,O)\ge\min(u,t-u)$.
+The definition of $\mathcal G$ bounds it by half the sum of the
+triangles at all multiples for both cutoffs. Taking the maximum of
+the two estimates for $\mathcal D=\max(\mathcal C+\mathcal G,\mathcal B)$
+therefore gives
+\[
+ \mathcal D-C_0\le
+  \tfrac32\sum_{k\ge1}T(\alpha-kt)
+   +\tfrac12\sum_{k\ge1}T(\beta-kt)
+   +\tfrac12 T(O-t/3).
+\]
+The last triangle is bounded by the sum of
+$T(x-(k\pm1/3)t)$ for $x=\alpha$ and odd $k\ge1$, or $x=\beta$
+and even $k\ge 2$, taking both signs.
+The omitted $k=0$ term vanishes since
+$\beta>(\alpha+h)/3+h$. All relevant $k$ are at most $1/(2h)$
+because $t\ge3h$ and $\alpha\le1.445$.
+The integral of $T(x-ct)$ for $c>0$ is at most $h^2/c$.
+Using $1/(k-1/3)+1/(k+1/3)\le9/(4k)$ and
+$\mathcal D\le 5t/6$ for $t<3h$ gives
+\[
+ \int_{h/8}^{\alpha+h}(\mathcal D-C_0)\,dt
+ \le h^2\left(\frac{15}4+\frac{25}8(1+\log(1/(2h)))\right).
+\]
+
+To compare the upper endpoints, $C_0=t-\beta$ on
+$[\alpha,\alpha+h]$ at $d_0$, and $C_0=t/3$ there for larger $d$.
+Subtracting the integral on this short interval from the change
+in $\mathcal H-\mathcal J_d$ gives $25h^2/4$ and $11h^2/2$,
+respectively. These are both at least $(4+2\log 2)h^2$.
+The real saving $\mathcal A$ is at most
+$h^2(3/2+\log(1/(2h)))$, since $d/\sqrt{1-d^2}<1/2$.
+Combining, the possible decrease in cost is at most
+\[
+ h^2\left(\frac{35}{8}+\frac{33}{8}\log(1/(2h))\right)
+ \le 28/400^2.
+\]
+The function increases up to $h=1/400$ on this range, and
+$\log 200<5.3$. This proves the lemma.
+\end{proof}
+
+\section{Verification for all cutoff parameters}
+Take $\theta=1-15/100000$, so that $\theta|U|>0.66313$.
+On $[.43,.45]$ the map $d\mapsto M_d$ is $12$-Lipschitz by
+the support and pointwise Lipschitz bound on $P_d$.
+The map $d\mapsto\mathcal R_{d,0}$ is $8$-Lipschitz.
+Indeed $(7/6-\log2)\alpha^2$ has derivative of absolute value
+less than $1.5$. The integral of $C_0$ has Lipschitz constant
+at most $1.45(1+2/3)$, by pointwise Lipschitz continuity and
+the moving right endpoint. In $\mathcal J_d$ the integral
+of $5t/12+\min(\beta,t/2)-1$ from $12/11$ to $\alpha$
+has Lipschitz constant at most $1$, by the same argument.
+The remaining terms
+\[
+ \tfrac7{24}(12/7-\alpha)^2+
+ \tfrac12(12d-12/5)(d-\alpha/6)
+\]
+have derivative of absolute value less than $3$.
+These estimates sum to less than $8$.
+
+At $d_0$ and at the 2001 equally spaced points from $.43$ to $.45$
+the script checks
+\[
+ \mathcal R_{d,0}-\theta M_d
+ >28/400^2+20/200000 .
+\]
+It uses the reciprocal grid of \cite[Section 8]{O} down to
+$t=1/300$, bounding the omitted integral by $1/(3\cdot300^2)$.
+More explicitly, the knots of $C_0$ are covered by $t=x/k$ with
+$k$ a positive integer and $x$ among
+$2\alpha,2\beta,3\alpha,3\beta,\alpha+\beta,\alpha-\beta$,
+as seen by equating the affine branches. Trapezoid contributions
+are rounded up and $\log 2$ is bounded above by $0.693147180560$,
+using $2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ with a geometric bound
+after 25 terms. All other comparisons are exact.
+Every $d$ in the interval lies within $1/200000$ of a grid point.
+The Lipschitz estimates and Lemma~\ref{loss} now give
+$\theta M_d\le\mathcal R_{d,h}$ throughout the stated range.
+Taking $A_2=A(\theta)$ finishes the proof of Theorem~\ref{bar}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\bibitem{E} F. Slaughter, \emph{Nonsymmetric determinants and the density
+of base-2 Wieferich primes}, companion research draft.
+\end{thebibliography}
+\end{document}

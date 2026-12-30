@@ -1,0 +1,267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Wieferich primes averaged over larger bases},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Wieferich primes averaged over bases}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Wieferich primes averaged over larger bases}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+When $\log H/\log\log X\to\infty$, the mean proportion of
+Wieferich primes up to $X$ over integer bases $5\le a\le H$
+tends to zero. We also give a uniform bound for the number
+of bases with a specified Fermat quotient outside the integers
+with only small prime factors. The estimate uses the large sieve
+for square moduli. It does not give a pointwise bound for any
+specified large fixed base.
+\end{abstract}
+\section{Uniform estimates when the base varies}
+
+For an odd prime $p$ and $p\nmid a$ put
+$q_p(a)=(a^{p-1}-1)/p\bmod p$, including $q_p(1)=0$.
+Write $P^+(a)$ for the largest prime factor of $a$, with
+$P^+(1)=1$, and $\Psi(H,Y)=\#\{a\le H:P^+(a)\le Y\}$, always
+counting positive integers. Let $W_a(X)$ count odd primes $p\le X$
+with $p\nmid a$ and $q_p(a)=0$ in $\mathbb F_p$.
+The result here concerns averages over bases. It leaves open the
+frequency of vanishing at any particular fixed base such as $7$ or $11$.
+
+\begin{theorem}\label{th:variable}
+Fix $B>5/3$ and put $d=3/5-1/B$, $\eta=d/4$.
+There is a set of primes $\mathcal E_B$ with
+$\#\{p\le X:p\in\mathcal E_B\}\ll_B X^{1-d}$ such that every
+$p\notin\mathcal E_B$ satisfies the following bound simultaneously
+for all $H\ge1$, $Y\ge (\log(2p))^B$, and $c\in\mathbb F_p$.
+\[
+ \#\{a\le H:P^+(a)>Y,\ p\nmid a,\ q_p(a)=c\}
+ \le \frac{2H}{\eta Y^\eta}+\frac{2H}p .
+\]
+Consequently, for $Y=(\log(2X))^B$ and any set $\mathcal P$
+of odd primes up to $X$,
+\[
+ \sum_{\substack{a\le H\\P^+(a)>Y}}
+ \#\{p\in\mathcal P:p\nmid a,\ q_p(a)=0\}
+ \le \frac{2H|\mathcal P|}{\eta Y^\eta}+O_B(HX^{1-d}).
+\]
+\end{theorem}
+
+The inputs are the Baier--Zhao large sieve for square moduli and
+the argument of Bourgain, Ford, Konyagin and Shparlinski
+\cite[Lemma~15]{BFKS} for the least integer with nonzero Fermat
+quotient. We use a set of products of primes and keep just the
+products from a single value of the quotient in the lower bound.
+The value may be different for each prime.
+
+\begin{proof}
+For odd $p$ the homomorphism $q_p$ from the units modulo $p^2$ to
+the additive group of $\mathbb F_p$ takes each value exactly once
+among the $p$ lifts of any nonzero class modulo $p$. Indeed
+$q_p(b+hp)=q_p(b)-h/b$ in $\mathbb F_p$.
+Let $M_p(T)$ denote the largest number of primes $\ell\le T$,
+$\ell\ne p$, with one common value of $q_p(\ell)$.
+We first show that outside $O_B(Q^{1-d})$ primes $Q/2<p\le Q$,
+\begin{equation}\label{eq:prime-concentration}
+ M_p(T)\le 2 T^{1-\eta}
+ \quad\big((\log Q)^B\le T\le p^2\big).
+\end{equation}
+
+First take integer $T$ in $[(\log Q)^B,\exp(\sqrt{\log Q})]$
+and $Q$ sufficiently large in terms of $B$. Write
+$k=\lfloor(5/2)\log Q/\log T\rfloor$ and $L=\pi(T)$.
+Let $\mathcal S$ consist of all products of $k$ primes at most $T$,
+with repetitions allowed. Unique factorization and the prime number
+theorem give, uniformly throughout the range,
+\[
+ M=|\mathcal S|=\binom{L+k-1}{k}
+ \ge (L/k)^k\ge Q^{(5/2)(1-1/B)+o(1)}
+ =Q^{1+5d/2+o(1)} .
+\]
+Indeed $L/k\gg T/\log Q$ and
+$k\log T=(5/2)\log Q+O(\sqrt{\log Q})$.
+
+For $p$ in the dyadic interval suppose $M_p(T)\ge LT^{-\eta}$.
+Products using only primes with the most frequent value belong
+to a single set $\mathcal C_p$ of $p-1$ classes modulo $p^2$
+on which $q_p$ is constant. They form a fraction at least
+\[
+ \frac{\binom{M_p(T)+k-1}{k}}{\binom{L+k-1}{k}}
+ \ge (M_p(T)/L)^k\ge Q^{-5\eta/2}
+\]
+of $\mathcal S$. Put $S(z)=\sum_{n\in\mathcal S}e^{2\pi inz}$
+and let $N_j(a)$ count the elements of $\mathcal S$ congruent to
+$a$ modulo $j$. Parseval at the two moduli and Cauchy--Schwarz
+give
+\begin{align*}
+ \sum_{\substack{1\le h\le p^2\\p\nmid h}}|S(h/p^2)|^2
+ &=p^2\sum_{a\bmod p^2}\big(N_{p^2}(a)-N_p(a)/p\big)^2\\
+ &\ge \frac{p^2}{p-1}
+   \left(\sum_{a\in\mathcal C_p}
+      (N_{p^2}(a)-N_p(a)/p)\right)^2
+ \gg Q^{1-5\eta}M^2.
+\end{align*}
+The sum inside the square is at least $M(Q^{-5\eta/2}-1/p)$
+since $\mathcal C_p$ has one lift per nonzero class modulo $p$.
+Here $5\eta/2<1$.
+
+The products are at most $N=\lfloor Q^{5/2}\rfloor$.
+The large sieve for square moduli \cite{BZ}, in the form of
+\cite[Lemma~10]{BFKS}, bounds the sum of the left side over
+$p$ by
+\[
+ (QN)^{o(1)}
+ \big(Q^3+N+\min(NQ^{1/2},N^{1/2}Q^2)\big)M
+ =Q^{3+o(1)}M .
+\]
+Thus at most $Q^{2+5\eta+o(1)}/M\le Q^{1-5d/4+o(1)}$
+primes have this concentration for the chosen $T$. Taking a union
+over the $Q^{o(1)}$ integral cutoffs costs less than the available
+power saving and gives $O_B(Q^{1-d})$ exceptions.
+
+For $\exp(\sqrt{\log Q})\le T\le p^2$ choose
+$k=\lceil 2\log p/\log T\rceil$.
+The products of $k$ primes from the largest class are at most $T^k$
+and lie in $p-1$ classes modulo $p^2$. Consequently
+\[
+ \frac{M_p(T)^k}{k!}\le (p-1)(1+T^k/p^2)\le 2T^k/p,
+ \qquad
+ M_p(T)\le 2kT p^{-1/k}\le 2kT^{3/4}.
+\]
+The last inequality uses $k\le 4\log p/\log T$.
+This is at most $T^{1-\eta}$ for large $Q$. For real $T$ in the first range round down when possible, and round up at its lower endpoint. This proves
+\eqref{eq:prime-concentration}. Sum the exceptional counts over
+dyadic $Q$ to obtain $\mathcal E_B$, including finitely many small
+primes. For $Q/2<p\le Q$ one has $\log Q\le\log(2p)$.
+
+If $H\le p^2$, write $a=b\ell$ with
+$\ell=P^+(a)>Y$. For each fixed $b$ coprime to $p$,
+$q_p(\ell)=c-q_p(b)$, so the desired count is bounded by
+\[
+ \sum_{b\le H/Y}2(H/b)^{1-\eta}
+ \le \frac{2H}{\eta Y^\eta}.
+\]
+For $H>p^2$ the bound $2H/p$ follows by counting complete
+periods and a remainder. Summing over $\mathcal P$ and using
+$\sum_{p\le X}1/p\le1+\log X$ proves the second assertion.
+\end{proof}
+
+\subsection*{Short ranges of bases}
+Take $\mathcal P$ to be all odd primes up to $X$. If $Z\to\infty$
+and $Z\le H\le 2Z$ with $H-Z\gg Z/(\log X)^\lambda$ for a fixed
+$0\le\lambda<B\eta$, then for $Y=(\log(2X))^B$,
+\[
+ \frac{1}{H-Z}\sum_{\substack{Z<a\le H\\ P^+(a)>Y}}
+ \frac{W_a(X)}{\pi(X)}\ll_B
+ \frac{H}{H-Z}\left((\log(2X))^{-B\eta}
+                     +X^{-d}\log X\right)=o(1).
+\]
+In particular $Z$ and $H-Z$ can both be powers of $\log X$ up to
+constant factors. The normalization is by the full interval length.
+
+One can also normalize by the number of bases with $P^+(a)>Y$
+when $Z\asymp(\log X)^C$ and $C>B+\lambda$. Choose
+$B<B'<C-\lambda$. Count pairs $(a,\ell)$ where $Z<a\le H$ and
+$\ell\mid a$ is prime in $(Y,(\log X)^{B'}]$. The number is
+\[
+ (H-Z)\sum_{Y<\ell\le(\log X)^{B'}}\frac1\ell+O((\log X)^{B'})
+ =(H-Z)(\log(B'/B)+o(1))
+\]
+by Mertens' theorem, with the sum over primes. Each $a$ occurs
+at most $\log H/\log Y=C/B+o(1)$ times. Thus the admissible bases
+occupy a positive proportion of the interval and their mean
+also tends to zero.
+\subsection*{Including all bases}
+For any fixed $C>B$, in the range $a\le H=(\log(2X))^C$ the number
+of bases excluded by the smoothness condition is
+$(\rho(C/B)+o(1))H$, by Dickman's theorem \cite{Dickman}.
+Here $\rho$ is the Dickman function, equal to one on $[0,1]$ and
+satisfying $u\rho'(u)=-\rho(u-1)$ for $u>1$.
+
+Suppose the
+relative upper density of base-$2$ Wieferich primes is at most
+$\delta_2$. For any fixed $C>0$ and $H=(\log(2X))^C$,
+\begin{equation}\label{eq:variable-average}
+ \limsup_{X\to\infty}\frac1H\sum_{a\le H}
+ \frac{W_a(X)}{\pi(X)}
+ \le \frac{1+\delta_2}2\,\rho(3C/5).
+\end{equation}
+Indeed, for $p>\log H/\log2$ with $q_p(2)\ne0$, the powers
+$2^ju\le H$ for a fixed odd $u$ coprime to $p$ have distinct
+Fermat quotients, so at most one is counted. If $p\mid u$ none is
+counted. For $Y\ge2$ the number of odd $Y$-smooth integers up to $H$
+equals $\Psi(H,Y)-\Psi(H/2,Y)$. For the remaining primes use the
+bound $\Psi(H,Y)$. Average in $p$, use the theorem above on the
+nonsmooth part and apply Dickman's theorem. The result is
+$(1+\delta_2)\rho(C/B)/2$ for any $B>5/3$. Let $B$ decrease to
+$5/3$ and use continuity.
+
+For example, take $C=3$ and use $\delta_2=2/3$, available
+from Ogarko \cite[Theorem~1.1]{O}. Since $\rho(9/5)=1-\log(9/5)$,
+this gives an upper bound $(5/6)(1-\log(9/5))<0.34352$.
+Excluding the four smallest bases makes no change in the limit.
+
+If $\log H/\log\log X\to\infty$, the left side of
+\eqref{eq:variable-average} is zero. In fact for any fixed $u>1$,
+eventually $Y\le H^{1/u}$, so $\Psi(H,Y)/H\le\rho(u)+o(1)$.
+Let $u$ tend to infinity and use $\rho(u)\to0$.
+Thus for every $\epsilon>0$ the fraction of such bases $a\le H$
+with $W_a(X)>\epsilon\pi(X)$ tends to zero.
+
+\subsection*{A fixed finite family}
+Let $b\ge5$ and $k\ge2$ be fixed integers. Without any smoothness
+restriction one has
+\[
+ \limsup_{X\to\infty}
+ \frac1k\sum_{j=0}^{k-1}\frac{W_{2^jb}(X)}{\pi(X)}
+ \le \delta_2+\frac{1-\delta_2}k.
+\]
+Indeed, for $p>k$ with $p\nmid 2b$ and $q_p(2)\ne0$,
+$q_p(2^jb)=q_p(b)+jq_p(2)$ vanishes for at most one of these
+indices. All remaining primes contribute at most $k$ each.
+In particular at $b=5,k=3$, the mean over $5,10,20$ has upper
+limit at most $7/9$ using $\delta_2=2/3$.
+This bound on a mean does not control each of the three upper
+limits separately.
+\begin{thebibliography}{9}
+\bibitem{BFKS}
+J. Bourgain, K. Ford, S. V. Konyagin and I. E. Shparlinski,
+On the divisibility of Fermat quotients,
+\emph{Michigan Math. J.} \textbf{59} (2010), 313--328.
+\bibitem{BZ}
+S. Baier and L. Zhao,
+An improvement for the large sieve for square moduli,
+\emph{J. Number Theory} \textbf{128} (2008), 154--174.
+\bibitem{Dickman}
+K. Dickman, On the frequency of numbers containing prime factors
+of a certain relative magnitude,
+\emph{Ark. Mat. Astron. Fys.} \textbf{22A} (1930), no.~10, 1--14.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

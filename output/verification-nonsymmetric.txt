@@ -1,0 +1,34 @@
+Running verify_extension.py
+d 808/9951 width in millionths 720 integral 180866195979972951340117 cost 235823665755301
+d 222187565631/500000000000 width in millionths 1992 integral 449440722081377734903097 cost 219000840492214
+d 218122264813/500000000000 width in millionths 1962 integral 444950963165337138351280 cost 220031766145623
+d 54644462577/125000000000 width in millionths 2074 integral 445515663923240859152584 cost 219917176526879
+d 218464863837/500000000000 width in millionths 2071 integral 445387485635477492182080 cost 219945619148355
+d 218490127211/500000000000 width in millionths 2082 integral 445421013144599844130617 cost 219939260860922
+d 436975889047/1000000000000 width in millionths 2082 integral 445418563372544312292660 cost 219939810231591
+d 218488737141/500000000000 width in millionths 2082 integral 445419452984997248216627 cost 219939610734745
+natural 6632321441158 / 10^13 (rounded up)
+weighted 5254173108553 / 10^13 (rounded up)
+Running verify_barrier.py
+Mass rounded down to 14 decimals 66323214410219 / 10^14
+Verified all scales at all eight certified costs
+Minimum grid slack rounded down 327902 / 10^9
+Verified a model exceeding 0.66313 for the continuous family
+Running verify_product.py
+Passed 2752 exact comparisons.
+Passed 565 odd-block valuation and rank checks.
+Running verify_mixed.py
+Passed 684 mixed determinant and rank comparisons.
+p = 1093 rank = 91 determinant modulo p = 0
+p = 3511 rank = 292 determinant modulo p = 0
+Running verify_partitions.py
+108 rational determinant checks passed
+Maximum deficit in units of nL for residue and count bounds 1.1428571428571428 1.0
+Running verify_balance.py
+2 50 exact checks passed. Largest gain 39
+3 50 exact checks passed. Largest gain 17
+5 50 exact checks passed. Largest gain 14
+7 50 exact checks passed. Largest gain 9
+13 50 exact checks passed. Largest gain 6
+23 50 exact checks passed. Largest gain 3
+All six checks passed. Analytic arguments require independent review.

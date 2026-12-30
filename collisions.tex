@@ -1,0 +1,680 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Collisions of Fermat quotients},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Collisions of Fermat quotients}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Collisions of Fermat quotients}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We improve the mean collision exponent for Fermat quotients
+from $7/5$ to $(35-\sqrt{65})/20$ throughout
+the original range. The exponent decreases further as the base
+interval grows. In a subrange the pointwise exponent is one up to
+$o(1)$. The proof counts reduced fractions in the kernel and uses
+their distribution to control a large sieve for characters of
+order $p$ modulo $p^2$. We explain why an exponent of one and a
+diagonal asymptotic have different consequences for Wieferich primes.
+\end{abstract}
+
+For an odd prime $p$ and $p\nmid a$ put
+$q_p(a)=(a^{p-1}-1)/p\bmod p$. Let $\mathcal P_Q$ be the primes
+in $(Q/2,Q]$, and for a positive integer $H<Q/2$ put
+\[
+ C_p(H)=\#\{1\le b,c\le H:q_p(b)=q_p(c)\},\qquad
+ \overline C_Q(H)=\frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} C_p(H).
+\]
+Our previous estimate \cite[Theorem~3]{U} gave
+$\overline C_Q(H)\le H^{7/5+o(1)}$ in the range
+\begin{equation}\label{range}
+ \sqrt{\log Q\log\log Q}=o(\log H),\qquad \log H=o(\log Q).
+\end{equation}
+All limits are as $Q\to\infty$. Write $\beta_Q=\log\log H/\log\log Q$.
+
+\begin{theorem}\label{main}
+In the range \eqref{range},
+\[
+ \overline C_Q(H)\le H^{\nu+o(1)},\qquad
+ \nu=\frac{35-\sqrt{65}}{20}=1.346887\ldots .
+\]
+If $\liminf\beta_Q\ge10/19$, then
+\[
+ \overline C_Q(H)\le H^{1+(2/3)(1-\beta_Q)+o(1)}.
+\]
+If $\beta_Q\to1$, even $C_p(H)=H^{1+o(1)}$ uniformly in
+$p\in\mathcal P_Q$.
+\end{theorem}
+
+For $H=\lfloor\exp((\log Q)^{2/3})\rfloor$ the mean exponent is at
+most $11/9+o(1)$. The pointwise conclusion applies, for example,
+to $H=\lfloor\exp(\log Q/\log\log Q)\rfloor$.
+It permits $C_p(H)/H$ to grow and leaves the conjectured asymptotic
+$\overline C_Q(H)=H+o(H)$ unresolved.
+
+We use $q_p(ab)=q_p(a)+q_p(b)$ and
+$q_p(a+hp)=q_p(a)-h/a$ in $\mathbb F_p$, both immediate by
+expansion. The second identity gives $p-1$ units modulo $p^2$
+in each fiber of $q_p$, one over each nonzero class modulo $p$.
+The product method and the use of a large sieve for Fermat
+quotients go back to \cite{BFKS}. The character sieve below
+is proved directly. We use $d_k(n)$ for the number of ordered
+factorizations of $n$ into $k$ positive integers (ones are allowed).
+
+\section{A pointwise bound via reduced fractions}
+
+\begin{theorem}\label{primitive}
+Let $H=H(Q)\to\infty$ be integral, with $\log H=o(\log Q)$
+and $\log\log H\ge (\alpha+o(1))\log\log Q$ for some fixed
+$0<\alpha\le 1$. Then uniformly for every prime $Q/2<p\le Q$,
+\[
+ C_p(H)\le H^{2-\alpha+o(1)} .
+\]
+The case $\alpha=1$ gives the pointwise part of Theorem~\ref{main}.
+\end{theorem}
+
+\begin{proof}
+Fix a real $r>1$ with $r(1-\alpha)<1$.
+For $H^{1/r}\le T\le H$, let $R_p(T)$ count ordered pairs of
+coprime positive integers $u,v\le T$ with $q_p(u)=q_p(v)$.
+We prove uniformly that $R_p(T)\le T^{1+1/r+o(1)}$.
+
+Color the primes up to $T$ independently red or blue with equal probability.
+Retain a pair if all prime divisors of $u$ are red and all those
+of $v$ are blue. Coprimality gives a retention probability of
+$2^{-\omega(uv)}$, where $\omega$ counts distinct prime divisors.
+This is at least $T^{-o(1)}$ uniformly, since
+$\omega(uv)!\le uv\le T^2$. Fix a coloring retaining
+$M\ge T^{-o(1)}R_p(T)$ pairs.
+
+Put $k=\lfloor\log(p/2)/\log T\rfloor$. Each ordered $k$-tuple
+of retained pairs gives products $U=\prod_i u_i$ and $V=\prod_i v_i$
+with $U,V\le p/2$ and $q_p(U)=q_p(V)$.
+The coloring ensures that $\gcd(U,V)=1$, even across different pairs.
+The residue $UV^{-1}\bmod p^2$ lies in the kernel of $q_p$,
+which has size $p-1$ by the lift identity. Distinct product pairs
+give distinct residues. Indeed if $UV'\equiv U'V\pmod {p^2}$ then
+$|UV'-U'V|<p^2$, so the reduced fractions coincide.
+Thus the set $\mathcal S$ of product pairs has cardinality at most $p-1$.
+With $d_k(n)$ the ordered divisor function, H\"older's inequality gives
+\[
+ M^k\le\sum_{(U,V)\in\mathcal S}d_k(U)d_k(V)
+ \le p^{1-1/r}\left(\sum_{n\le p}d_k(n)^r\right)^{2/r}.
+\]
+
+For $m=\lceil k^r\rceil$ we have $d_k(n)^r\le d_m(n)$.
+On a prime power this follows by multiplying
+\[
+ \left(\frac{k+j}{1+j}\right)^r
+ \le \frac{k^r+j}{1+j}\le\frac{m+j}{1+j}
+ \quad (j=0,\ldots,e-1)
+\]
+for exponent $e$, using convexity, and the general case follows by
+multiplicativity. Now $m\le (\log p)^{r(1-\alpha)+o(1)}$ uniformly,
+and hence
+\[
+ \sum_{n\le p} d_k(n)^r \le p(1+\log p)^{m-1}=p^{1+o(1)}.
+\]
+This proves $M^k\le p^{1+1/r+o(1)}$. As $k\to\infty$ and
+$k\log T=(1+o(1))\log p$, the claimed bound for $R_p(T)$ follows.
+
+Each reduced pair contributes exactly
+$\lfloor H/\max(u,v)\rfloor$ common multiples to $C_p(H)$.
+Those of height at most $H^{1/r}$ contribute at most $2H^{1+1/r}$,
+since at most $2t$ pairs have height $t$.
+Partition the remaining heights into intervals $(T/2,T]$ with
+$T=H/2^j\ge H^{1/r}$. Each contributes at most
+$(2H/T)R_p(T)\le H^{1+1/r+o(1)}$. Summing and taking
+$1/r$ arbitrarily close to $1-\alpha$ from above proves the theorem.
+\end{proof}
+
+The exponent at $\alpha=1$ is sharp because of the diagonal.
+It still permits an unbounded ratio $C_p(H)/H$ and does not
+imply an asymptotic formula for the mean.
+
+\section{A large sieve for the Fermat quotient characters}
+
+Write $e(x)=\exp(2\pi i x)$ and
+$\chi_{p,h}(n)=e(hq_p(n)/p)$ on the units, extended by zero
+on multiples of $p$. Here $h$ runs modulo $p$.
+For $h\ne0$ this is a primitive character modulo $p^2$, since
+$\chi_{p,h}(1+p)=e(-h/p)$. We prove
+\begin{equation}\label{eq:restricted-square-sieve}
+ \sum_{p\in\mathcal P_Q}\sum_{h=1}^{p-1}
+ \left|\sum_{1\le n\le Q^{11/4}} a_n\chi_{p,h}(n)\right|^2
+ \le Q^{3+o(1)}\sum_n |a_n|^2 .
+\end{equation}
+The point is that the additive Fourier coefficients of a linear
+combination of these characters at a single prime are constant
+on each Fermat quotient fiber. We can therefore average the number
+of nearby additive frequencies over a whole fiber.
+
+\smalltitle{Primitive ratios.}
+For $p\in\mathcal P_Q$ and $1\le T\le Q$ let $A_p(T)$ count
+ordered pairs $u,v\le T$ of positive integers with
+$(u,v)=1$, $p\nmid uv$ and $q_p(u)=q_p(v)$.
+For each fixed integer $k\ge1$ we have
+\begin{equation}\label{eq:primitive-products}
+ A_p(T)^k\le Q^{o(1)}p(1+T^{2k}/p^2).
+\end{equation}
+Indeed, assign each prime up to $T$ one of two colors independently
+with equal probabilities. Keep pairs with all prime divisors of $u$
+of the first color and all prime divisors of $v$ of the second.
+Each pair survives with probability $2^{-\omega(uv)}\ge Q^{-o(1)}$,
+uniformly by the elementary bound $\omega(n)\ll\log(2n)/\log\log(3n)$.
+Fix a coloring retaining at least this proportion. In the
+coordinatewise product $(x,y)$ of $k$ surviving pairs,
+$(x,y)=1$ and $xy^{-1}$ modulo $p^2$ lies in the kernel of $q_p$,
+of size $p-1$. Each product has at most
+$d_k(x)d_k(y)=Q^{o(1)}$ representations for fixed $k$. Indeed, for
+any $\epsilon>0$ we have $d_k(\ell^e)\le k^e\le\ell^{\epsilon e}$
+at primes $\ell\ge k^{1/\epsilon}$. At each of the finitely many
+smaller primes $d_k(\ell^e)$ grows only polynomially in $e$.
+For a fixed residue $xy^{-1}$, distinct primitive
+vectors $(x,y)$ have nonzero determinant divisible by $p^2$.
+As their lengths are at most $\sqrt 2 T^k$, their directions
+are separated by at least $p^2/(2T^{2k})$ radians. This proves
+\eqref{eq:primitive-products}.
+
+Write $t=\log T/\log Q$. For $t\le1/4$, use $A_p(T)\le T^2$.
+For $1/(j+1)\le t\le1/j$ with $j=1,2,3$, use
+\eqref{eq:primitive-products} with $k=j,j+1$ to obtain
+\[
+ A_p(T)\le T Q^{\min(1/j-t,t-1/(j+1))+o(1)}
+ \le T Q^{1/4+o(1)}.
+\]
+Consequently the number $D_p(R)$ of pairs $1\le m,n\le R$
+with $p\nmid mn$ and $q_p(m)=q_p(n)$ satisfies
+\begin{equation}\label{eq:all-pairs}
+ D_p(R)\le \sum_{d\le R}A_p(R/d)\le R Q^{1/4+o(1)}
+ \qquad(1\le R\le Q).
+\end{equation}
+For pairs of primes in $\mathcal P_Q\setminus\{p\}$ the count
+is at most $Q+A_p(Q)\le Q^{1+o(1)}$ by
+\eqref{eq:primitive-products} with $k=1$.
+
+\smalltitle{A count on a fiber.}
+Let $N=Q^{11/4}$ and $M=Q^4/N=Q^{5/4}$. For $p\in\mathcal P_Q$
+and $c\in\mathbb F_p$ we claim that
+\begin{equation}\label{eq:fiber-auxiliary}
+ \#\{(m,q): |m|\le M,\ p\nmid m,\,
+ q\in\mathcal P_Q\setminus\{p\},\ q_p(m)=c+2q_p(q)\}
+ \le M Q^{o(1)}.
+\end{equation}
+Use the weight $w(x)=(\sin(\pi x/2)/(\pi x/2))^2$ with $w(0)=1$.
+It is bounded below by a positive constant on $[-1,1]$ and its
+Fourier transform $\widehat w(\xi)=\int_{\mathbb R} w(x)e(-x\xi)\,dx$
+is bounded and supported in $[-1/2,1/2]$.
+Majorize the interval by a constant times $w(m/M)$ and apply
+orthogonality in $h$. The trivial character contributes $O(M)$.
+For $h\ne0$, Poisson summation in residue classes gives
+\[
+ U_h=\sum_{m\in\mathbb Z} w(m/M)\chi_{p,h}(m)
+ =\frac{M}{p}\epsilon_{p,h}\!
+ \sum_{|r|\le p^2/M}\widehat w(rM/p^2)\overline{\chi_{p,h}(r)},
+ \qquad |\epsilon_{p,h}|=1,
+\]
+by the Gauss sum formula for primitive characters.
+By orthogonality and \eqref{eq:all-pairs},
+\[
+ \frac1p\sum_{h=1}^{p-1}|U_h|^2
+ \ll (M/p)^2 D_p(Q^{3/4})\le (M/p)^2 Q^{1+o(1)}.
+\]
+Here signs cost at most a factor of four since $q_p(-1)=0$.
+Similarly, writing $V_h=\sum_{q\in\mathcal P_Q\setminus\{p\}}
+\chi_{p,2h}(q)$, we have
+$p^{-1}\sum_{h\bmod p}|V_h|^2\le Q^{1+o(1)}$
+by the prime-pair count, since $2$ is invertible modulo $p$.
+Cauchy--Schwarz bounds $p^{-1}\sum_{h=1}^{p-1}|U_h V_h|$
+by $M Q^{o(1)}$, proving \eqref{eq:fiber-auxiliary}.
+
+\smalltitle{Duality.}
+For arbitrary complex coefficients $b_{p,h}$, expand
+\[
+ \sum_{p\in\mathcal P_Q}\sum_{h=1}^{p-1} b_{p,h}\chi_{p,h}(n)
+ =\sum_{p\in\mathcal P_Q}\sum_{a\bmod p^2}^{*} B_{p,a} e(an/p^2),
+\]
+where the star denotes units. By the Gauss sum formula,
+$B_{p,a}$ depends only on $p$ and $q_p(a)$. Parseval in
+the variable $n$ modulo $p^2$ and character orthogonality yield
+$\sum_a^* |B_{p,a}|^2=(1-1/p)\sum_h |b_{p,h}|^2$.
+Majorize $1\le n\le N$ by a constant times $w(n/N)$.
+Expanding the square, using Poisson summation and
+$2|BB'|\le |B|^2+|B'|^2$, we bound the dual sum of squares by
+\[
+ \ll N\sum_{p,a}^* |B_{p,a}|^2 K(p,a),
+ \quad
+ K(p,a)=\#\{(q,b):q\in\mathcal P_Q,\ b\bmod q^2\text{ a unit},
+ \ \|a/p^2-b/q^2\|\le 1/N\},
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer.
+The term $q=p$ contributes exactly one. When $q\ne p$ there is
+an integer $m\equiv aq^2-bp^2\pmod{p^2q^2}$ with $|m|\le M$.
+Then $p\nmid m$, $q_p(m)=q_p(a)+2q_p(q)$, and $m,q$ determine
+$a,b$ for fixed $p$. Thus \eqref{eq:fiber-auxiliary} implies
+\[
+ \sum_{a\bmod p^2:\ q_p(a)=c} K(p,a)\le M Q^{o(1)}.
+\]
+There are $p-1$ terms in this sum. Constancy of the coefficients
+on each fiber now bounds the dual sum of squares by
+$N Q^{1/4+o(1)}\sum_{p,h}|b_{p,h}|^2$.
+This proves \eqref{eq:restricted-square-sieve} by duality, since
+complex conjugation permutes the characters for each $p$.
+For clarity, the uses of Poisson summation here follow equivalently
+by periodizing the absolutely summable translates of $w$ and using
+the finite Fourier series given by its triangular transform.
+
+
+\section{Adapting the sieve length to the small ratios}
+
+Using \eqref{eq:restricted-square-sieve} alone in the moment
+argument below would give the exponent $1+4/11=15/11$.
+We can use a longer sieve when there are many small reduced ratios
+of equal quotient. When there are few, a direct count suffices.
+
+We use the notation $A_p(X)$ for the number of coprime pairs in
+$[1,X]^2$ with equal Fermat quotient and $D_p(X)$ for the count
+without the coprimality restriction. As before, we omit multiples of $p$.
+Put
+\[
+ d_0=\frac{\sqrt{65}-5}{10},\qquad
+ f(d)=\frac{2+2d}{6+5d},\qquad
+ F(\beta)=\max_{0\le d\le d_0}
+ \bigl(2(1-\beta)f(d)-(2\beta-1)d\bigr).
+\]
+
+\begin{theorem}\label{thm:adaptive}
+Let $H=H(Q)$ be an integer with
+\[
+ \sqrt{\log Q\log\log Q}=o(\log H),\qquad \log H=o(\log Q),
+ \qquad \beta_Q=\frac{\log\log H}{\log\log Q}.
+\]
+Then
+\[
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} C_p(H)
+ \le H^{1+F(\beta_Q)+o(1)}.
+\]
+In particular $1+F(1/2)=(35-\sqrt{65})/20$ and
+$1+F(\beta)=1+2(1-\beta)/3$ for $10/19\le\beta\le1$.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\eta<1$ and take $H^\eta\le T\le H$.
+All error terms below are uniform in $T$ in this range.
+Set
+\[
+ K=\left\lfloor\frac{3\log Q}{\log T}\right\rfloor,
+ \qquad D(n)=d_K(n),\qquad
+ Z_p=\sum_{\substack{u,v\le T,\ (u,v)=1\\q_p(u)=q_p(v)}}
+ \frac{1}{D(u)D(v)}.
+\]
+Recall that $d_k(mn)\le d_k(m)d_k(n)$, since every ordered
+factorization of $mn$ can be obtained by multiplying ordered
+factorizations of $m$ and $n$ coordinatewise. To see this, distribute
+the exponent of each prime in $m$ among the coordinates up to their
+exponents in the given factorization of $mn$.
+
+\smalltitle{Combining ratios of different sizes.}
+We first show that, for every fixed integer $j\ge1$ and
+$1\le X\le Q^{1/j}$,
+\begin{equation}\label{eq:adaptive-packing}
+ A_p(X)^j Z_p^k\le Q^{1+o(1)},\qquad
+ k=\left\lfloor\frac{\log(Q/X^j)}{\log T}\right\rfloor.
+\end{equation}
+Color the primes up to $X$ independently with two colors and retain
+coprime pairs whose first and second coordinates use only primes of
+the respective colors. As in \eqref{eq:primitive-products}, some
+coloring retains at least $Q^{-o(1)} A_p(X)$ pairs. Their ordered
+$j$-fold products $(U,V)$ are reduced, have $U,V\le X^j$ and
+$q_p(U)=q_p(V)$. Each product occurs at most
+$d_j(U)d_j(V)=Q^{o(1)}$ times. Thus we have at least
+$Q^{-o(1)}A_p(X)^j$ distinct such pairs.
+
+Fix one $(U,V)$ and let $S$ consist of the prime divisors of $UV$.
+Write $u=a u'$, $v=b v'$ in $Z_p$, where $a,b$ contain the full
+parts supported on $S$. The useful fact is that
+\begin{equation}\label{eq:adaptive-freeze}
+ \sum_{a\, :\, \ell\mid a\Rightarrow \ell\in S}
+ \frac{1}{D(a)}
+ =\left(1+\frac{1}{K-2}\right)^{|S|}=T^{o(1)},
+\end{equation}
+where $\ell$ denotes a prime. In fact
+$\binom{K+i-1}{i}^{-1}=(K-1)\int_0^1 x^i(1-x)^{K-2}\,dx$,
+and summing over $i\ge0$ gives the local factor for $K>2$.
+The last estimate follows from $|S|\ll\log Q/\log\log Q$
+and $K\asymp\log Q/\log T$.
+
+By multiplicativity on coprime arguments, for some fixed $a,b\le T$
+the corresponding residual pairs $(u',v')$ have total weight
+$\sum 1/(D(u')D(v'))\ge Z_p T^{-o(1)}$.
+They are coprime, avoid all primes of $S$ and satisfy
+\[
+ q_p(u')-q_p(v')=q_p(b)-q_p(a).
+\]
+The choice of $a,b$ may depend on $U,V$.
+A second coloring, now on primes up to $T$, retains at least
+$T^{-o(1)}$ of this weight since
+$2^{-\omega(u'v')}\ge T^{-o(1)}$ uniformly.
+For $k\ge1$ form the ordered $k$-fold products $(x,y)$ of these
+retained pairs. For each representation its weight is at most
+$1/(d_k(x)d_k(y))$ by submultiplicativity and $k\le K$.
+There are at most $d_k(x)d_k(y)$ representations, so we obtain
+at least $Z_p^k Q^{-o(1)}$ distinct reduced products.
+For $k=0$ use only $(1,1)$.
+
+The pair $(Ux,Vy)$ is reduced, both coordinates are at most $Q$,
+and the quotient difference equals $k(q_p(b)-q_p(a))$.
+There are at most $T^2=Q^{o(1)}$ such differences, even allowing
+all choices of the large pair. Each difference gives a coset of
+$p-1$ residues of $Ux/(Vy)$ modulo $p^2$. There are $O(1)$ reduced
+pairs of height at most $Q$ per residue by the determinant separation
+in \eqref{eq:primitive-products}. Each final pair has only $Q^{o(1)}$
+decompositions into $(U,V)$ and $(x,y)$ by the ordinary divisor bound.
+This proves \eqref{eq:adaptive-packing}.
+
+\smalltitle{The sieve for a subset of primes.}
+Taking $j=X=1$ in \eqref{eq:adaptive-packing} gives
+$1\le Z_p\le T^{1+o(1)}$. Fix $0\le d\le1$ and consider any subset
+$\mathcal B\subseteq\mathcal P_Q$ on which $Z_p\ge T^{1-d}$.
+We claim that, with $E=d/(2+2d)$,
+\begin{equation}\label{eq:adaptive-all}
+ D_p(R)\le R Q^{E+o(1)}\qquad (p\in\mathcal B,\ 1\le R\le Q).
+\end{equation}
+For $x=\log X/\log Q\in[1/(j+1),1/j]$, use
+\eqref{eq:adaptive-packing} with $j$ and
+\eqref{eq:primitive-products} with $j+1$. These give
+\[
+ A_p(X)\le X Q^{\min\{d(1/j-x),\,x-1/(j+1)\}+o(1)}
+ \le X Q^{d/((1+d)j(j+1))+o(1)}.
+\]
+To justify uniformity, use only $j\le J$ for fixed $J$, and use
+$A_p(X)\le X^2\le XQ^{1/(J+1)}$ below the last interval.
+Letting $J$ tend to infinity gives $A_p(X)\le X Q^{E+o(1)}$
+uniformly. Summing over the common divisor proves
+\eqref{eq:adaptive-all}.
+
+Consequently the restricted sieve \eqref{eq:restricted-square-sieve}
+holds over $p\in\mathcal B$ for coefficients supported on
+$n\le N=Q^{3-E}$. Indeed, repeat its proof with $M=Q^4/N=Q^{1+E}$.
+The dual interval in the estimate for $U_h$ has length at most
+$Q^{1-E}$ on each side of zero, and
+$D_p(Q^{1-E})\le Q^{1+o(1)}$ by \eqref{eq:adaptive-all}.
+The estimate for $V_h$ uses only the count for pairs of primes and
+is unchanged. We may still majorize the number of neighboring
+frequencies using all primes $q\in\mathcal P_Q$.
+Thus \eqref{eq:fiber-auxiliary} holds for $p\in\mathcal B$
+with this new $M$, and the dual bound costs
+$N(M/Q)Q^{o(1)}=Q^{3+o(1)}$.
+
+\smalltitle{Interpolation with the weighted moment.}
+Work along a subsequence with $\beta_Q\to\beta\in[1/2,1]$.
+Take $t=1$ when $\beta=1/2$ and otherwise any fixed $t\ge1$
+with $t(1-\beta)<\beta$. Then $K^t\log\log T=o(\log T)$,
+using the hypothesis on $\log H$ in the endpoint case.
+The convexity inequality $d_K(n)^t\le d_{\lceil K^t\rceil}(n)$
+follows on prime powers from
+$((K+i)/(1+i))^t\le(K^t+i)/(1+i)$ for $i\ge0$. Hence
+\begin{equation}\label{eq:adaptive-moment}
+ \sum_{n\le T}D(n)^t\le T(1+\log T)^{\lceil K^t\rceil-1}=T^{1+o(1)}.
+\end{equation}
+Set $r=(t-1)/2$, $w(n)=D(n)^r$ for $n\le T$, and
+$B_p=\sum_{u,v\le T,\ q_p(u)=q_p(v)}w(u)w(v)$.
+For $m=\lfloor(3-E)\log Q/\log T\rfloor$ let $a_n$ be the
+$m$-fold multiplicative convolution of $w$ on this interval.
+Cauchy--Schwarz over ordered factorizations and $m\le K$ give
+\begin{align*}
+ \sum_n a_n^2
+ &\le \sum_{n_1,\ldots,n_m\le T}
+ d_m(n_1\cdots n_m)\prod_{i=1}^m w(n_i)^2\\
+ &\le \left(\sum_{n\le T}D(n)^t\right)^m\le T^m Q^{o(1)} .
+\end{align*}
+Writing $W=\sum_{n\le T}w(n)\le T^{1+o(1)}$, orthogonality
+and the power mean inequality yield
+\[
+ (B_p-W^2/p)^m\le \frac1p\sum_{h=1}^{p-1}
+ \left|\sum_n a_n\chi_{p,h}(n)\right|^2.
+\]
+Sum over $p\in\mathcal B$ and apply the sieve just proved.
+Taking the mean over the full prime interval, with zero contributions
+outside $\mathcal B$, we obtain
+\[
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal B} B_p
+ \le \frac{2W^2}{Q}+T Q^{(1+o(1))/m}
+ \le T^{1+f(d)+o(1)},
+ \qquad f(d)=\frac{1}{3-E}.
+\]
+
+Partition the primes into finitely many classes with
+$T^{1-d}\le Z_p\le T^{1-d+\epsilon+o(1)}$ using a mesh
+of width at most $\epsilon$ on $[0,1]$, and take $\mathcal B$
+to be one such class. For each prime, H\"older's inequality gives
+\[
+ A_p(T)\le Z_p^{r/(1+r)} B_p^{1/(1+r)},\qquad
+ A_p(T)\le Z_p^{t/(1+t)}
+ \left(\sum_{n\le T}D(n)^t\right)^{2/(1+t)} .
+\]
+The first is immediate when $r=0$. Using H\"older again over primes
+and \eqref{eq:adaptive-moment} bounds the contribution of this class
+to the full mean of $A_p(T)$ by
+\[
+ T^{1+G_t(d)+O(\epsilon)+o(1)},\qquad
+ G_t(d)=\min\left\{\frac{2f(d)-(t-1)d}{1+t},
+                       \frac{1-td}{1+t}\right\}.
+\]
+The two expressions agree at $d_0$, since $2f(d_0)=1-d_0$.
+The first is smaller for $0\le d<d_0$ and the second decreases
+thereafter. Summing the finitely many classes and letting
+$\epsilon\to0$ gives the exponent $1+\max_{0\le d\le1}G_t(d)$.
+
+Finally a reduced pair of height $h$ contributes $\lfloor H/h\rfloor$
+pairs to $C_p(H)$. Heights at most $H^\eta$ contribute at most
+$2H^{1+\eta}$. Cover the other heights by intervals $(T/2,T]$ with
+$T=H/2^j\ge H^\eta$. The contribution of each is at most
+$(2H/T)A_p(T)$. Sum the $O(\log H)$ intervals and let $\eta\to0$.
+For $1/2<\beta<1$ take $t\to\beta/(1-\beta)$ from below, and
+for $\beta=1$ let $t\to\infty$. At $\beta=1/2$ the choice $t=1$
+already gives $1+f(d_0)=(35-\sqrt{65})/20$.
+This proves the stated exponent on every convergent subsequence,
+and $F$ is continuous. Since $f'(d)=2/(6+5d)^2$, the maximum
+in $F$ occurs at zero for $\beta\ge10/19$. For $1/2<\beta<10/19$
+it occurs at
+\[
+ \min\left\{d_0,\ \frac{2\sqrt{(1-\beta)/(2\beta-1)}-6}{5}\right\}.
+\]
+\end{proof}
+
+The function $F$ is nonincreasing on $[1/2,1]$ by its definition.
+Together with Theorem~\ref{primitive} for $\alpha=1$ this proves
+Theorem~\ref{main}.
+
+\section{Consequences and the diagonal question}
+\subsection*{An explicit rate near exponent one}
+Let $L=\log\log Q$ and $H=\lfloor\exp((\log Q)/L)\rfloor$.
+In this case the preceding proof gives
+\begin{equation}\label{rate}
+ \overline C_Q(H)\le H^{1+((2/3)\log L+O(1))/L},\qquad
+ \max_{p\in\mathcal P_Q} C_p(H)\le H^{1+(\log L+O(1))/L}.
+\end{equation}
+Here are the uniformity details. Use $H^{1/L}\le T\le H$ and
+the definitions of $K,D,Z_p$ in Theorem~\ref{thm:adaptive}.
+We have $L\le K\le 4L^2$. Take
+\[
+ t=\frac{L-6\log L}{\log K},\qquad
+ \sum_{n\le T}D(n)^t\le T^{1+O(L^{-3})}.
+\]
+Indeed $K^t=(\log Q)/L^6$ and $\log T\gg(\log Q)/L^2$,
+so the divisor estimate in \eqref{eq:adaptive-moment} gives this bound.
+
+We use \eqref{eq:adaptive-packing} with $j=1$ and loss $Q^{O(1/L)}$.
+To verify this, $\log\log T=L+O(\log L)$, so the second coloring
+and \eqref{eq:adaptive-freeze} each cost at most $T^{O(1/L)}$.
+The first coloring, the factor $T^2$ and the ordinary divisor bound
+for final decompositions each cost $Q^{O(1/L)}$. For the last bound,
+split prime factors at $\sqrt{\log Q}$. The smaller primes contribute
+at most $(1+\log_2 Q)^{\sqrt{\log Q}}$ divisors of a number up to $Q$,
+and there are at most $2\log Q/L$ larger factors with multiplicity.
+Taking $X=1$ and absorbing the floor in $k$ gives
+$Z_p\le T^{1+O(1/L)}$. The second H\"older bound now gives
+\[
+ A_p(T)\le T^{1+1/(1+t)+O(1/L)}.
+\]
+Put $d=3\log L/L$. When $Z_p<T^{1-d}$, this same H\"older
+inequality gives $A_p(T)\le T$ for large $Q$, since $td\ge 4/3$
+eventually.
+
+For the other primes, \eqref{eq:adaptive-packing} with $j=1$ gives
+$A_p(X)\le XQ^{d+O(1/L)}$ for every $1\le X\le Q$. Hence
+$D_p(Q)\le Q^{1+O(d)}$. Use the fiber argument with $N=Q^3$ and
+$M=Q$. The second moment for $U_h$ now costs $Q^{1+O(d)}$,
+so the sieve over these primes has bound $Q^{3+O(d)}\sum_n|a_n|^2$.
+For $w(n)=D(n)^{(t-1)/2}$ and $m=K$ the convolution bound gives
+$\sum_n a_n^2\le T^m Q^{O(L^{-3})}$ by the estimate for
+$\sum D(n)^t$. Thus the contribution of $B_p$ to the full mean is
+at most $T^{1+1/3+O(d)}$. By the first H\"older inequality and the
+bound on $Z_p$,
+\[
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} A_p(T)
+ \le T^{1+2/(3(1+t))+O(1/L)},
+\]
+since $d/(1+t)\ll(\log L)^2/L^2$. Writing $x=\log T/\log H\le1$,
+we have $x\log K\le x\log(4L/x)\le\log(4L)$.
+Thus $\log T/(1+t)\le(\log H)(\log L+O(1))/L$.
+Summing over dyadic heights with the factor $2H/T$ and counting
+heights up to $H^{1/L}$ by $2H^{1+1/L}$ proves \eqref{rate}.
+
+\subsection*{A bound outside a power-saving exceptional set}
+Write $\nu=(35-\sqrt{65})/20$. For every fixed $0<\xi<1/4$
+and $H$ in \eqref{range},
+\begin{equation}\label{tail}
+ \#\{p\in\mathcal P_Q:C_p(H)>H^{\nu+\xi}\}
+ \ll_{\xi} Q^{1-\xi/2}.
+\end{equation}
+Indeed, use the proof of Theorem~\ref{thm:adaptive} with $t=1$,
+$w=1$, $\eta=1/4$ and mesh width at most $\xi/4$.
+For classes with $d\ge d_0$ the second H\"older bound alone gives
+$A_p(T)\le T^{1+(1-d)/2+\xi/8+o(1)}\le T^{\nu+\xi/8+o(1)}$.
+For $d<d_0$, the sieve estimate before taking the $m$th root gives
+\[
+ \sum_{p\in\mathcal B}(B_p-W^2/p)^m\le Q^{2+o(1)}T^m .
+\]
+If $A_p(T)>T^{\nu+\xi/2}$ then $B_p-W^2/p\ge T^{\nu+\xi/2}/2$
+for large $Q$. The number of these primes in the class is at most
+\[
+ Q^{2-(3-E)(\nu-1+\xi/2)+o(1)}
+ \le Q^{1-11\xi/8+o(1)}
+\]
+since $(3-E)(\nu-1)\ge1$ and $3-E\ge11/4$.
+Sum over the fixed mesh and the $O(\log H)$ height intervals.
+For all remaining primes the common-multiple count gives
+$C_p(H)\ll H^{5/4}+H^{\nu+\xi/2}\log H\le H^{\nu+\xi}$.
+This proves \eqref{tail}.
+
+\subsection*{Small primes with different quotient values}
+The following application uses the lower end of the range
+\eqref{range}. Write
+\[
+ B_*=\frac1{2-\nu}=\frac{\sqrt{65}-5}{2}=1.531128\ldots .
+\]
+For every fixed $B>B_*$ there are constants $\kappa,\delta>0$
+such that, outside $O_B(Q^{1-\delta})$ primes $p\in\mathcal P_Q$,
+\begin{equation}\label{smallprime}
+ \max_{c\in\Fp}
+ \#\{\ell\le(\log Q)^B:\ell\text{ prime},\ q_p(\ell)=c\}
+ \le (\log Q)^{B-\kappa}.
+\end{equation}
+In particular the least positive integer with nonzero Fermat
+quotient is at most $(\log p)^{B_*+\epsilon}$ for all but
+$O_\epsilon(X^{1-\delta'})$ primes $p\le X$, for every fixed
+$\epsilon>0$ and some $\delta'=\delta'(\epsilon)>0$.
+For comparison, \cite[Theorem~4]{BFKS} gives $5/3+\epsilon$
+in this last assertion.
+
+To prove \eqref{smallprime}, take $H$ equal to the integer part of
+$\exp(\sqrt{\log Q}\log\log Q)$, so $\beta_Q\to1/2$. Put
+$Y=(\log Q)^B$ and $j=\lfloor\log H/\log Y\rfloor$.
+If $L>(\log Q)^{B-\kappa}$ primes up to $Y$ have a common quotient
+$c$, all products of $j$ of these primes have quotient $jc$.
+Unique factorization gives at least
+\[
+ \binom{L+j-1}{j}\ge (L/j)^j
+ \ge H^{1-(1/2+\kappa)/B+o(1)}
+\]
+distinct such products up to $H$. Squaring gives a lower bound
+for $C_p(H)$ with exponent $2-(1+2\kappa)/B+o(1)$.
+Choose $\kappa,\xi>0$ small enough that this exponent exceeds
+$\nu+\xi$. Now \eqref{tail} gives \eqref{smallprime}.
+For the least integer assertion choose $B$ strictly between $B_*$
+and $B_*+\epsilon$, use the prime number theorem and sum over dyadic
+intervals.
+
+\subsection*{Why the exponent one is insufficient}
+For every fixed $a\ge2$ and $p>H\ge a$ with $q_p(a)=0$, the
+ordered pairs $(b,a^i b)$, $i\ge1$, and their reversals give
+\[
+ C_p(H)-H\ge 2\sum_{i\ge1}\lfloor H/a^i\rfloor
+ =\frac{2H}{a-1}+O_a(\log H).
+\]
+Consequently $\overline C_Q(H)=H+o(H)$ for any integer
+$H\to\infty$, $H<Q/2$, would imply relative density zero for
+every fixed base, by dyadic summation. For $a=2$ this gives
+$C_p(H)\ge3H-2s_2(H)$, where $s_2(H)$ counts the ones
+in the binary expansion. This follows by summing the floors digit
+by digit. Even $3H$ has the form $H^{1+o(1)}$ and is allowed
+by \eqref{rate}.
+
+There is a specific limitation of using the exponent alone.
+For arbitrary $\theta_p\in\Fp$ define a comparison map on the
+integers prime to $p$ by
+\[
+ g_p(n)=q_p(n)+v_2(n)(\theta_p-q_p(2)) .
+\]
+Here $v_2(n)$ is the exponent of two in $n$. The map remains
+additive on products and $g_p(2)=\theta_p$. On each of the
+$1+\lfloor\log_2 H\rfloor$ parts of $[1,H]$ of fixed $v_2$
+the change is a translation of quotient values. By Cauchy--Schwarz,
+the sum of squares of the new fiber sizes is at most
+$(1+\lfloor\log_2 H\rfloor)C_p(H)$. Indeed, the sum of squares
+within the separate parts counts only pairs already included
+in $C_p(H)$. Hence all the collision exponents above allow even
+$\theta_p=0$ for every odd prime. The comparison maps do not in
+general satisfy the unrestricted lift identity. This tests only
+the information retained by the exponent bounds, and gives no
+lower bound on the frequency of genuine Wieferich primes.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BFKS} J. Bourgain, K. Ford, S. V. Konyagin and I. E. Shparlinski,
+\emph{On the divisibility of Fermat quotients},
+Michigan Math. J. \textbf{59} (2010), 313--328.
+\bibitem{U} F. Slaughter, \emph{Wieferich primes over simultaneous ranges},
+research draft, Theorem~3.
+\end{thebibliography}
+\endgroup
+\end{document}

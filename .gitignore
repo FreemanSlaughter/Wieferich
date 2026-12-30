@@ -1,0 +1,11 @@
+__pycache__/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.pdf
+output/*
+!output/verification*.txt
+!output/pdf/
+!output/pdf/*.pdf

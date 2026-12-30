@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,booktabs,microtype,pdfpages,xcolor}
+\usepackage[margin=1in]{geometry}
+\definecolor{ink}{HTML}{174762}
+\usepackage[pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu},
+pdftitle={Base-2 Wieferich primes and nonsymmetric determinants},
+colorlinks=true,linkcolor=ink,urlcolor=ink,pageanchor=false]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\pdfbookmark[0]{Overview}{overview}
+{\small\color{ink}\textsc{Research drafts for verification}}\par
+\vspace{4pt}
+{\huge\bfseries Base-2 Wieferich primes and\\[4pt]nonsymmetric determinants\par}
+\vspace{5pt}
+{\large Freeman Slaughter}\par
+University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}
+\par\medskip
+{\color{ink}\rule{\linewidth}{.7pt}}
+
+Let $W_2(X)$ count the odd primes $p\le X$ for which
+$p^2\mid 2^{p-1}-1$. The proposed upper bound is
+\[
+ \limsup_{X\to\infty}\frac{W_2(X)}{\pi(X)}
+ <\mathbf{0.6632321441158}.
+\]
+The first note uses different cutoffs on the two sides of a determinant.
+An imbalance in the odd indices forces a second contribution to the
+valuation at two. Further estimates at odd primes let us use this
+saving at eight choices of the even and odd cutoffs. The resulting
+upper bound for the logarithmically weighted density is $0.5254173108553$.
+
+\textbf{Why the density problem remains open.}
+The second note exhibits a set of primes satisfying all eight
+numerical inequalities at every scale, with upper relative density
+above $0.663232144102$. A broader family still admits a model above
+$0.66313$. These examples concern the strength of the inequalities.
+They imply no positive lower bound for Wieferich primes.
+
+\medskip
+{\large\bfseries\color{ink}Guide to the proofs}\par
+The first four notes give the new arguments. The last two supply
+the earlier proofs used in the first note. Each has its own numbering.
+The links below open the notes within this collection.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Note} & \textbf{Main step}\\
+\midrule
+\hyperlink{extension.1}{1. Nonsymmetric determinants} & Improved upper density bound\\
+\hyperlink{barrier.1}{2. Limits of the inequalities} & Models at all scales\\
+\hyperlink{product.1}{3. An exact determinant product} & Rank and Fermat quotient identities\\
+\hyperlink{partitions.1}{4. Changes of row and column sets} & Valuations for arbitrary partitions\\
+\midrule
+\hyperlink{base2.1}{5. Earlier base-2 estimates} & The combination of 50 scales\\
+\hyperlink{unequal.1}{6. Unequal cutoffs} & Real interpolation and local divisions\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\small
+The arguments build on \href{https://arxiv.org/abs/2612.09531v1}{Bachmann}
+and \href{https://arxiv.org/abs/2612.36233v2}{Ogarko}.
+The accompanying Python programs verify the numerical certificates
+and test finite cases. Independent review of the analytic arguments
+is still needed.
+\newpage
+\newcommand{\partpdf}[2]{\includepdf[pages=-,link=true,linkname=#1,
+addtotoc={1,section,1,{#2},label#1}]{output/pdf/#1.pdf}}
+\partpdf{extension}{Nonsymmetric determinants and the density bound}
+\partpdf{barrier}{Limits of the unequal-cutoff inequalities}
+\partpdf{product}{The product identity and rank tests}
+\partpdf{partitions}{Changes of row and column sets}
+\partpdf{base2}{Earlier base-2 estimates}
+\partpdf{unequal}{Unequal cutoffs and interpolation}
+\end{document}

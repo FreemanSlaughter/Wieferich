@@ -1,0 +1,9 @@
+Python 3.12.14
+Rational exponent and slope checks: 31521
+Subgroup and primitive counts: 174
+Theta and harmonic inequalities: 2226
+Gaussian dilation checks: 1445 and rational enclosure of Delta_2
+Row and permutation trials: 15224 above likelihood threshold: 10656
+Frequency partitions: 48
+All finite checks passed. Theta and entropy tests use floating-point logarithms or erfc.
+These checks do not establish the asymptotic estimates.

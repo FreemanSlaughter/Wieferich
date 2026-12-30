@@ -1,0 +1,30 @@
+Running certificate.py
+Integral           817301032032028 / 10^15 (rounded down)
+Cost               480533333905060 / 10^15 (rounded down)
+Lower bound        336767698126967 / 10^15 (rounded down)
+Running verify_costs.py
+Verified d = 808/9951, upper bound 235823683802 / 10^11
+Verified d = 222187565631/500000000000, upper bound 219001002074 / 10^11
+Verified d = 218122264813/500000000000, upper bound 220031958633 / 10^11
+Verified d = 54644462577/125000000000, upper bound 219917368304 / 10^11
+Verified d = 218464863837/500000000000, upper bound 219945810429 / 10^11
+Verified d = 218490127211/500000000000, upper bound 219939452150 / 10^11
+Verified d = 436975889047/1000000000000, upper bound 219940001517 / 10^11
+Verified d = 218488737141/500000000000, upper bound 219939802021 / 10^11
+Running verify_unequal.py
+Reflected sum 180756018042360433343812
+Extra sum 13503698274723054
+Cost upper bound 235823683720085 / 10^14
+Combined lower bound 336767698232289 / 10^15 (rounded down)
+Adjusted cost 480533333799740 / 10^15 (rounded up)
+Weighted upper bound 525417350880977 / 10^15 (rounded up)
+Running certificate3.py
+small 305051957348 / 10^12 (rounded down)
+area 654497008666 / 10^12 (rounded down)
+cost 589147832440 / 10^12 (rounded down)
+lower density 65349176225 / 10^12 (rounded down)
+weighted lower 103175385964 / 10^12 (rounded down)
+Running verify_base3.py
+Passed 154 large-prime checks and 188507 retained entries.
+Passed 145 small-prime checks modulo p^3.
+All checks passed.

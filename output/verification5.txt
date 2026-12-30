@@ -1,0 +1,36 @@
+Python 3.12.14
+
+Running verify_rank5.py
+All rational enclosures passed. Determinant lies in (-659405, -628928).
+
+Running verify_reflection5.py
+Exact reflection cases 860
+Cost beyond the first two tents between 0.00479958109699218 and 0.004799831347179805
+Cutoff 5/2 total cost at most 2.5672998313471798
+Cutoff 15/8 total cost at most 1.8934717063471798
+Cutoff 15/8 improved total cost at most 1.8218571230138465
+Cutoff 5/2 improved total cost at most 2.3589664980138463
+
+Running verify_large5.py
+124 primes checked
+Shifts, derivatives, split poles, independent pairs, Wieferich nodes: 67468 18008 3969 31520 91886
+Weighted profile integral 655/112
+
+Running verify_determinants5.py
+m 4 matrix order 12 v5 -12 local checks 26
+m 6 matrix order 18 v5 -32 local checks 35
+m 8 matrix order 24 v5 -63 local checks 46
+m 12 matrix order 36 v5 -139 local checks 65
+m 16 matrix order 48 v5 -240 local checks 84
+m 20 matrix order 60 v5 -384 local checks 100
+m 24 matrix order 72 v5 -544 local checks 119
+
+Running certificate5.py
+R: 5274065100000 to 5274065100001, in units of 10^-12
+A: 5848214285714 to 5848214285715, in units of 10^-12
+half clipped integral: 305134163105 to 305134163106, in units of 10^-12
+scale cost: 276340628972 to 276340628973, in units of 10^-12
+ordinary lower bound: 28793534132 to 28793534133, in units of 10^-12
+weighted lower bound: 49087563969 to 49087563970, in units of 10^-12
+
+All assertions passed.

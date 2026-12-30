@@ -1,0 +1,617 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Wieferich primes over simultaneous ranges},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Wieferich primes over simultaneous ranges}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Wieferich primes over simultaneous ranges}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+We bound the frequency of Wieferich primes simultaneously over an
+interval of prime cutoffs. For almost all prime bases $\ell$,
+the proportion up to $X$ is $O(\ell^{-1/25})$ simultaneously for
+$\ell\le X\le\exp(\ell^{1/4})$. A version for integer bases uses
+their largest prime factor. We also show why even uniform estimates
+for a varying base leave the limiting density at a specified base
+undetermined. A second moment over pairs of bases gives an
+unconditional estimate for the frequency of equal Fermat quotients.
+\end{abstract}
+
+For odd primes $p\nmid a$ write $q_p(a)=(a^{p-1}-1)/p\bmod p$ and put
+\[
+ W_a(X)=\#\{2<p\le X:\ p\text{ prime},\ p\nmid a,\ q_p(a)=0\}.
+\]
+Let $L(a)=P^+(a)$ be the largest prime factor of $a\ge2$.
+A set of exceptional bases has density zero if it contains $o(A)$
+integers up to $A$. For prime bases the corresponding convention
+is $o(\pi(A))$.
+
+\begin{theorem}\label{main}
+Fix $0<\sigma<3/10$ and
+$0<\tau<3/10-\sigma$. Outside a set of density zero
+of integer bases, and also outside a set of relative density zero of
+prime bases, we have, with $L=L(a)$,
+\begin{equation}\label{mainbound}
+ \frac{W_a(X)}{\pi(X)}\ll_{\sigma,\tau} L^{-\tau}
+ \quad\text{simultaneously for }\ L\le X\le\exp(L^\sigma).
+\end{equation}
+More generally, for any fixed function $g(a)\to\infty$, outside
+exceptional sets of the same type depending also on $g$,
+\begin{equation}\label{slow}
+ \frac{W_a(X)}{\pi(X)}\ll_{\sigma,\tau}
+ L^{-\tau}+\frac{\log(2X)}{\sqrt X}
+ \qquad \big(g(a)\le X\le\exp(L^\sigma),\ X\ge 2\big).
+\end{equation}
+\end{theorem}
+
+The abstract takes $\sigma=1/4$, $\tau=1/25$. In particular there
+is one set of primes $\ell$ of relative density one on which the
+maximum over that whole range tends to zero as $\ell\to\infty$.
+The upper endpoint is finite once $\ell$ is fixed. For an integer
+base the range in \eqref{mainbound} includes
+\[
+ a\le X\le\exp\!\left(\exp(\sqrt{\log a})\right)
+\]
+outside another density-zero set. Indeed, for any fixed $u>1$,
+$L(a)>a^{1/u}$ is sufficient for large $a$. By Dickman's theorem
+\cite{Dickman} the upper density of the excluded integers is at most
+$\rho(u)$, which tends to zero as $u\to\infty$.
+
+\section{A second moment over possible prime factors}
+The gain in uniformity in $X$ comes from choosing the weights
+\emph{before} sieving a product polynomial. The large sieve step
+uses the method of Bourgain, Ford, Konyagin and Shparlinski
+\cite[Lemmas 10 and 15]{BFKS}. Write
+$\mathcal P_Q=\{Q/2<p\le Q:p\text{ prime}\}$. All cutoffs in
+the following lemma are large real numbers.
+
+\begin{lemma}\label{moment}
+Let $Q\ge\exp((\log T)^2)$ and assign a target $c_p\in\mathbb F_p$
+to each $p\in\mathcal P_Q$. For every prime $\ell\in(T/2,T]$ put
+\[
+ \theta_\ell=\frac{\#\{p\in\mathcal P_Q:q_p(\ell)=c_p\}}{|\mathcal P_Q|}.
+\]
+Uniformly in the targets and $Q$,
+\[
+ \sum_{T/2<\ell\le T}\theta_\ell^2
+  \ll \frac{\log Q}{\log T}\,T^{2/5+o(1)}
+\]
+as $T\to\infty$, where $\ell$ runs over primes.
+\end{lemma}
+
+\begin{proof}
+Take $k=\lfloor 5\log Q/(2\log T)\rfloor$, $N=\lfloor Q^{5/2}\rfloor$.
+For nonnegative weights $w_\ell$ define
+\[
+ a_n=\sum_{\ell_1\cdots\ell_k=n}w_{\ell_1}\cdots w_{\ell_k},\quad
+ S(z)=\sum_{n\le N}a_n e^{2\pi inz},\quad
+ B_p=\sum_{q_p(\ell)=c_p}w_\ell .
+\]
+All factors are primes in $(T/2,T]$. Each product has at most
+$k!$ ordered representations by unique factorization, so
+\[
+ \sum_n a_n=\|w\|_1^k,\qquad
+ \sum_n a_n^2\le k!\|w\|_2^{2k}.
+\]
+All products are coprime to every $p\in\mathcal P_Q$. Let
+$A_j(r)=\sum_{n\equiv r\bmod j}a_n$. By orthogonality,
+\[
+ E_p:=\sum_{\substack{h\bmod p^2\\p\nmid h}}|S(h/p^2)|^2
+ =p^2\sum_{r\bmod p^2}\left(A_{p^2}(r)-A_p(r)/p\right)^2.
+\]
+The classes with $q_p(r)=k c_p$ include one lift per nonzero
+class modulo $p$, since $q_p(r+hp)=q_p(r)-h/r$. Their mass
+is at least $B_p^k$ by additivity of $q_p$ on products. Summing
+the discrepancy on these $p-1$ classes and using Cauchy--Schwarz gives
+\[
+ B_p^k\le \|w\|_1^k/p+\sqrt{E_p/p}.
+\]
+The Baier--Zhao large sieve for square moduli \cite{BZ} yields
+\[
+ \sum_{p\in\mathcal P_Q}E_p
+ \ll (QN)^{o(1)}(Q^3+N+NQ^{1/2})\sum_n a_n^2
+ \le Q^{3+o(1)} k!\|w\|_2^{2k}.
+\]
+Take the mean over $p$ in the preceding bound for $B_p^k$.
+By Jensen's inequality, Cauchy--Schwarz and
+$|\mathcal P_Q|\asymp Q/\log Q$,
+\[
+ \left(\sum_\ell w_\ell\theta_\ell\right)^k
+ \le \frac{2\|w\|_1^k}{Q}
+       +Q^{1/2+o(1)}(k!)^{1/2}\|w\|_2^k.
+\]
+Taking the $k$th root and choosing $w=\theta$ gives, after division
+by $\|\theta\|_2$ when nonzero,
+\[
+ \|\theta\|_2\le (2/Q)^{1/k}\sqrt T
+          +Q^{(1/2+o(1))/k}\sqrt k.
+\]
+Since $Q^{1/k}=T^{2/5+o(1)}$ uniformly, squaring proves the lemma.
+Equivalently, the $Q^{o(1)}$ term may be replaced throughout by
+$O_\epsilon(Q^\epsilon)$ for every fixed $\epsilon>0$ before
+taking the root.
+\end{proof}
+
+\section{A single exceptional set for an interval of cutoffs}
+Fix a positive integer $b$, which may depend on $T$. We first prove
+that all but
+\begin{equation}\label{ex}
+ O_{\sigma,\tau}\left(T^{2/3+\tau+o(1)}
+                 +T^{2/5+2\sigma+2\tau+o(1)}\right)
+\end{equation}
+primes $\ell\in(T/2,T]$ satisfy, simultaneously for
+$2\le X\le\exp(T^\sigma)$,
+\begin{equation}\label{largep}
+ \#\{T^{1/3}<p\le X:p\text{ counted by }W_{b\ell}(X)\}
+ \ll_{\sigma,\tau}\pi(X)T^{-\tau}.
+\end{equation}
+Both exponents in \eqref{ex} are strictly less than one. Set
+$c_p=-q_p(b)$ when $p\nmid b$, and take any target when $p\mid b$,
+since such primes need not be counted. For $p\nmid b\ell$ we have
+$q_p(b\ell)=0$ exactly when $q_p(\ell)=c_p$.
+
+Use dyadic blocks $\mathcal P_Q$ with $Q$ a power of two and
+$T^{1/3}<Q\le 2\exp(T^\sigma)$. For
+$Q\ge\exp((\log T)^2)$ Lemma~\ref{moment} shows that at most
+$T^{2/5+\sigma+2\tau+o(1)}$ prime bases per block have
+$\theta_\ell>T^{-\tau}$. There are $O(T^\sigma)$ blocks, giving
+the second term of \eqref{ex}.
+
+For the other blocks, take $p>T^{1/3}$. The number $m$ of primes
+$\ell\le T$, $\ell\ne p$, with $q_p(\ell)=c_p$ is
+$O(T^{2/3}\log T)$. If $p^2\le T$, counting periods gives
+$m\le 2T/p$. If $\sqrt T<p<T^{2/3}$ there are at most $p-1$
+eligible classes, each occupied at most once. For $p\ge T^{2/3}$
+take $j=\lceil 2\log p/\log T\rceil$.
+At least $m^j/j!$ distinct products of these primes are at most $T^j$
+and lie in $p-1$ classes modulo $p^2$. Thus
+\[
+ m^j/j!\le (p-1)(1+T^j/p^2)\le 2T^j/p,\qquad
+ m\le 2jT p^{-1/j}\le 2jT^{2/3}.
+\]
+Here $j\le 3\log p/\log T=O(\log T)$ since
+$\lceil2x\rceil\le3x$ for $x\ge 2/3$. Summing in $p$ in each block,
+at most $O(T^{2/3+\tau}\log T)$ primes $\ell$ can give more than
+$T^{-\tau}|\mathcal P_Q|$ hits in that block. The union over
+$O((\log T)^2)$ blocks gives the first term in \eqref{ex}.
+For every remaining $\ell$, sum the block bounds through the first
+power of two at least $X$ and use $\pi(2X)\ll\pi(X)$.
+This proves \eqref{largep}.
+
+For $X\ge T/2$, the omitted $p\le T^{1/3}$ contribute
+$O(T^{-2/3})$ to the proportion. This proves \eqref{mainbound}
+for $a=b\ell$ with $L(a)=\ell$ outside \eqref{ex}. For $b=1$ it
+gives the assertion on prime bases after summation over dyadic $T$.
+For integer bases $a\le A$ with $T/2<L(a)\le T$ we have
+$b\le 2A/T$. The estimates are uniform in $b$, so for some
+$\gamma>0$ the number of exceptions in this block is
+$O(AT^{-\gamma})$. Sum over dyadic $T\ge T_0$ and use the fact that
+integers with $P^+(a)\le T_0$ have density zero for fixed $T_0$.
+Taking $T_0\to\infty$ proves \eqref{mainbound}.
+
+\subsection*{Smaller cutoffs}
+For \eqref{slow} let $Y=Y(T)=\max(2,\inf_{a>T/2}g(a))$.
+For odd $p\le T^{1/3}$ the Brun--Titchmarsh inequality
+\cite{MV} in the $p-1$ reduced classes modulo $p^2$ giving
+$q_p(\ell)=c_p$ bounds the number of eligible primes $\ell$ by
+\[
+ \frac{2(p-1)T}{\varphi(p^2)\log(T/p^2)}
+ \ll \frac{T}{p\log T}.
+\]
+Thus the sum, over the primes $\ell\in(T/2,T]$, of
+\[
+ \sum_{\substack{\sqrt Y<p\le T^{1/3}\\ q_p(\ell)=c_p}}p^{-1/2}
+\]
+is $O((T/\log T)Y^{-1/4})$. Outside that many additional
+exceptions the inner sum is at most one. For $X\ge Y$ the number
+of hits up to $\min(X,T^{1/3})$ is then at most
+$\sqrt Y+\sqrt X\le 2\sqrt X$. This proves \eqref{slow} for
+prime bases, as $Y(T)\to\infty$.
+
+For integer bases the additional cost per dyadic $T$ after summing
+over $b$ is $O(AY(T)^{-1/4}/\log T)$. On $A^{1/u}<T\le 2A$
+for fixed $u>1$, the sum of $1/\log T$ over dyadic $T$ is $O_u(1)$,
+so these exceptions total $o_u(A)$. The remaining integers are
+$A^{1/u}$-smooth and their upper proportion is at most $\rho(u)$.
+Let $u\to\infty$. This proves Theorem~\ref{main}. \hfill$\square$
+
+\section{Why the average does not determine a fixed base}
+For an illustration, take a set of primes $\mathcal A$ and declare
+that the only bases counted at $p$ are the powers of two when
+$p\in\mathcal A$. The average over $2\le a\le H$ tends to zero
+even if $\mathcal A$ is all odd primes, since the powers have
+proportion $O((\log H)/H)$. A stronger obstruction is possible.
+It preserves the uniform bound for every target in \cite{V}, the
+product identity and a class of exact arithmetic tests modulo $p^2$.
+
+\begin{theorem}\label{model}
+For each odd prime $p$ prescribe arbitrary values $r_{p,\ell}\in\Fp$
+at all primes $\ell\le S_p=(\log(2p))^{5/3}$ different from $p$.
+There are maps $f_p:\{n\in\Z:p\nmid n\}\to\Fp$ satisfying
+\[
+ f_p(mn)=f_p(m)+f_p(n),\quad f_p(-1)=0,\quad
+ f_p(\ell)=r_{p,\ell}\quad(\ell\le S_p,\ \ell\ne p).
+\]
+For every fixed $B>5/3$ write $d=3/5-1/B$ and $\eta=d/4$.
+Outside $O_B(X^{1-d})$ primes $p\le X$ the following holds
+simultaneously for every $H\ge1$, $Y\ge(\log(2p))^B$ and
+$c\in\Fp$,
+\begin{equation}\label{target}
+ \#\{1\le n\le H:P^+(n)>Y,\ p\nmid n,\ f_p(n)=c\}
+ \le \frac{2H}{\eta Y^\eta}+\frac{2H}p ,
+\end{equation}
+where $P^+(1)=1$. The same construction satisfies, outside
+$O_\epsilon(X^{4/5+\epsilon})$ primes $p\le X$, the identities
+\begin{equation}\label{shortlift}
+ f_p(a+hp+jp^2)=f_p(a)-h/a\quad\text{in }\Fp
+\end{equation}
+for every $0<|a|\le K_p$, $|h|,|j|\le K_p$ with
+$K_p=\lfloor(\log(2p))^{1/3}\rfloor$, for sufficiently large $p$.
+\end{theorem}
+
+In particular the zero pattern at $2$ can be prescribed independently
+at every sufficiently large $p$, including the positive upper density
+example in \cite[Theorem 1]{barrier} satisfying all eight numerical
+determinant inequalities. Choosing the values at all small primes
+to be zero makes every fixed positive integer a zero eventually.
+The maps are comparison objects only. They are not claimed to be
+Fermat quotients.
+
+\subsection*{Prescribing the values and the short lifts}
+We first give the construction. Outside the small primes $\ell\le S_p$
+leave the true values $q_p(\ell)$ unchanged except on a further
+$O(\log p)$ primes, all larger than $S_p$. Extend by prime
+factorization and the sign convention. To arrange \eqref{shortlift}
+consider all primitive irreducible polynomials $F$ in $\Z[Z]$ of
+degree one or two with positive leading coefficient, nonzero
+constant and coefficients of absolute value at most $K_p$.
+There are $O(K_p^3)$ of them.
+
+For all but $O_\epsilon(X^{4/5+\epsilon})$ primes $p\le X$, each such
+$|F(p)|$ has a prime divisor $\ell_F>S_p$. To see this, for $p\le X$
+take $S=(\log(2X))^{5/3}$ and bound $|F(p)|\le X^2(\log(2X))^2$
+for large $X$. For $2/5<s<1$ the count $\Psi(U,S)$ of positive
+integers up to $U$ with all prime factors at most $S$ satisfies
+\begin{equation}\label{rankin}
+ \Psi(U,S)\le U^s\prod_{\ell\le S}(1-\ell^{-s})^{-1}
+ \le U^s\exp(O_s(S^{1-s}))=U^s X^{o(1)} .
+\end{equation}
+Here the product is over primes and $S^{1-s}=o(\log X)$.
+Each positive value of $|F(p)|$ comes from at most four integers
+$p$ for a given polynomial. Taking $s$ close enough to $2/5$
+and summing over the $O(\log X)$ polynomials proves the assertion.
+For the exceptional $p$ just make the initial prescriptions.
+
+The chosen $\ell_F$ cannot divide a different $G(p)$ on the list.
+Indeed, it would divide their nonzero integer resultant, bounded in
+absolute value by $4!K_p^4<S_p$ for sufficiently large $p$, by
+expanding the Sylvester determinant. Also $p\nmid F(p)$.
+The exponent $v_{\ell_F}(F(p))$ is positive and less than $p$,
+so there is a unique choice of $f_p(\ell_F)$ giving
+\[
+ f_p(F(p))=f_p(F(0))-\frac{F'(0)}{F(0)} .
+\]
+The right side was fixed already. These choices are independent.
+The displayed rule is preserved by products, by the product rule
+for derivatives. It therefore holds for every polynomial
+$a+hZ+jZ^2$ as in \eqref{shortlift}. In fact, after extracting
+the content and sign, if a quadratic splits into two integer
+linear factors, their leading coefficients divide the original
+leading coefficient and their constants divide $a$. Thus both
+factors are within the stated bounds. This proves \eqref{shortlift}.
+
+\subsection*{The uniform estimate for the modified maps}
+First we record the prime input to \eqref{target}. Outside
+$O_B(X^{1-d})$ primes $p\le X$ one has, uniformly for
+$(\log(2p))^B\le T\le p^5$,
+\begin{equation}\label{prime}
+ \max_{c\in\Fp}\#\{S_p<\ell\le T:\ell\text{ prime},\
+                 \ell\ne p,\ f_p(\ell)=c\}\le 2T^{1-\eta}.
+\end{equation}
+Here are details to make the exceptional set explicit in order of
+magnitude. In $\mathcal P_Q$ first use the genuine $q_p$. For each
+integer $\tfrac12(\log Q)^B\le T\le\exp(\sqrt{\log Q})$, repeat the
+product calculation of Lemma~\ref{moment} with unit weights on
+\emph{all} primes $\ell\le T$ and a maximizing target for each $p$.
+If a target occurs at least $T^{1-\eta}$ times, then
+$B_p^k\ge T^{k(1-\eta)}$ and the uniform term $T^k/p$ is negligible
+since $T^{k\eta}\le Q^{5\eta/2}$. Thus $E_p\gg Q T^{2k(1-\eta)}$.
+The sum of the energies is at most $Q^{3+o(1)}k!T^k$, so the count
+of such $p$ is at most
+\[
+ Q^{2+o(1)} k! T^{-k(1-2\eta)}
+ \le Q^{2-(5/2)(1-2\eta-1/B)+o(1)}
+ = Q^{1-5d/4+o(1)} .
+\]
+This uses $\log k\le (1/B+o(1))\log T$ and
+$k\log T=(5/2+o(1))\log Q$ uniformly. Sum over $Q^{o(1)}$
+cutoffs. For larger $T$ up to $p^2$ the product bound of Section~2
+gives $O(T^{2/3}\log Q)$, since $p\ge\sqrt T$. For
+$p^2\le T\le p^5$ the period bound $2T/p$ is $o(T^{1-\eta})$
+as $5\eta<1$. Real cutoffs in the first range can be rounded down.
+The extra $O(\log p)$ changes above $S_p$ cost $o(T^{1-\eta})$
+since $B(1-\eta)>1$. Summation over dyadic $Q$ proves \eqref{prime}.
+
+When $H\le p^5$, write $n=b\ell$ with $\ell=P^+(n)>Y$.
+The target for $\ell$ is $c-f_p(b)$, so \eqref{prime} gives at most
+\[
+ \sum_{b\le H/Y}2(H/b)^{1-\eta}
+ \le 2H/(\eta Y^\eta)
+\]
+choices. For $H>p^5$ we bound the entire fiber. Let $\mathcal D$
+consist of all primes up to $S_p$ and the additional changed primes.
+Write $n=uv$ with $u$ supported on $\mathcal D$ and $v$ coprime
+to all of $\mathcal D$, so $f_p(v)=q_p(v)$. We have
+\[
+ \sum_{u}u^{-1/2}
+ =\prod_{\ell\in\mathcal D}(1-\ell^{-1/2})^{-1}
+ \le\exp\!\left(O\left(\sqrt{S_p}+\frac{\log p}{\sqrt{S_p}}\right)\right)
+ =p^{o(1)} .
+\]
+Consequently $u>p^3$ contributes at most $Hp^{-3/2+o(1)}$ integers
+and there are at most $p^{3/2+o(1)}$ choices of $u\le p^3$.
+For each of the latter choices retain only the coprimality of $v$
+to $D=\prod_{\ell\le\log p}\ell=p^{1+o(1)}$. Counting classes
+modulo $Dp^2$ by the Chinese remainder theorem gives at most
+\[
+ \frac{\varphi(D)}{D}\frac{H}{up}+Dp
+\]
+values of $v$ with $q_p(v)=c-f_p(u)$. The sum of the errors is
+$p^{7/2+o(1)}=o(H/p)$. By Mertens' product theorem the main terms
+sum to at most
+\[
+ \frac Hp\prod_{\substack{\ell\in\mathcal D\\\ell>\log p}}
+                      (1-1/\ell)^{-1}
+ =\left(\frac53+o(1)\right)\frac Hp ,
+\]
+since the extra primes contribute $O(\log p/S_p)=o(1)$ to the
+logarithm. This proves \eqref{target} and Theorem~\ref{model}.
+\hfill$\square$
+
+\subsection*{Which conclusions survive?}
+Summing \eqref{target} at $c=0$ over any subset of primes up to
+$X$, and adding the smooth bases trivially, gives the same
+vanishing mean as in \cite{V} when $\log H/\log\log X\to\infty$.
+Indeed, use $Y=(\log(2X))^B$ and normalize by $H\pi(X)$.
+The exceptional primes cost $O_B(X^{-d}\log X)$, and the proportion
+of $Y$-smooth bases tends to zero by Dickman's theorem.
+
+Even Theorem~\ref{main} holds for the comparison maps with $W$ defined
+using $f$. In Section~2 use the targets $-f_p(b)$ for the
+true quotients at $\ell$ when $p\nmid b$. As before ignore primes
+dividing $b$. Throughout
+$p\le 2\exp(T^\sigma)$ we have $S_p<T/2$ for large $T$. In each
+dyadic block the additional changes cost $O(T^\sigma)$ prime
+factors per $p$. Thus at most $O(T^{\sigma+\tau})$ factors in that
+block change on more than a $T^{-\tau}$ fraction of its primes.
+Summing over blocks costs $O(T^{2\sigma+\tau})$, absorbed by
+\eqref{ex}. For $p\le T^{1/3}$ every auxiliary changed prime divides
+a nonzero $F(p)$ of size $O(K_p p^2)<T/2$ for large $T$, so the
+smallest-cutoff argument is unchanged.
+
+There is a sharp boundary to this comparison. Complete additivity
+\emph{and} the unrestricted lift identity force the genuine quotient.
+In fact for $a^{p-1}=1+hp$ they imply
+\[
+ -f_p(a)=(p-1)f_p(a)=f_p(1+hp)=-h=-q_p(a)\quad\text{in }\Fp.
+\]
+The lift tests in \eqref{shortlift} do not cover these large
+coefficients in general. Also, the exponent $5/3$ for arbitrary
+prescriptions in Theorem~\ref{model} cannot be increased to a fixed
+$\beta>5/3$ under \eqref{target} for all $B>5/3$. Otherwise put
+all prescribed values equal to zero, choose $5/3<B<\beta$,
+$Y=(\log(2p))^B$ and $H=(\log(2p))^\beta$. The left side at $c=0$
+is $(1-\rho(\beta/B)+o(1))H$ by Dickman's theorem, whereas the
+right side is $o(H)$.
+
+\section{What would transfer to a fixed base?}
+For $a\ge2$ fixed, put $J=\lfloor\log H/\log a\rfloor\ge1$.
+Every hit at $a$ supplies $J$ hits at the distinct bases
+$a,\ldots,a^J$, by $q_p(a^j)=jq_p(a)$. Hence
+\begin{equation}\label{powers}
+ \frac{W_a(X)}{\pi(X)}\le
+ \frac{1}{J}\sum_{2\le n\le H}\frac{W_n(X)}{\pi(X)} .
+\end{equation}
+A sufficient estimate for every fixed base is therefore
+\[
+ \frac1H\sum_{2\le n\le H}\frac{W_n(X)}{\pi(X)}
+     =o\!\left(\frac{\log H}{H}\right)
+\]
+along even one choice $H=H(X)\to\infty$ defined for all sufficiently
+large $X$. The existing $o(1)$ does not give this rate. Conversely,
+if every fixed base has density zero, such a choice exists by taking
+$H$ to increase sufficiently slowly. For each integer $j\ge2$
+choose successive thresholds $X_j\to\infty$ after which the
+finite sum in \eqref{powers} with $H=j$ is at most one. Use
+$H(X)=j$ on $[X_j,X_{j+1})$.
+
+A second sufficient estimate counts equal quotient values for
+pairs of bases throughout the interval. For $H=H(Q)\to\infty$, $H=o(Q)$,
+put
+\[
+ C_p(H)=\#\{1\le b,c\le H:q_p(b)=q_p(c)\}
+ \qquad (p\in\mathcal P_Q).
+\]
+If
+\begin{equation}\label{collision}
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} C_p(H)
+       = H+o(H),
+\end{equation}
+then every fixed integer base $a\ge2$ has relative density zero.
+Indeed the diagonal contributes $\lfloor H\rfloor$ at every prime.
+At a Wieferich prime for $a$, the distinct off-diagonal pairs
+$(b,a^jb)$ and their reversals give at least
+\[
+ 2\sum_{j\ge1}\lfloor H/a^j\rfloor
+ =\frac{2H}{a-1}+O_a(\log H)
+\]
+additional pairs. Thus \eqref{collision} implies a vanishing
+proportion in every dyadic prime interval, and dyadic summation
+gives the assertion. The estimate \eqref{collision} remains
+unproved here. Theorem~\ref{model} explains why controlling the
+proportion of bases in large fibers alone cannot supply it.
+
+\subsection*{An unconditional estimate for collisions}
+The sieve does give a power saving for this statistic. We record
+the size of the remaining gap.
+
+\begin{theorem}\label{energy}
+Suppose $H=H(Q)$ is an integer with
+\[
+ \sqrt{\log Q\log\log Q}=o(\log H),\qquad \log H=o(\log Q).
+\]
+Then
+\[
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q} C_p(H)
+     \le H^{7/5+o(1)}.
+\]
+In particular two independently and uniformly chosen bases in
+$[1,H]$ have equal Fermat quotient with probability at most
+$H^{-3/5+o(1)}$ when the prime is uniform in $\mathcal P_Q$.
+\end{theorem}
+\begin{proof}
+Take $k=\lfloor 5\log Q/(2\log H)\rfloor$, $N=H^k$ and let
+$a_n$ count ordered factorizations of $n$ into $k$ positive
+integers at most $H$. The unrestricted ordered divisor function
+$d_k$ satisfies $d_k(n)^2\le d_{k^2}(n)$. Indeed any two ordered
+factorizations with the same product are the row and column
+products of a $k$ by $k$ matrix of positive integers. For each prime
+one distributes its exponents in a nonnegative integer matrix with
+the prescribed row and column sums. Consequently
+\[
+ \sum_{n\le N}a_n^2\le\sum_{n\le N}d_{k^2}(n)
+ \le N(1+\log N)^{k^2-1}=N Q^{o(1)}.
+\]
+The second bound sums over all but the last factor, and the last
+step uses $k^2\log\log Q=o(\log Q)$.
+
+For each $p\in\mathcal P_Q$ put $Z_p(h)=\sum_{b\le H}e^{2\pi i h q_p(b)/p}$.
+Let $M_p(c)$ be the total $a_n$ on the fiber $q_p(n)=c$.
+All factors are smaller than $p$, and additivity gives the
+Fourier transform of $M_p$ as $Z_p(h)^k$. Orthogonality and
+the power mean inequality, with zero in place of the frequency
+$h=0$, give
+\begin{align*}
+ \left(C_p(H)-H^2/p\right)^k
+ &=\left(\frac1p\sum_{h=1}^{p-1}|Z_p(h)|^2\right)^k\\
+ &\le\frac1p\sum_{h=1}^{p-1}|Z_p(h)|^{2k}
+ =\sum_{c\in\Fp}\left(M_p(c)-N/p\right)^2.
+\end{align*}
+Apply the discrepancy identity defining $E_p$ in the proof of
+Lemma~\ref{moment} to these $a_n$. The discrepancy summed over the
+$p-1$ lifts in a fiber equals $M_p(c)-N/p$. By Cauchy--Schwarz
+and disjointness the last sum of squares is at most
+$(p-1)E_p/p^2$. The square-modulus sieve now gives
+\[
+ \sum_{p\in\mathcal P_Q}\left(C_p(H)-H^2/p\right)^k
+   \le Q^{2+o(1)}H^k .
+\]
+Divide by $|\mathcal P_Q|$ and take the $k$th root to bound the
+mean by $2H^2/Q+H Q^{(1+o(1))/k}=H^{7/5+o(1)}$.
+\end{proof}
+For example $H=\lfloor\exp((\log Q)^{2/3})\rfloor$ is admissible.
+The target in \eqref{collision} requires the off-diagonal count
+to be $o(H)$ on average. The estimate above still allows the
+order-$H$ contribution forced by a single fixed base.
+
+\subsection*{The size of the missing saving for base two}
+For $a=2$ write $s_2(H)$ for the number of ones in the binary
+expansion of the integer $H$. The sum of the floors in Section~4
+equals $H-s_2(H)$ by summing over the binary digits. Thus
+\[
+ C_p(H)\ge 3H-2s_2(H)\qquad\text{if }q_p(2)=0.
+\]
+In particular, if the upper limit of the mean of $C_p(H)/H$
+on dyadic prime intervals is at most a constant $M$, the upper
+relative density of base-$2$ Wieferich primes is at most
+$(M-1)/2$. Indeed subtract the $H$ diagonal pairs, divide by
+$2H-2s_2(H)$ and sum the resulting prime counts on dyadic
+intervals, absorbing the bounded initial segment. This applies
+as soon as $H\to\infty$ and $H=o(Q)$. A finite $M$ already
+requires an improvement on Theorem~\ref{energy}.
+
+\newpage
+\subsection*{Compatibility of the estimates with prescribed values at two}
+The comparison argument can incorporate Theorem~\ref{energy} as well.
+Repeat the construction of Theorem~\ref{model} with
+$K_p=\lfloor(\log(2p))^{1/6}\rfloor$ and prescribe only the prime
+values at $\ell\le\sqrt{\log(2p)}$. Keep the genuine values for
+the remaining $\ell\le S_p$. The same proofs give \eqref{target},
+\eqref{shortlift} with the reduced $K_p$, and the simultaneous
+bounds. For $p\in\mathcal P_Q$, at most $m=O(\sqrt{\log Q})$
+prime values now change, including the auxiliary primes.
+Partition $1\le n\le H$ by the vector of valuations at those
+primes. Its coordinate sum is at most $D=\lfloor\log_2 H\rfloor$,
+so the number of parts is at most
+\[
+ R=\binom{D+m}{m}=H^{o(1)}
+\]
+by $m=o(D)$ in Theorem~\ref{energy} and
+$\log R\le m\log(e(D+m)/m)$ for $m>0$.
+On each part $f_p-q_p$ is constant. Thus the histogram of $f_p$
+is a sum of at most $R$ translates of the separate histograms of
+$q_p$ on the parts. Its squared Euclidean norm is at most $R$ times
+the sum of their squared norms by Cauchy--Schwarz. The latter sum
+is at most $C_p(H)$ by nonnegativity. This proves the bound of
+Theorem~\ref{energy} for these modified maps even when $f_p(2)=0$
+at every sufficiently large prime. The argument concerns the
+strength of the estimates. It makes no assertion about the actual
+lower density of Wieferich primes.
+
+\subsection*{Finite checks}
+The companion script \texttt{verify\_uniform.py} checks the
+convolution, discrepancy and collision formulas for $681$ choices
+of $(p,H,k)$, including the primes $1093$ and $3511$.
+It also builds $20$ comparison maps with $K_p=2$ and checks
+$2000$ instances of \eqref{shortlift}. These finite checks illustrate
+the identities. The estimates as the parameters tend to infinity
+use the proofs above.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BFKS} J. Bourgain, K. Ford, S. V. Konyagin and I. E. Shparlinski,
+\emph{On the divisibility of Fermat quotients},
+Michigan Math. J. \textbf{59} (2010), 313--328.
+\bibitem{BZ} S. Baier and L. Zhao,
+\emph{An improvement for the large sieve for square moduli},
+J. Number Theory \textbf{128} (2008), 154--174.
+\bibitem{Dickman} K. Dickman,
+\emph{On the frequency of numbers containing prime factors
+of a certain relative magnitude},
+Ark. Mat. Astron. Fys. \textbf{22A} (1930), no.~10, 1--14.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\emph{The large sieve}, Mathematika \textbf{20} (1973), 119--134.
+\bibitem{V} F. Slaughter, \emph{Wieferich primes averaged over larger bases},
+research draft, Theorem~1.
+\bibitem{barrier} F. Slaughter, \emph{Limits of the unequal-cutoff inequalities},
+research draft, Theorem~1.
+\end{thebibliography}
+\endgroup
+\end{document}

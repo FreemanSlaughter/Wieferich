@@ -1,0 +1,4 @@
+Python 3.12.14
+Collision and discrepancy checks (p,H,k): 681
+Comparison maps checked: 20 short lift tests: 2000
+All finite assertions passed. Asymptotic estimates require the proofs.

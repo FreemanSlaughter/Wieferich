@@ -1,0 +1,929 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={A positive lower density for base-5 non-Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-5 non-Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries A positive lower density for base-5\\[4pt] non-Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We give a determinant argument for a positive proportion of primes
+$p\equiv\pm1\pmod 5$ satisfying $5^{p-1}\not\equiv1\pmod {p^2}$.
+The two shifted harmonic sums at fifths give two parameters.
+Three polynomial blocks allow one parameter to remain free when the
+Fermat quotient vanishes. A Fourier estimate controls the rank over
+the rationals, while interpolation on a single residue class limits
+the denominator at $5$.
+\end{abstract}
+
+For a fixed integer $a$ with $|a|>1$ and an odd prime $p\nmid a$, write
+$q_p(a)=(a^{p-1}-1)/p\bmod p$. Let $\W_a$ be the set of such primes
+with $q_p(a)=0$. Put $\mathcal F=\{p>5:p\equiv\pm1\bmod 5\}$ and
+$\N=\mathcal F\setminus\W_5$.
+\begin{theorem}\label{th}
+For $\N$ as above,
+\[
+ \liminf_{X\to\infty}\frac{\#(\N\cap[1,X])}{\pi(X)}>0.0287935,
+ \qquad
+ \liminf_{X\to\infty}\frac1{\log X}
+       \sum_{\substack{p\le X\\p\in\N}}\frac{\log p}{p}>0.0490875.
+\]
+In particular, for each fixed $a=\pm5^k$ with $k$ a positive integer,
+\[
+ \limsup_{X\to\infty}\frac{\#(\W_a\cap[1,X])}{\pi(X)}<0.9712065,
+ \qquad
+ \limsup_{X\to\infty}\frac1{\log X}
+       \sum_{\substack{p\le X\\p\in\W_a}}\frac{\log p}{p}<0.9509125.
+\]
+\end{theorem}
+The first bound for $\N$ uses all primes in the denominator.
+Among primes in $\mathcal F$ the corresponding lower bound is
+$0.057587$, by the prime number theorem in arithmetic progressions.
+By partial summation the weighted upper bound holds also with
+$\sum_{p\le X,\,p\in\W_a}1/p$ divided by $\log\log X$.
+The argument leaves relative density zero for $\W_5$ open.
+
+The proof builds on the harmonic-sum and determinant methods of
+Matsusaka and Bachmann \cite{M,B}, the density argument in \cite{S}
+and the use of pole scalings, reflection and multiple scales in
+\cite{D,O}. For a related use of fifths for the Fibonacci quotient
+see Nishibuchi \cite{Ni}. The numerical checks use rational arithmetic.
+
+\section{The interpolation matrix}
+Let $m$ tend to infinity through even integers. Take all positive odd
+$u<5m$. Write $y=u^2$ and use the following three groups.
+\[
+\begin{array}{c|c|c|c}
+ \text{group}&u\bmod 10&\kappa_u&\text{samples per node}\\\hline
+ A&5&0&2\\
+ B&1,9&2&1\\
+ C&3,7&13&1
+\end{array}
+\]
+Each group supplies $m$ samples. For $j=1,2$ and $t=u/10$ define
+\[
+ G_j(t,r)=\sum_{\epsilon=\pm1}\quad
+   \sum_{\substack{k\in\mathbb Z\\0<t+k+\epsilon r<t}}
+       (t+k+\epsilon r)^{-j},\qquad
+ g_j(u)=G_j(t,1/5)-G_j(t,1/6).
+\]
+Use the $3m$ monomial coefficients of $P,Q,R\in\mathbb Q[Y]$
+of degree $<m$ as columns of a matrix $T$. The rows at $u$ are
+\begin{align*}
+ &P(y)+\kappa_u Q(y)+g_1(u)R(y),\\
+ &P'(y)+\kappa_u Q'(y)+g_1(u)R'(y)-\frac{g_2(u)}{20u}R(y)
+       \qquad (u\in A\text{ only}).
+\end{align*}
+The constants $2,13$ will arise from the two differences of
+harmonic sums in Section~5. When $q_p(5)=0$, those differences
+are multiples of one common parameter. The $Q$ columns allow that
+parameter to vary with $p$, while the $R$ columns clear the poles
+of a rational function over $\mathbb F_p$.
+
+Locally the second expression is the derivative of the first with
+respect to $y$, keeping the residue class fixed. Indeed the window
+indices are locally constant and $dy/dt=20u$.
+
+For each group $E$ let $V(E)$ be the product of $|u^2-v^2|$ over
+unordered pairs of samples in it, omitting equal nodes. We will use
+a nonzero minor $M$ of $T$ of order $3m-e$, $e=O(\log m)$, and set
+\[
+ \Delta=\frac{M}{V(A)V(B)V(C)}.
+\]
+Throughout, $z_+=\max(z,0)$ and $v_p(p)=1$. For $p>30m$ we have
+$v_p(\Delta)\ge0$ since the denominators in the windows divide
+powers of integers at most $30m$, and $|u\pm v|\le 10m$.
+
+\section{A large minor and its ordinary absolute value}
+Write $m=2N$ and $u=10k+r$ with $0\le k<N$ and $r\in\{1,3,5,7,9\}$.
+We group the rows by $k$.
+\begin{lemma}\label{lem:rank-arch-five}
+The nullity of $T$ over $\mathbb Q$ is $O(\log m)$.
+Every nonzero minor $M$ of order $3m-O(\log m)$ satisfies
+\[
+ \log|M|\le 3m^2(\log(10m)-3/2)+o(m^2).
+\]
+\end{lemma}
+\begin{proof}
+Write $B$ for the $m$ indices with residue $1$ or $9$ and put
+$W(y)=\prod_{b\in B}(y-b^2)$. Use the coordinates
+\[
+ \frac{P(u^2)}{W(u^2)}
+ =\sum_{b\in B}p_b\left(\frac1{u-b}-\frac1{u+b}\right),
+\]
+and similarly $q_b,r_b$ for $Q,R$. These are bases by partial fractions.
+The equations at $B$ eliminate $p_b=-2q_b-g_1(b)r_b$.
+Use $t=u/10$, $h_b(t)=(t-b/10)^{-1}-(t+b/10)^{-1}$.
+After multiplying by $10/W(u^2)$ at the other nodes the equations are
+\[
+ \sum_{b\in B}\big((\kappa_u-2)q_b+
+               (g_1(u)-g_1(b))r_b\big)h_b(t)=0.
+\]
+At $r=5$ add the derivative of this equation with respect to $t$,
+replacing $h_b$ by $h'_b$ and adding
+$-g_2(u)\sum_b r_bh_b(t)$. The chain rule gives the stated coefficient,
+and differentiating the normalizing factor only adds a multiple of the
+value equation.
+
+For $j=1,2$ the increment $g_j(u+10)-g_j(u)$ is
+\[
+ (t+1/5)^{-j}+(t+4/5)^{-j}-(t+1/6)^{-j}-(t+5/6)^{-j}.
+\]
+It is negative by convexity. By integration its absolute value is at most
+$\frac j{30}((t+1/6)^{-j-1}-(t+5/6)^{-j-1})$.
+Summing on the progression bounds the tail by $j/(30(t+1/6)^{j+1})$.
+Let $c_r=\lim_{k\to\infty}g_1(10k+r)$ and
+$d=\lim_{k\to\infty}g_2(10k+5)$.
+
+Replace $g_1,g_2$ by these limits in the reduced equations and drop
+the terms involving $t+b/10$. The squared Frobenius norm of the change
+is $O(\log m)$. Indeed the squared sums of the first kernels and their
+derivatives are bounded on each row and column, and the squares of the
+tails are summable. The reflected terms cost
+$O(\sum_{0\le i,j<N}(1+i+j)^{-2})=O(\log m)$.
+The resulting matrix consists of $4$ by $4$ blocks depending on the
+difference of the group indices, with rows $3,7,5,5'$ and column
+pairs $(q_b,r_b)$ in the order $s=1,9$ of the residues of $b$.
+
+Extend this block matrix to the bilateral operator on
+$\ell^2(\mathbb Z;\mathbb C^4)$. For $x=(r-s)/10$ the Fourier
+multiplier of the kernel $1/(k+x)$, with $k$ the row index minus
+the column index, is
+\[
+ H_x(\theta)=\frac{\pi}{\sin(\pi x)}e^{i(\pi-\theta)x},
+ \quad 0<\theta<2\pi .
+\]
+Indeed its coefficient of $e^{ik\theta}$ is $1/(k+x)$ by integration.
+Differentiation in $x$ gives the multiplier for the derivative.
+Subtract $i(\pi-\theta)$ times the row $5$ from row $5'$ and remove
+the phases by unitary row and column factors. The resulting constant
+matrix has the following pair of entries in each position $(r,s)$.
+With $h=\pi/\sin(\pi x)$ and $h_*=-h^2\cos(\pi x)$, these are
+\[
+ \begin{cases}
+ ((\kappa_r-2)h,\ (c_r-c_s)h),& r=3,7,5,\\
+ (-2h_*,\ (c_5-c_s)h_*-dh),& r=5'.
+ \end{cases}
+\]
+For the last row use $r=5$ in $x$. The determinant is between
+$-700000$ and $-600000$. Here are bounds for checking the arithmetic.
+At $u=100+r$ the defining sums and the tail estimate give
+\[
+\begin{array}{c|rrrrrr}
+ &1000c_1&1000c_3&1000c_5&1000c_7&1000c_9&1000d\\ \hline
+ \text{lower}&-394&2371&271&89&-4959&1919\\
+ \text{upper}&-392&2374&274&91&-4957&1921
+\end{array}
+\]
+Use $3.14159<\pi<3.14160$ and enclose
+$1000\sin(\pi/5)$, $1000\sin(2\pi/5)$, $1000\cos(2\pi/5)$ in
+$[587,589]$, $[950,952]$, $[308,310]$, respectively, by the half-angle
+formulas. Interval multiplication in the $24$ determinant terms gives
+the tighter enclosure $[-659405,-628928]$.
+
+All the above operations and their inverses are uniformly bounded
+in $\theta$, so Parseval bounds the bilateral operator below by a
+positive constant. On inputs supported on the first $N$ groups,
+restriction to these output groups loses squared Frobenius norm
+$O(\sum_{k\ge1}\min(k,N)/k^2)=O(\log m)$. Hence the original
+reduced matrix, extended by zero on the other output groups, differs
+from the bounded-below map by squared Frobenius norm $O(\log m)$.
+On each vector of an orthonormal basis of its kernel this difference
+has norm bounded below. Bessel's inequality gives the nullity claim.
+
+For the ordinary absolute value let $U$ be the block diagonal change
+of coefficient basis used above, from partial fraction coordinates
+to monomial coordinates. Write $V(B)=\prod_{b<b'}(b'^2-b^2)$ with
+both indices in $B$. Evaluation at $B$ gives
+\[
+ |\det U|=\left(V(B)\prod_{b\in B}2b\right)^3.
+\]
+Divide the rows of $TU$ at $b\in B$ by $2bW'(b^2)$ and all other
+rows, including derivative rows, by $W(u^2)$. The entries after
+division are polynomially bounded in $m$. Indeed the boundary sums
+are bounded, distinct squares are separated by at least one, and
+$|W'(u^2)/W(u^2)|\le m$ outside $B$. Every minor of this normalized
+matrix has absolute value at most $\exp(O(m\log m))$ by Hadamard's
+inequality. All row factors are nonzero integers. By the complementary
+minor identity each minor of $U^{-1}$ of codimension $e$ has absolute
+value at most $\exp(O(em\log m))/|\det U|$, since the entries of
+$U$ are $\exp(O(m\log m))$ by the product formula for its columns.
+Cauchy--Binet, with $e=O(\log m)$, thus gives
+\[
+ \log|M|\le -\log V(B)
+    +\sum_{u\notin B} k_u\log|W(u^2)|+O(m\log^2 m),
+\]
+where $k_u$ is the multiplicity of the node.
+
+Both $B$ and its complement with multiplicities, after division
+by $5m$, are uniformly distributed on $[0,1]$, with total counts
+$m$ and $2m$. The associated logarithmic sums converge after
+normalization to the integrals. In fact, for each fixed index, pairs
+at distance at most $5\epsilon m$ cost
+$O(m\epsilon\log(2/\epsilon)+\log m)$ in the normalized logarithm
+by summing $|\log(h/(5m))|$ over the positive integer gaps $h$,
+with bounded multiplicity. The sum factor in the difference of
+squares has the same bound near zero since $u+b\ge|u-b|$.
+As $\int_0^1\int_0^1\log|x^2-y^2|\,dx\,dy=2\log 2-3$, we get
+$\log V(B)=m^2(\log(10m)-3/2)+o(m^2)$ and the sum over the
+complement equals $4\log V(B)+o(m^2)$. This proves the lemma.
+\end{proof}
+The same logarithmic-sum calculation gives
+$\log V(A),\log V(C)=\log V(B)+o(m^2)$, since the multiplicities
+are bounded and only $O(m)$ equal pairs are omitted. We may therefore
+fix a nonzero $M$ as above and have
+\begin{equation}\label{eq:arch}
+ \sum_{p}v_p(\Delta)\log p=\log|\Delta|\le o(m^2).
+\end{equation}
+
+\section{Small primes and the prime five}
+For $p\le\sqrt{30m}$ put $L=\lceil\log_p(100m^2)\rceil+1$.
+For any subset of samples let its weight be the sum of
+$v_p(u^2-v^2)$ over unequal pairs, plus $L$ for every pair at
+the same node. In a determinant of monomial evaluations with some
+rows replaced by first derivatives, the valuation is at least
+the weight minus $O(mL)$. In fact, using a separate variable for
+each row, the alternating polynomial is divisible over $\mathbb Z$
+by the Vandermonde. Differentiate in the indicated variables before
+specializing. In each nonzero term of the product rule every
+coincident factor has been differentiated, and at most one factor
+of weight at most $L$ is lost per differentiation.
+
+Laplace expansion along the three polynomial blocks gives a sum of
+products of such determinants. In the last block use the product rule
+to split any derivative row into a scalar times a monomial derivative
+and a scalar times a value row. All scalar factors in a row have
+valuation at least $-O(L)$ by the denominator bounds. Hence it is
+enough to bound the sum of the three weights in every partition of the
+retained samples, at a total cost $O(mL)$ in valuation.
+
+\subsection*{Primes other than five}
+For $p\ne 5$ the original three groups minimize the weight up to
+$O(mL)$ among partitions of all samples. At each level $p^j$,
+$1\le j\le L$, let $w_r$ count a part's samples in residue $r$
+modulo $p^j$. The number of pairs congruent up to sign,
+counting the two tests separately, is
+\[
+ \frac14\sum_{r\bmod p^j}(w_r+w_{-r})^2+O(m).
+\]
+This follows by removing the diagonal in the two ordered counts.
+Summing over levels recovers the weight up to $O(mL)$ by factoring
+the difference of squares, since there are only $O(m)$ equal pairs.
+At each residue the sum of the three squares is minimized by equal
+shares. The original shares differ by $O(1)$ because a progression
+of step $10$ runs through all residues per period for odd $p\ne5$,
+and through the odd residues per period for $p=2$. There are only
+$O(m)$ occupied residues or their negatives, so the original excess
+is $O(m)$ per level. Restoring the $e$ omitted samples in any parts
+changes the total weight by at most $O(emL)$. Thus
+\[
+ \sum_{\substack{p\le\sqrt{30m}\\p\ne5}}v_p(\Delta)\log p
+ \ge -O(m^{3/2}\log^2 m).
+\]
+
+\subsection*{The normalization at five}
+For a subset of $j$ samples the respective lower bounds for the
+weights at $5$ in $A,B,C$ are
+\[
+ \frac54 j^2,\qquad \frac58 j^2,\qquad\frac58 j^2
+ \quad\text{up to errors }O(m\log m).
+\]
+For $A$ there are two powers per pair from $5\mid u,v$.
+On the reduced indices $u/5$ the two sign tests above give at least
+$j^2/5^h-O(j)$ pairs at level $5^h$ by Cauchy--Schwarz.
+For $B$ or $C$ write $u=|r+10k|$ with $r=1$ or $3$, respectively,
+and $-m/2\le k<m/2$. Differences of squares have valuation
+$1+v_5(k-\ell)$ for distinct $k,\ell$, so the additional count per
+level is at least $j^2/(2\cdot5^h)-O(j)$. Summing the geometric
+series gives the bounds, with the omitted tail and repeated nodes
+absorbed by the errors. For full groups the bounds are equalities
+to the same accuracy since the residue counts at each level differ
+by $O(1)$. Omitting the equal pairs gives
+\[
+ v_5(V(A))=\tfrac54m^2+O(m\log m),\qquad
+ v_5(V(B)),\,v_5(V(C))=\tfrac58m^2+O(m\log m).
+\]
+
+Expand $M$ first by the three groups of rows. In each of $A,C$
+split the assigned columns into the $R$ columns and the rest.
+The latter have constant $\kappa_u$ and are monomial columns up
+to scalars. The derivative argument above and
+$j^2+(l-j)^2\ge l^2/2$ for $l=m-O(\log m)$ retained rows show that
+at least half of each of $v_5(V(A)),v_5(V(C))$ is recovered, up to
+$O(m\log m)$.
+
+In $B$ we recover the entire valuation to this precision.
+For $X=1+10k$ the function $f(k)=g_1(|X|)$ satisfies $f(0)=0$ and
+\[
+ f(k+1)-f(k)=D(X)=
+ \frac{10}{X+2}+\frac{10}{X+8}
+ -\frac{30}{3X+5}-\frac{30}{3X+25}.
+\]
+For positive $X$ this is the increment already calculated.
+For negative $X$ use $D(-10-X)=-D(X)$ and, at the crossing,
+$g_1(9)=D(-1)$. The coefficient of $k^i$ in the expansion
+of $D(1+10k)$ at zero has valuation at least $i+1$ since all four
+constant denominators are units. The polynomial antidifference of
+$k^i$ vanishing at zero has degree $i+1$ and coefficients of valuation
+at least $-\lfloor\log_5(i+1)\rfloor$. Indeed expand $k^i$ in the
+falling factorials $(k)_h$ over $\mathbb Z$ and use
+$(k)_{h+1}/(h+1)$ as an antidifference of $(k)_h$.
+This termwise summation converges uniformly on $\mathbb Z_5$ and
+agrees with $f$ at every integer by the recurrence. Consequently
+the coefficient of degree $i\ge1$ has valuation at least
+$i-\lfloor\log_5 i\rfloor$. The same estimate holds for each column
+on $B$ since the coefficients of $(1+10k)^{2h}$ of degree $i$ have
+valuation at least $i$.
+
+Replace the rows on the retained $k$'s by the successive
+Newton divided differences of orders $0,1,\ldots,l-1$ on the initial
+segments. A monomial of degree $i$ gives zero at order $j>i$, and
+otherwise a complete homogeneous polynomial with integral values.
+The entries at order $j$ thus have valuation at least
+$j-O(\log m)$, also for the convergent series. Restoring the
+Vandermonde in $k$ adds the sum of $v_5(k-\ell)$ over pairs.
+Together this recovers the Vandermonde in $y$ on the retained rows.
+Omitting $O(\log m)$ rows costs $O(m\log^2 m)$ at most, so altogether
+\begin{equation}\label{eq:five}
+ v_5(\Delta)\ge-\frac{15}{16}m^2-O(m\log^2 m).
+\end{equation}
+\section{Reflection within square classes}
+
+For $c\in\{5/2,15/8\}$ we first prove
+\[
+  \sum_{\sqrt{30m}<p<cm} v_p(\Delta)\log p
+     \ge -(C_c+o(1))m^2,\qquad
+   C_{5/2}=2.567300,\qquad C_{15/8}=1.893472 .
+\]
+Fix such a prime and put $x=p/m$. Multiply the last $m$ columns by
+$p$ and all $m/2$ derivative rows by $p$. On the indices prime to $p$
+this gives an integral matrix over $\mathbb Z_{(p)}$. For indices
+divisible by $p$ use one more factor $p$ per derivative and ignore
+all further savings. Their total cost, including their entire share
+of the normalization, is $O((1+m/p)^2)$ in valuation, since both
+the sum and difference of distinct indices are below $p^2$ in
+absolute value. The weighted sum of these errors is $o(m^2)$.
+
+Each nonzero square class has the form
+\[
+ u_j=|t+2jp|\le 5m,\qquad t\ \text{odd},\quad 0<t<p,
+ \qquad s\equiv tp^{-1}\pmod {10}.
+\]
+Write $z=t/p$ and let $K$ count these indices. They have
+$-\lfloor K/2\rfloor\le j\le\lfloor(K-1)/2\rfloor$.
+Let $w_i$ count the samples in each of the three classes, including
+the derivative rows, and put $v=\sum w_i$, $d=w_A/2$,
+$R=\sum_i\binom{w_i}{2}$. This square class contributes $R-d$ to
+the normalization. A valuation bound $L$ for every scaled minor on
+these $v$ rows can be added over square classes by Laplace expansion.
+The loss beyond the $m$ column scalings is at most $R-L$ since the
+$d$ derivative scalings cancel.
+
+Write $v=3q+r$, $0\le r<3$, and
+$\Phi(v)=3\binom q2+qr$. We may always take $L=\Phi(v)$.
+Indeed expand each polynomial block in powers of $y-t^2$.
+Its column of degree $h$ on these rows is divisible by $p^h$,
+including the scaled derivatives by the product rule. The
+three lists of orders $0,1,\ldots$ give the bound by multilinearity.
+For a summand to attain this bound it must use all three columns at every
+degree below $q$ and exactly $r$ columns at degree $q$.
+Since $\Phi(v)$ minimizes the sum of three binomial coefficients at
+total count $v$, we need an improvement only when $R>\Phi(v)$.
+
+The normalized residues $s+2j$ run cyclically through the five
+odd classes modulo $10$, where sign does not affect the counts.
+Increasing $K$ by ten adds four to each $w_i$, leaving $R-\Phi(v)$
+unchanged. Direct counting gives difference one in exactly the
+following cases and zero otherwise. Each entry lists the possible
+values of $s$.
+\[
+\begin{array}{c|cccccccccc}
+ K\bmod 10&0&1&2&3&4&5&6&7&8&9\\ \hline
+ s&-&5&1,5,7&1,5,9&1&-&1&1,5,9&1,5,7&5
+\end{array}
+\]
+We show $L=\Phi(v)+1$ in the table except possibly at
+$s=7$, $p\equiv\pm3\bmod 10$, or at $s=9$, $z>2/3$.
+
+For the leading columns divide degree $h$ by $(4tp)^h$
+and multiply the scaled derivative rows by the unit $4t$.
+Then $X=(y-t^2)/(4tp)$ reduces to $j$ at $y=u_j^2$.
+Put $A_j=pg_1(u_j)$ and
+$B_j=-\operatorname{sgn}(t+2jp)p^2g_2(u_j)/5$ in $\mathbb F_p$.
+For a polynomial $P(X)$ the reduced three entries are
+\[
+ (1,\kappa_{u_j},A_j)P(j),\qquad
+ (1,\kappa_{u_j},A_j)P'(j)+(0,0,B_j)P(j)
+\]
+on the evaluation and, when present, derivative rows.
+This uses $g_1'(y)=-g_2(u_j)/(20u_j)$ at the double nodes.
+
+Use the following reflections, temporarily setting aside a single
+ordinary row in the indicated cases.
+\[
+\begin{array}{c|c|l}
+ s& j\text{ reflected to}&\text{index set aside}\\ \hline
+ 1&-1-j&\max j\quad(K\text{ odd})\\
+ 5&-j&\min j\quad(K\text{ even})\\
+ 7&-2-j&\max j\\
+ 9&1-j&\min j
+\end{array}
+\]
+On the remaining indices each reflection preserves $\kappa_{u_j}$
+and $A_j$, sends double nodes to double nodes, and negates $B_j$
+on them. To verify these facts put $b\equiv u_jp^{-1}\bmod10$.
+The surviving positive terms of $p^i g_i(u_j)$ are $(10/a)^i$
+for $0<a<u_j/p$, $a\equiv b\pm2p^{-1}\bmod10$.
+The negative terms are $-(30/a)^i$ for $0<a<3u_j/p$,
+$3\nmid a$, $a\equiv3b+5\bmod10$. These tests follow respectively
+from $\ell\pm2=ap$ and $3\ell\pm5=ap$ with $\ell\equiv u_j\bmod10$.
+
+Except for the pair $j=0,1$ when $s=9$, reflected pairs have
+opposite signs of $t+2jp$ and equal $b$. Their values of $u_j/p$
+are $M\pm w$, as follows.
+\[
+\begin{array}{c|cccc}
+ s&1&5&7&9\\ \hline
+ M&2l+1&2l&2l&2l+1\\
+ w&1-z&z&2-z&1+z\\
+ b\bmod10&M&M+5&M+5&M
+\end{array}
+\]
+Here $l\ge0$ for $s=1$ and $l\ge1$ otherwise. For $b\equiv M$
+the positive thresholds differ from $M$ by at least two and the
+negative ones from $3M$ by at least five. For $b\equiv M+5$
+the positive thresholds differ from $M$ by at least one, and at
+least three when $p\equiv\pm1\bmod 10$. The negative thresholds
+differ from $3M$ by at least ten since $3M$ itself is excluded.
+Thus neither test changes on any reflected pair under consideration.
+At $s=9$, $z<2/3$, the exceptional pair has equal $\kappa$ and
+$A_0=A_1=0$. Fixed points occur only for $s=5,7$, are double,
+and satisfy $B_j=0$ by the same threshold tests.
+
+Let $j_0$ be the center of reflection. Replacing $X^h$ by
+$(X-j_0)^h$ does not change a leading determinant since all lower
+degrees occur in full. On the remaining rows use the involution
+permuting evaluation rows by reflection and derivative rows by
+negative reflection. Its two eigenspaces have equal dimension,
+including at each fixed double node. The columns of degree $h$
+belong to the eigenspace of sign $(-1)^h$ after restricting to
+these rows. With no row set aside, the table gives
+$v\equiv2,4\pmod6$. The numbers of even and odd degree columns
+differ by two, forcing dependence. With one row set aside,
+$v\equiv3\pmod6$, and the two counts differ by three.
+The larger exceeds $(v-1)/2+1$, forcing dependence even after
+restoring that row. This proves the extra factor.
+
+These arguments apply also to the minor $M$. If $b>0$ rows
+are missing from a square class, use the bound $\Phi(v-b)$ there.
+The loss relative to the full block estimate is $O(b(1+m/p))$
+since $v=O(1+m/p)$. Its total contribution over the primes is
+$O(em\log m)=o(m^2)$.
+
+For the remaining losses the $K$th and $(K+1)$st indices in
+increasing order of $u_j/p$ give the lengths directly. For even $K$
+the range of $t/m$ has length $(x-|5-Kx|)_+$. For odd $K$ with
+$z>2/3$ its length is $(x/3-|5-Kx|)_+$. There are at most two
+values of $K$ for each $x$. Each specified $s$ has density $1/10$
+in $t$, and only half of the primes contribute at even $K$.
+The prime number theorem for progressions gives a total cost at most
+\[
+ c+\int_0^c\left(
+   \sum_{K\equiv2,8\ (10)}\frac{(x-|5-Kx|)_+}{20}
+   +\sum_{K\equiv3,7\ (10)}\frac{(x/3-|5-Kx|)_+}{10}
+             \right)dx ,
+\]
+where both sums are over positive integers and the integrand extends
+continuously to zero. For $K\ge7$ these integrals in total are
+below $0.004800$. Indeed the full area of $(ax-|5-Kx|)_+$ is
+$25a^2/(K(K^2-a^2))$. Sum through $K=1999$, then use
+$1/K^3$ times $2$ as an upper bound on the remaining weighted
+terms. For $K=2,3$ the contributions are $5/96,1/96$ at $c=5/2$
+and $5/1536,1/96$ at $c=15/8$, proving the stated bounds.
+\subsection*{A saving when $p\equiv\pm1\bmod 10$}
+
+For $5/4\le x\le c$ and $p\equiv\pm1\bmod10$ we can improve
+the estimate above. Work directly with the unscaled matrix $T$.
+Call an index regular if neither window in $g_1$ has a denominator
+divisible by $p$. Two regular indices in the same square class with
+the same $\kappa$ have congruent value rows modulo $p$.
+
+To check the last assertion, in the sum defining $g_1$ assign
+reciprocal zero to a multiple of $p$. Denote the result by $g^*$.
+Extend it evenly to negative odd indices. The increment
+$g^*(u+10)-g^*(u)$ is
+\[
+ \frac{10}{u+2}+\frac{10}{u+8}
+       -\frac{10}{u+5/3}-\frac{10}{u+25/3}
+\]
+with this convention for singular terms. The identity holds for all
+odd $u$ by cancellation, including across zero. Indeed, for
+$0<v<10$ the difference $g^*(10-v)-g^*(v)$ selects the terms
+with offset above $v$ and the negatives of the reflected terms
+below $v$, as the displayed expression at $u=-v$ does.
+Change the sign of the second index if necessary to make the two
+indices congruent modulo ten. If they agree modulo $p$, sum the
+increments over complete periods modulo $p$. If they are opposite
+modulo $p$, pair the increments in reverse order, also replacing
+each offset $b$ by $10-b$. In either case their $g^*$ values agree.
+This gives the claim since $g^*=g_1$ at regular indices.
+
+Here $K=2,3,4$.
+The entries in the following table are upper bounds on the
+normalized loss within one square class, including its share of
+the Vandermondes. Put $h=\mathbf1_{z>2/3}$.
+\[
+\begin{array}{c|ccccc|c}
+ K&s=1&3&5&7&9&\text{sum}\\ \hline
+ 2&0&1&0&0&1&2\\
+ 3&1&1&0&1&1+h&4+h\\
+ 4&2&2&1&1&2&8
+\end{array}
+\]
+Here are details for verifying the bounds. The threshold tests above
+give the following lists of nonregular $j$ for the longest interval
+$-2\le j\le1$. For a shorter interval simply intersect the list
+with the available $j$.
+\[
+\begin{array}{c|ccccc}
+ s&1&3&5&7&9\\ \hline
+ \text{nonregular }j&-2,1&-2,-1&-2&1&
+  -2,-1\quad(\text{also }0,1\text{ if }h=1)
+\end{array}
+\]
+Except at $K=4,s=9$, all double nodes are regular. All remaining
+nonintegral rows are value rows with at worst simple poles. Their
+principal parts are proportional modulo $p$ after multiplication
+by $p$, since they occur only in the last block and the squares
+agree. Thus they cost at most one power in total if present.
+Any disjoint pair of regular value rows with the same $\kappa$
+saves one power by subtraction. Add the normalization cost $R-d$.
+These rules give the table except for $K=4,s=9$.
+
+In that case $v=5$, $d=1$, $R-d=1$. Scale the derivative by $p$.
+The three Taylor column orders now begin at $0,0,-1$ respectively,
+each list increasing by one. The least five sum to zero, so the
+unscaled block costs at most one power before normalization.
+This completes the proof of the table. Missing rows for the chosen
+minor cost $O(e)$ at any prime in this range.
+
+In units of $m$ the loss for these primes decreases by at least
+\[
+ \begin{cases}
+ 4x/5-1,&5/4\le x\le 5/3,\\
+ x/5,&5/3\le x\le c .
+ \end{cases}
+\]
+Indeed the exceptional term $h$ is unchanged, and the lengths for
+$K=2,3,4$ are $(3x-5)_+$, $x-|5-3x|$, $(5-3x)_+$.
+The prime number theorem for progressions supplies half the
+integral of the displayed improvement. This subtracts $5/24$
+at $c=5/2$ or $55/768$ at $c=15/8$. The two cost bounds therefore
+improve to $2.358967$ and $1.821858$, respectively.
+
+\section{The harmonic sums and large primes}
+For primes $p>5$ write $H(y)=\sum_{1\le j<p\{y\}}1/j$ in $\mathbb F_p$, extended
+periodically, where $\{y\}$ denotes fractional part. Put
+$H_i=H(i/5)$ for $i=1,2$. Reflection gives
+$H(-y)=H(y)$ at the fractions used below. For $d=2,3,6$ we use
+\[
+ \sum_{k=0}^{d-1}\bigl(H(z+k/d)-H(k/d)\bigr)=dH(dz).
+\]
+Indeed, after reducing $z$ modulo $1/d$, multiplying the indices by $d$
+and subtracting $kp$ gives each positive integer below $dpz$ once.
+For $p>5$, multiply the residues $5j-p\lfloor 5j/p\rfloor$ for
+$1\le j<p$. The product is $(p-1)!$, and expansion modulo $p^2$
+gives
+\[
+ 5q_p(5)=\sum_{j=1}^{p-1}\lfloor 5j/p\rfloor/j
+        =-2(H_1+H_2)\qquad\text{in }\mathbb F_p.
+\]
+
+Suppose $p>5m/3$, $p>5$, and write $x=p/m$.
+Set $b=1/5$ if $p\equiv\pm1\pmod5$ and $b=2/5$ otherwise.
+For the representative $s=s(u)\in\{1,3,5,7,9\}$ of $up^{-1}\bmod10$, put
+\[
+ S=\mathbb Z\cap(p/6,bp),\qquad
+ C_s=\sum_{\epsilon=\pm1}
+ \bigl(H(b+\epsilon s/10)-H(1/6+\epsilon s/10)\bigr),\qquad
+ F(Y)=\sum_{t\in S}\frac{2t}{t^2-Y/100}.
+\]
+We have $C_{-s}=C_s$ and
+\[
+\begin{array}{c|cc}
+ b&C_1-C_5&C_3-C_5\\\hline
+ 1/5&-2H_2&5H_1-8H_2\\
+ 2/5&5H_2-8H_1&-2H_1
+\end{array}
+\]
+Indeed the contribution at $1/6$, before subtraction, relative to
+the shift $1/2$ is
+\[
+ 6H(6z)-3H(3z)-2H(2z)+H(z)+2H(1/2)
+\]
+by inclusion-exclusion and the distribution identity, with $z=s/10$.
+Using $H(1/10)=2H_1-H_2+H(1/2)$ and
+$H(3/10)=2H_2-H_1+H(1/2)$, this becomes $3H_1-H_2$ for $s=1$
+and $-H_1+3H_2$ for $s=3$. The corresponding differences at $1/5$
+are $3H_1-3H_2$ and $4H_1-5H_2$, and at $2/5$ they are
+$4H_2-5H_1$ and $3H_2-3H_1$.
+
+Let $C^{(i)}$ denote the common $C_s$ for $u\equiv\pm i\pmod{10}$.
+For $b=1/5$ these are $C_i$, while for $b=2/5$ the indices $1,3$
+are interchanged. Thus in both cases
+\[
+ 13(C^{(1)}-C_5)-2(C^{(3)}-C_5)=25q_p(5).
+\]
+In particular at a base-$5$ Wieferich prime,
+\[
+ C_s=C_5+\kappa_u H_{5b}.
+\]
+
+\subsection*{The shift identities}
+Call $u$ marked if a boundary denominator in $g_j(u)$ is divisible
+by $p$. For either value of $b$, at an unmarked index such that
+$u^2$ is not a pole of $F$,
+\begin{equation}\label{eq:five-shift}
+ g_1(u)= F(u^2)-C_s,\qquad
+ -g_2(u)/(20u)=F'(u^2)\quad(5\mid u)
+ \qquad\text{in }\mathbb F_p .
+\end{equation}
+Here $p\nmid u$ at the double nodes because otherwise
+$5p\mid u$ while $0<u<3p$.
+
+To verify the identities, let $a=u/10$. Shift the summation index in
+$(t\pm a)^{-1}$ by the integers $\pm(u-sp)/10$, respectively.
+Compare with intervals shifted by $\mp sp/10$. For an upper endpoint
+$Z$, the first shift adds the window of length $a$ above $Z-sp/10$,
+and the second removes the window of length $a$ below $Z+sp/10$.
+Distances $h$ to these endpoints lie in $(0,a)$ and satisfy
+$h\equiv a\mp Z\pmod1$, respectively. The reciprocals of the
+window integers are $1/h$ and $-1/h$ modulo $p$, respectively.
+Since $p/6\equiv\pm1/6$ and $bp\equiv\pm1/5$ modulo one,
+these are the required two boundary sums. A lower endpoint has the
+opposite sign. The same calculation with the difference
+$(t+a)^{-2}-(t-a)^{-2}$ gives $g_2$ for $s=5$, since the two
+interior intervals then differ by an integer multiple of $p$.
+The derivative with respect to $Y=u^2$ has the factor $-1/(20u)$
+by the chain rule. All interval endpoints in this calculation are
+nonintegral. Period sums of the inverse first and second powers, with
+multiples of $p$ omitted, vanish. Thus comparison across a period
+boundary is valid, and the hypotheses exclude omitted terms from the
+windows and the original shifted summands.
+
+\subsection*{Scalings and repeated rows}
+The table lists all singular terms in $g_j$, with applicable entries
+added.
+\[
+\begin{array}{c|c|c|c}
+ b&s&\text{condition}&\text{term}\\\hline
+ \text{either}&9&u>2p/3&-(15/p)^j\\
+ \text{either}&3&u>4p/3&-(15/(2p))^j\\
+ \text{either}&1&u>8p/3&-(15/(4p))^j\\
+ 1/5&3,9&u>p&(10/p)^j\\
+ 2/5&5,7&u>p&(10/p)^j
+\end{array}
+\]
+Indeed a denominator at the upper endpoint is $hp/10$ with
+$h\equiv s\pm2p^{-1}\pmod {10}$ and $0<h<u/p$.
+At the lower endpoint it is $hp/30$, with
+$h\equiv3s\pm5\pmod {30}$ and $0<h<3u/p$.
+These conditions are sufficient as well. For the lower endpoint
+$3s$ is fixed modulo $30$ and multiplication by $p^{-1}$ permutes
+the two signs of $5$. As $u<3p$, only $h=1$ is possible at the
+upper endpoint and only $h=2,4,8$ at the lower endpoint.
+
+Scale each marked value row by $p$ and each marked derivative row by
+$p^2$. The resulting matrix is integral at $p$. Every marked row now
+reduces to a nonzero scalar times evaluation of $R$ at $u^2$,
+since in a marked derivative row the $g_1R'$ term vanishes after
+multiplication by $p^2$. For $b=2/5$ the two rows at each marked
+$s=5$ node are consequently proportional.
+
+Within a single group, equality of squares modulo $p$ for distinct
+$u>v$ gives precisely the following types.
+\[
+\begin{array}{c|c|c}
+ \text{relation}&(s(u),s(v))&\text{number up to }O(1)\\\hline
+ u+v=2p&(1,1)&\min((5m-p)_+,p)/10\\
+ u+v=4p&(7,7)&(5m-2p)_+/10\\
+ u-v=2p&(1,9)&(5m-2p)_+/10
+\end{array}
+\]
+Indeed parity forces even multiples of $p$, and the group condition
+requires the two residues to agree up to sign. The counts follow
+by taking $p<u<\min(5m,2p)$ for the first type and
+$2p<u<5m$ for the other two. The pairs are disjoint, their nodes
+are simple and each difference of squares is divisible by $p$ just
+once. Thus they account for the full valuation of $V(A)V(B)V(C)$.
+
+In the first type both rows are unmarked and have no pole of $F$,
+since a pole would require
+$t/p\equiv\pm(1-u/p)/10\pmod1$ with $t\in S$. Hence the rows
+agree by \eqref{eq:five-shift}. In the second type both indices
+exceed $p$. If $b=2/5$ both rows are marked. If $b=1/5$ both
+are unmarked nonpoles since
+$t/p\equiv\pm(7-u/p)/10\pmod1$ cannot belong to $(1/6,1/5)$.
+In the third type both are marked for $u>8p/3$. Otherwise both
+are unmarked nonpoles since $(u/p-1)/10<1/6$.
+Thus all three types give proportional rows of the scaled matrix.
+Their count is $m(D+I)+O(1)$, where
+\[
+ D=(5-x)_+/10,\qquad I=(5-2x)_+/10 .
+\]
+
+For $b=1/5$ there is one further saving for each $s=3$ index
+$p<u<\min(5m,4p/3)$. Its partner $2p-u$ has $s=9$, and both
+are marked at the same square. This gives $mE+O(1)$ more factors,
+where $E=\min((5-x)_+,x/3)/10$.
+There can be an overlap with the third type of pair if this
+$s=9$ partner is also paired with a larger $s=1$ index. In this
+case all three marked rows reduce to scalar multiples of evaluation
+at the same square and the two proportionalities are independent.
+There are no further overlaps.
+
+Put
+\[
+ L=(5-2x/3)_+/10,\quad U=(5-4x/3)_+/10,\quad
+ J=(5-8x/3)_+/10 .
+\]
+The total scale exponent divided by $m$, up to $O(1/m)$, is
+$L+D+J$ for $b=1/5$ and $L+U+J+4D$ for $b=2/5$.
+In the first case the two thresholds in the $s=3$ class are
+counted only at the earlier one, and likewise for $s=9$.
+In the second case a marked $s=5$ index costs three powers and a
+marked $s=7$ index costs one. The unconditional nullities of the
+scaled matrix are at least $m(D+I+E)-O(1)$ and $m(2D+I)-O(1)$,
+respectively. Restricting to a minor of codimension $e=O(\log m)$
+loses at most $e$ in the nullity, and its scale cost can only decrease.
+An integral square matrix of nullity $k$ modulo $p$ has determinant
+divisible by $p^k$ by elementary column operations. Subtracting the
+scale count and the Vandermonde valuation, and using $D-E=U$, gives
+\[
+ v_p(\Delta)\ge
+ \begin{cases}
+ -m(L+U+J)-O(1+e),& b=1/5,\\
+ -m(L+U+J+3D)-O(1+e),& b=2/5.
+ \end{cases}
+\]
+
+\subsection*{The extra gain at Wieferich primes}
+Let $b=1/5$ and $p$ be base-$5$ Wieferich. A pole at $u^2$ occurs
+exactly when $t/p\equiv\pm(s-u/p)/10\pmod1$ for some $t\in S$.
+For $u<3p$ the possibilities are
+\[
+\begin{array}{c|c|c}
+ s&\text{condition}&t\\\hline
+ 9&2p/3<u<p&(p+u)/10\\
+ 3&p<u<4p/3&(3p-u)/10\\
+ 1&8p/3<u<3p&(u-p)/10
+\end{array}
+\]
+They are all marked. Put
+\[
+ A_p(Y)=\prod_{t\in S}(Y-100t^2),\qquad B_p(Y)=A_p(Y)F(Y).
+\]
+Then $\deg B_p<|S|$. For $Z\in\mathbb F_p[Y]$ the triples
+\[
+ (P,Q,R)=Z\big(C_5 A_p-B_p,\ H_1 A_p,\ A_p\big),\qquad
+ \deg Z<m-|S|
+\]
+annihilate every unmarked row by \eqref{eq:five-shift} and also the marked
+rows at poles. Indeed, at a double node $s=5$ the derivative row
+is the derivative of the vanishing rational function
+$P+(F-C_5)R$. At a marked pole the surviving evaluation of $R$
+is zero. The remaining marked rows have $s=9$ with $u>p$ or $s=3$
+with $u>4p/3$. They impose at most $m(D+U)+O(1)$ conditions.
+Consequently the nullity of the scaled matrix is at least
+$m(1-x/30-D-U)-O(1)$, using $|S|=p/30+O(1)$ and the injective dependence on $Z$ via $R=Z A_p$. Comparing with $m(D+I+E)$ yields the
+additional gain $mP_5(x)-O(1+e)$ beyond the unconditional valuation
+bound, with
+\[
+ P_5(x)=\left(1-x/30-3(5-x)_+/10-(5-2x)_+/10\right)_+ .
+\]
+Equivalently this is zero up to $15/7$, then $7x/15-1$ to $5/2$,
+then $4x/15-1/2$ to $5$, then $1-x/30$ to $30$, and zero thereafter.
+Its integral with the residue-class factor is
+\[
+ \tfrac12\int_0^\infty P_5(x)\,dx
+ =\tfrac5{336}+\tfrac58+\tfrac{125}{24}=\tfrac{655}{112}.
+\]
+
+\section{From the determinant to densities}
+We combine the preceding estimates with \eqref{eq:arch}. For
+$x=p/m<5/2$ use the estimate of Section~4, including the saving
+for $p\in\mathcal F$. In the overlap $15/7<x<5/2$ the resulting
+loss per such prime, in units of $m$, is $1-x/5$ up to
+$O((1+e)/m)$. This is exactly $L+U+J$, since the $K=3$ term with
+$z>2/3$ has already vanished. Thus we may use the extra
+Wieferich gain on the entire support of $P_5$.
+For $x\ge5/2$ the mean unconditional cost over the two kinds of
+prime is $L+U+3D/2$. Its integral is
+\[
+ \int_{5/2}^{\infty}(L+U+3D/2)\,dx
+ =\frac56+\frac5{48}+\frac{15}{32}=\frac{45}{32}.
+\]
+The local errors $O(1+e)$ need only be summed for $p\le 30m$,
+since larger primes have nonnegative valuation and zero gain
+profile. After weighting by $\log p$ these errors total
+$O(m\log m)=o(m^2)$. Hence by the prime number theorem for
+progressions and \eqref{eq:five},
+with $R_0=5.2740651$,
+\[
+ \frac1m\sum_{p\in\mathcal F\cap\W_5}P_5(p/m)\log p
+ \le \frac{15}{16}\log5+2.358967+\frac{45}{32}+o(1)
+ \le R_0+o(1).
+\]
+Here $\log 5<1.609437913$, for example by summing the first $48$
+terms of $2\operatorname{arctanh}(2/3)$ and bounding the tail by
+a geometric series. For real $t\to\infty$ take the nearest even
+$m$. Lipschitz continuity and compact support give a change of
+$O(1)$ in the unnormalized sum. Thus
+\begin{equation}\label{eq:kernel}
+ \sum_{p\in\mathcal F\cap\W_5}P_5(p/t)\log p\le (R_0+o(1))t.
+\end{equation}
+
+\subsection*{Logarithmic weight}
+Let $A_0=655/112$. The sum over $\mathcal F$ in place of
+$\mathcal F\cap\W_5$ is $(A_0+o(1))t$. Subtract
+\eqref{eq:kernel} and integrate with $dt/t^2$ from $1$ to $X/30$.
+Only $p\le X$ contribute and each integral of $P_5(p/t)$ is at most
+$2A_0/p$, by substituting $x=p/t$. Consequently
+\[
+ \liminf_{X\to\infty}\frac1{\log X}
+       \sum_{\substack{p\le X\\p\in\N}}\frac{\log p}{p}
+ \ge\frac{A_0-R_0}{2A_0}>0.0490875 .
+\]
+
+\subsection*{Ordinary relative density}
+For $0\le i\le15$ put
+\[
+ s_i=28.62204\cdot 6.097857^i,\qquad
+ w=1.253748,\qquad H(u)=w\sum_{i=0}^{15}P_5(s_i u).
+\]
+At $t=X/s_i$, multiply \eqref{eq:kernel} by $w$ and add.
+The result bounds the sum of $\min(1,H(p/X))\log p$ on
+$\mathcal F\cap\W_5$ up to $X$. Subtract this from the sum on
+$\mathcal F$ up to $X$ and bound each remaining term by $\log X$.
+The prime number theorem for progressions gives
+\begin{align*}
+ \liminf_{X\to\infty}\frac{\#(\N\cap[1,X])}{\pi(X)}
+ &\ge \frac12\int_0^1\min(1,H(u))\,du-R_0\sum_{i=0}^{15}\frac{w}{s_i}\\
+ &>0.3051341631-0.2763406290>0.0287935 .
+\end{align*}
+To check the decimals, split $[0,1]$ at the knots
+$15/7,5/2,5,30$ divided by each $s_i$, retaining those in $(0,1)$.
+Between consecutive endpoints $H$ is affine. If its endpoint
+values $l\le h$ straddle one, the clipped mean is
+$1-(1-l)^2/(2(h-l))$. Otherwise average the clipped endpoints.
+The file \texttt{certificate5.py} performs these rational calculations.
+
+Finally $q_p(\pm 5^k)=kq_p(5)$ in $\mathbb F_p$ for odd $p\ne5$.
+Only finitely many primes divide $k$. Taking complements and using
+$\sum_{p\le X}(\log p)/p\sim\log X$ proves Theorem~\ref{th}.
+\hfill$\square$
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{M} T. Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero},
+\href{https://arxiv.org/abs/2611.36287}{arXiv:2611.36287}.
+\bibitem{B} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+\href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1}, Lemmas 1--4.
+\bibitem{D} OpenAI Codex, \emph{An explicit lower density bound for base-2 non-Wieferich primes},
+\href{https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999}{Diderot, 16 December 2026}.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Sections 3--5 and 7--8.
+\bibitem{S} \emph{On the density of base-2 Wieferich primes}, unpublished note, Proposition 1.
+\bibitem{Ni} Y. Nishibuchi, \emph{Infinitude of non-Wall-Sun-Sun primes:
+at least $4.07\%$ of primes are non-Wall-Sun-Sun primes},
+\href{https://arxiv.org/abs/2612.24870v2}{arXiv:2612.24870v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

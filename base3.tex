@@ -1,0 +1,857 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={A positive lower density for base-3 non-Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Base-3 non-Wieferich primes}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries A positive lower density for base-3\\[4pt] non-Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We adapt Bachmann's determinant to the Fermat quotient of $3$. The
+row and column sets share the multiples of three and have different
+remaining residue classes. Unequal cutoffs yield a large contribution
+at two. Reflection and simultaneous row and column operations give
+additional local divisibility at odd primes. A Fourier calculation
+provides a nonzero minor of codimension $O(\log n)$.
+\end{abstract}
+Let $\W$ be the primes $p>3$ for which $p^2\mid 3^{p-1}-1$, and $\N$
+the remaining primes $p>3$. Write $W_3(X)=\#(\W\cap[1,X])$.
+\begin{theorem}\label{th}
+We have
+\[
+ \limsup_{X\to\infty}\frac{W_3(X)}{\pi(X)}<0.9346509,\qquad
+ \limsup_{X\to\infty}\frac1{\log X}\sum_{\substack{p\le X\\p\in\W}}
+ \frac{\log p}p <0.89682462 .
+\]
+Both bounds hold for each fixed base $\pm3^k$ with $k\ge1$.
+\end{theorem}
+We use ideas from Matsusaka and Bachmann \cite{M,B}, the density
+argument in \cite{S}, and the pole scalings, reflection and numerical
+combinations in \cite{D,O}. The theorem leaves relative density zero
+open. The density calculations can be verified with rational arithmetic
+using \texttt{certificate3.py}.
+
+\section{The interval and the matrix}
+For $0<x<1$ let $H(x)=\sum_{1\le j<px}1/j$ in $\Fp$. Set
+\[
+ I_p=(p/2,3p/4),\qquad S_p=3\Z\cap I_p,\qquad
+ B_r=\sum_{\substack{j\in\Z\cap I_p\\ j\equiv r\pmod3}}1/j.
+\]
+Then, writing $q_p(3)=(3^{p-1}-1)/p$, we have in $\Fp$
+\begin{equation}\label{fermat}
+ 2B_0-B_1-B_2
+ =H(1/4)-H(1/6)-H(3/4)+H(1/2)
+ =-H(1/3)=\tfrac32q_p(3).
+\end{equation}
+Indeed $H(x)=H(1-x)$ by reflection at the fractions used here.
+Splitting $H(1/3)$ by parity and reflecting the odd terms gives
+$2H(1/3)=H(1/6)+H(1/3)-H(1/2)$. For the last equality, multiply
+$3j-p\lfloor 3j/p\rfloor$ for $1\le j<p$. These are the residues
+$1,\ldots,p-1$ in some order. Expanding the product modulo $p^2$ gives
+$3q_p(3)=\sum_{j=1}^{p-1}\lfloor 3j/p\rfloor/j=-2H(1/3)$ modulo $p$.
+
+
+\medskip
+Take $n$ a multiple of $10$. Set $\alpha=9/5$, $\beta=6/5$,
+$A=\alpha n$, $B=\beta n$, $M=3n/2$. With $U_r(L)=\{1\le u\le L:
+u\equiv r\bmod3\}$ take
+\[
+ R=U_0(A)\cup U_1(B),\qquad C=U_0(A)\cup U_2(B).
+\]
+Each has size $n$. For $j=1,2$ put
+\[
+ F_j(u,\xi)=
+ \sum_{\sigma=\pm1}\ \sum_{\substack{\ell\in\Z,\ \ell\equiv u\pmod3\\
+                  0<\ell+\sigma\xi<u}}(\ell+\sigma\xi)^{-j},
+ \qquad g_j(u)=F_j(u,3/4)-F_j(u,1/2).
+\]
+Define the rational matrix $K=(K_{ab})_{a\in R,b\in C}$ by
+\begin{equation}\label{matrix}
+ K_{ab}=\begin{cases}
+ c_{ab}(g_1(a)-g_1(b)),&a\ne b,\qquad c_{ab}=\dfrac{2a}{b^2-a^2},\\[3pt]
+ g_2(a),&a=b .
+ \end{cases}
+\end{equation}
+Only multiples of three occur on the diagonal in the sense $a=b$.
+Since $c_{ab}=1/(b-a)-1/(b+a)$ and the boundary sums are $O(\log(2n))$,
+every nonzero minor $\Delta$ satisfies $\log|\Delta|\le O(n\log n)$.
+
+\section{A minor of large order}
+\begin{lemma}
+The nullity of $K$ over $\mathbb R$ is $O(\log n)$.
+\end{lemma}
+\begin{proof}
+For $u\equiv r\pmod3$ write $c_r=\lim g_1(u)$, and put
+$d=\lim_{3\mid u}g_2(u)$. Indeed the increment of $g_j$ from $u$ to
+$u+3$ is
+\[
+ (u+3/4)^{-j}+(u+9/4)^{-j}-(u+1/2)^{-j}-(u+5/2)^{-j}.
+\]
+It is negative by strict convexity and $O(u^{-j-1})$. For $j=1$ its
+absolute value is bounded by
+$((u+1/2)^{-2}-(u+5/2)^{-2})/4$ by integration. Summing over the
+progression gives a tail at most $1/(4(u+1/2)^2)$.
+The initial values $g_1(1)=2$, $g_1(2)=2/15$, $g_1(3)=-28/45$
+and $g_2(3)<-2$ imply $c_1>c_2>0>c_0$ and $d<0$.
+
+Use pairs $(3i+1,3i+3)$ on the row side and $(3i+2,3i+3)$ on the
+column side, $0\le i<B/3$, followed by the remaining common indices.
+Compare $K$ with the direct sum of $dI$ on the remaining indices
+and the block matrix $(L_{j-i})_{0\le i,j<B/3}$, where
+\[
+ L_k=\begin{pmatrix}
+ (c_1-c_2)/(3k+1)&(c_1-c_0)/(3k+2)\\
+ (c_0-c_2)/(3k-1)&d\,\mathbf1_{k=0}
+ \end{pmatrix}.
+\]
+The sum of squares of the entry errors is $O(\log n)$. The
+$1/(a+b)$ terms contribute $O(\log n)$ by summing on $a+b$.
+Replacing the boundary values by their limits costs $O(1)$ since
+$\sum_{b\ne a}(b-a)^{-2}=O(1)$ and the tails are $O(1/u)$.
+Across the cut at $B$, at most $2h$ pairs have $|b-a|=h$, giving
+another $O(\log n)$. On the remaining square both limits are $c_0$.
+
+On $\ell^2(\Z;\mathbb C^2)$ the bilateral matrix with blocks $L_{j-i}$
+is bounded below in norm by a positive constant. To see this, use
+Fourier modes $e^{-ij\theta}$. By direct integration the coefficient of
+$e^{ik\theta}$ in
+\[
+ \frac{\pi}{3\sin(\pi r/3)}
+ e^{i(\pi-\theta)r/3},\qquad 0<\theta<2\pi,
+\]
+is $1/(3k+r)$ for $r=1,2,-1$. With $\kappa=2\pi/(3\sqrt3)$ the
+matrix multiplier has bounded entries and determinant
+\[
+ e^{i(\pi-\theta)/3}
+ [\kappa(c_1-c_2)d+\kappa^2(c_1-c_0)(c_0-c_2)].
+\]
+Both terms in brackets are negative. The inverse is uniformly bounded,
+so Parseval proves the claim.
+
+Extend the paired inputs by zero and keep the separate $dI$ block.
+The squared sum of entries lost by restricting the output to the
+original range is $O(\sum_{k\ge1}\min(n,k)/k^2)=O(\log n)$.
+Consequently the bounded-below map differs from $K$ with zero-padded
+output by squared Frobenius norm $O(\log n)$. On each vector of an
+orthonormal basis of $\ker K$ the difference has norm bounded below.
+Summing the squared norms and applying Bessel's inequality proves the lemma.
+\end{proof}
+
+Fix a nonzero minor $\Delta$ of order $n-e$ with $e=O(\log n)$.
+The ensuing bounds are uniform in the choice of the minor.
+
+\section{The contribution at two}
+For $u=3s$ the boundary sums satisfy
+$g_j(3s)=(2/3)^j g_j^{\rm O}(2s)$, where the superscript denotes
+the functions in \cite[(2.1)]{O}. In fact after taking out $3^{-j}$
+our sums run over $l+1/4,l+3/4$ minus $l+1/6,l+5/6$ for
+$0\le l<s$, with inverse powers understood. For the other sums the
+factor is $2^{-j}$. Thus, after dividing row $3s$ by $6s$, the
+common block is a constant multiple of the even block of $S$ in
+\cite{O}. More explicitly, by \cite[Lemma 4.2]{O}, at $y=s^2,z=t^2$
+its entry is
+\[
+ -\frac{2}{27}\sum_{i,j\ge0}\gamma_{i+j+1} y^iz^j,
+ \qquad v_2(\gamma_k)=2k-v_2(2k).
+\]
+The identity includes $s=t$ by the derivative formula there.
+
+Every order-$k$ minor of this block has valuation at least
+$4k^2-O(n\log n)$. Here are the details for arbitrary subsets.
+Take successive divided differences of orders $0,\ldots,k-1$ at
+the chosen row nodes, and independently at the column nodes.
+An order-$i$ difference kills powers below $i$ and sends higher
+powers to integers, by the complete homogeneous polynomial formula.
+The series converges, so an entry of orders $i,j$ has valuation at
+least $2(i+j)-O(\log n)$ by monotonicity of $2w-\log_2(2w+2)$.
+This gives $2k(k-1)-O(n\log n)$ before restoring the two Vandermonde
+products. Each product adds at least $k^2-O(n\log n)$. Indeed for
+the counts $m_a$ of the selected indices $s$ modulo $2^r$,
+$\sum_a m_a(m_a+m_{-a})\ge 2k^2/2^r$ by Cauchy--Schwarz.
+Remove at most $2k$ diagonal counts, halve, and sum over
+$1\le r\le\lfloor\log_2 n\rfloor$, counting both $s-t$ and $s+t$.
+
+Expand first along the noncommon rows and then the remaining noncommon
+columns. At least $k\ge n-e-2B/3=n/5-e$ common rows and columns
+remain in every term. Other entries cost $O(\log n)$ each by
+\eqref{matrix}, and restoring row factors does not decrease valuation.
+Hence
+\begin{equation}\label{two}
+ v_2(\Delta)\ge (4/25)n^2-O(n\log n).
+\end{equation}
+
+\section{Denominators at large primes}
+Suppose $p>M$, $p>3$. Thus $B<p$ and $A<6p/5$.
+Mark an index on each side where it occurs if
+\begin{equation}\label{mark}
+  u\equiv0\pmod3,\quad u>p/2
+ \qquad\text{or}\qquad
+  u\equiv p\pmod3,\quad u>p/4 .
+\end{equation}
+All unmarked boundary sums are $p$-integral. More precisely the terms with a
+denominator divisible by $p$ in $g_j(u)$ are as follows, with all applicable
+rows of the table added together.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Residue of $u$ modulo 3 & Condition & Term\\
+\midrule
+$p$   & $u>p/4$ & $(4/p)^j$\\
+$0$   & $u>3p/4$ & $(4/(3p))^j$\\
+$0$ or $p$ & $u>p/2$ & $-(2/p)^j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $4\ell\pm3$ must be $p$ or $3p$ if divisible by $p$, and
+$2\ell\pm1$ must be $p$. For the first two values the sign is uniquely
+determined modulo $4$. For $2\ell\pm1=p$ the two possibilities for
+$\ell$ are congruent to $0$ and $p$ in some order modulo $3$.
+
+
+Multiply each marked row or column by $p$. Off the diagonal the only
+additional denominators occur at $a+b=p$ or $|a-b|=p$. In fact
+$a+b=2p$ would require two multiples of three since $A+B<2p$,
+which is impossible. In a sum pair the two residues are $0,p$ modulo
+three, and at least one is marked. In a difference pair the higher
+index is a marked multiple of three and the lower one has residue
+$-p$. Whenever exactly one member of either pair is marked, multiply
+the unmarked one by $p$ as well. These operations give a $p$-integral
+matrix $K^{(p)}$.
+
+\section{The rank at a large Wieferich prime}
+Define
+\[
+ E_u(t)=\frac1{t+u}-\frac1{t-u},\qquad
+ O_u(t)=\frac1{t+u}+\frac1{t-u}.
+\]
+An unmarked $u$ has no pole on $S_p$ modulo $p$, since a pole would require
+$t=u$ or $t=p-u$. For such $u$ we have
+\begin{align}
+ \sum_{t\in S_p}O_u(t)&\equiv B_u+B_{-u}+g_1(u)\pmod p,\label{shift}\\
+ \sum_{t\in S_p}\big((t+u)^{-2}-(t-u)^{-2}\big)&\equiv g_2(u)\pmod p
+       \qquad(3\mid u).\label{shift2}
+\end{align}
+Here the subscripts of $B$ are taken modulo 3. To check the formulas,
+shift $t$ by $u$ and $-u$ and compare each sum with its unshifted interval
+in the resulting residue class. At an upper endpoint $X=\xi p$ the first
+shift adds $X<j<X+u$ with $j\equiv u\bmod3$. The second removes
+$X-u<j<X$ with $j\equiv-u\bmod3$. For powers $k=1,2$ the latter
+window contributes $(-1)^k j^{-k}$ after accounting for the sign in
+the summand. Write $X=Q+\varepsilon\xi$ with $3\mid Q$ and
+$\varepsilon=\pm1$, possible since $p\equiv\pm1\bmod 6$ and
+$p\equiv\pm1\bmod4$. Writing $j=Q+\ell$ above $X$ and $j=Q-\ell$ below
+it gives the two terms $(\ell\mp\varepsilon\xi)^{-k}$ modulo $p$, with
+$\ell\equiv u\bmod3$. The lower endpoint has the opposite sign.
+The table ensures all reductions are defined. In \eqref{shift2} the
+unshifted terms cancel because $3\mid u$.
+
+For $p\in\W$, equation \eqref{fermat} makes $B_u+B_{-u}$ independent of
+$u$. Since $E_aO_b=c_{ab}(O_a-O_b)$ for $a\ne b$, and
+$E_aO_a=(t+a)^{-2}-(t-a)^{-2}$, it follows for all unmarked $a,b$ that
+\begin{equation}\label{gram}
+ K_{ab}\equiv\sum_{t\in S_p}E_a(t)O_b(t)\pmod p.
+\end{equation}
+Here $a+b=p$ is impossible, since such a pair contains a mark.
+
+\subsection*{Retaining rows and columns at poles}
+For $p>M$ keep the following indices on every side where they occur.
+All congruences in the list are modulo 3.
+\begin{itemize}
+ \item Keep every $u\equiv-p$.
+ \item Keep $u\equiv0$ if $u<3p/4$.
+ \item Keep $u\equiv p$ if $u<p/2$, except when $p-u\in S_p$ and $p-u\le A$.
+\end{itemize}
+There is no retained row-column pair summing to $p$. Indeed the member
+$v\equiv p$ would be below $p/2$, and the other member $p-v$ would be
+a retained multiple of three in $S_p$. This is the excluded case.
+
+\begin{lemma}\label{rank}
+For $p\in\W$, $p>M$, the retained block of $K^{(p)}$ has rank at most
+$|S_p|$ modulo $p$.
+\end{lemma}
+\begin{proof}
+Apply just the mark scalings first. For each unmarked row take the vector
+$(E_a(t))_{t\in S_p}$ and for each unmarked column take $(O_b(t))_{t\in S_p}$.
+For retained marks use the following vectors, where $e_t$ is a coordinate
+vector in $\Fp^{S_p}$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Index & Pole & Row vector & Column vector\\
+\midrule
+$u\equiv0,\ p/2<u<3p/4$ & $t=u$ & $2e_t$ & $-2e_t$\\
+$u\equiv p,\ p/4<u<p/2$ & $t=p-u$ & $4e_t$ if present & $4e_t$ if present\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second type occurs on just one side. The entries are the dot products
+of the indicated vectors. For two unmarked indices this is \eqref{gram}.
+For a marked row and unmarked column, the value is
+$c_{ub}\, p g_1(u)$ modulo $p$. The table in the preceding section gives $p g_1(u)$
+equal to $-2$ or $4$ modulo $p$, so the result is $2O_b(u)$ or
+$4O_b(-u)$, respectively. For an unmarked row and a marked column,
+$-c_{au}\,p g_1(u)$ gives $-2E_a(u)$ or $4E_a(-u)$. Two distinct retained
+marks have distinct poles and yield zero, since $c_{ab}$ is integral and
+both sides have been scaled. The only marked diagonal is of the first
+type and $p^2g_2(u)\equiv-4$ there. This proves the factorization. Any
+further scalings multiply rows or columns by $p$ and cannot increase rank.
+\end{proof}
+
+\noindent
+Restoring one omitted row or column increases rank by at most one.
+This is why the count below treats a missing common index as two omissions.
+
+
+\subsection*{Counting the factors and the rank loss}
+Put $x=p/n$, $z_+=\max(z,0)$ and consider $3/2<x<12$.
+The scale count is $nc(x)+O(1)$ and the omitted row and column count
+is $nh(x)+O(1)$, where
+\begin{align*}
+ 3c(x)&=2(\alpha-x/2)_++(\beta-x/4)_++(\beta-x/2)_+
+             +(\alpha-\max(3x/4,x-\beta))_+,\\
+ 3h(x)&=2(\alpha-3x/4)_++(\beta-x/2)_+\\
+      &\hspace{12mm}+(\min(\alpha,3x/4)+\min(\beta,x/2)-x)_+ .
+\end{align*}
+Indeed the first two terms for $c$ count marks. For a sum pair with
+one mark the index $v\equiv p\bmod3$ is above $p/2$ or below $p/4$.
+The first possibility gives the third term. In the second, $p-v$
+ranges from $\max(3p/4,p-B)$ up to $\min(A,p)$. The difference
+pairs extend this range to $A$ if $A>p$. No unmarked index is used
+twice. For $h$ the last term counts the excluded partners of retained
+multiples in $S_p$. Thus with $f=1-x/12-h$, the nullity at Wieferich
+primes is at least $nf(x)-O(1)$ by Lemma~\ref{rank}.
+
+There are also two unconditional bounds. For $p<2B$ the pairs
+$t,p-t$ with $p-B\le t<p/2$ and $t\equiv-p\bmod3$ occur together on
+one side. Neither is marked or given an additional scale, since
+$t>A-p$ and neither has a sum partner on the other side.
+By \eqref{shift} we have $g_1(t)\equiv g_1(p-t)$, since the two
+interior terms agree and so do the $O$ functions. Their columns
+are equal modulo $p$, or their rows are negatives. This follows from
+\eqref{matrix} since no opposite index has their square modulo $p$,
+and remains true under scalings on the other side. Thus the nullity
+is at least $n(\beta-x/2)_+/3-O(1)$.
+
+For $2B\le p\le 2A$ use the proof of Lemma~\ref{rank} with the
+interior correction in \eqref{shift}. The error on the retained
+block is supported between unmarked multiples of three and unmarked
+nonmultiples. The two nonzero residues have the same interior term.
+The number of unmarked indices of residue $p$ modulo three is at most
+$p/12+O(1)$ and there are at most $B/3$ of residue $-p$. Hence the
+correction has rank at most $p/12+B/3+O(1)$, even after the extra
+scalings. This gives nullity at least $n(f(x)-x/12-\beta/3)-O(1)$.
+
+Let $N$ denote the resulting unconditional bound divided by $n$,
+ignoring rounding and taking zero above $2\alpha$, and $P=f-N$.
+These continuous functions on $[3/2,12]$ and $c$ are affine between
+the following arguments, by substitution.
+\begin{center}
+\begin{tabular}{c@{\quad}rrrrrr}
+\toprule
+$x$ & $3/2$ & $12/5$ & $3$ & $18/5$ & $24/5$ & $12$\\
+\midrule
+$c$ & $27/20$ & $3/5$ & $7/20$ & $1/10$ & $0$ & $0$\\
+$N$ & $3/20$ & $0$ & $1/10$ & $0$ & $0$ & $0$\\
+$P$ & $0$ & $3/5$ & $13/20$ & $7/10$ & $3/5$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $P(x)=\min(2x/3-1,x/12+2/5,1-x/12)_+$ when extended
+by zero. Over the tabulated range $\int c=543/400$, $\int N=51/400$
+and $\int P=399/100$. A minor of order $n-e$ loses at most $e$ in
+the nullity bound. Row reduction shows that valuation is at least
+nullity for an integral square matrix. Removing the scalings, we get
+\begin{equation}\label{large}
+ v_p(\Delta)\ge n(-c(x)+N(x)+{\bf1}_{\W}(p)P(x))-O(1+e).
+\end{equation}
+For $p\ge12n$ every entry is integral at $p$.
+
+\section{Small primes and reflection within residue classes}\label{sec:small}
+
+We count savings below $M$ separately from the contribution at two.
+Each entry has valuation at least $-2\lfloor\log_p(4A)\rfloor$
+by \eqref{matrix} and the partial fractions for $c_{ab}$. The primes
+$2<p\le\sqrt{4A}$ therefore cost at most $O(n^{3/2}\log n)$ in this sum.
+
+Fix $\sqrt{4A}<p\le M$, with $p>3$. Throughout this section $X$ denotes
+$p^2K$ with every row $a$ prime to $p$ divided by $2a$, and with the
+result transposed if $p\equiv2\pmod3$. These operations preserve the
+valuations of corresponding minors of $p^2K$. Write $s(u)=up^{-1}\bmod 3$.
+The row residues $s(u)$ are now $0,1$ and the column residues are $0,2$.
+If $u,v$ are different indices prime to $p$, then
+\[
+ X_{uv}=p^2\frac{g_1(u)-g_1(v)}{v^2-u^2},
+ \qquad X_{uu}=p^2\frac{g_2(u)}{2u}\quad(3\mid u).
+\]
+For $p\mid u$ and $p\nmid v$, the same off-diagonal formula holds
+with a further row factor $2u$ in the untransposed case.
+The matrix is integral over $\Z_{(p)}$ and its reduction is supported
+on blocks of indices with the same square modulo $p$.
+
+We use the following observation about minors. After invertible integral
+row and column operations, suppose we can divide rows and columns by
+powers of $p$, at most $p^2$ on each, while preserving integrality.
+If the sum of the exponents is $D$, every minor of $X$ of order $n-e$
+has valuation at least $D-4e$. Indeed, a minor omits at most $2e$ rows
+and columns in total, and Cauchy--Binet applied to the inverse operations
+preserves the bound. In particular
+\begin{equation}\label{eq:minor}
+ v_p(\Delta)\ge -2n+D-2e .
+\end{equation}
+
+\subsection*{The classes and their first contribution}
+For a block with $r$ rows and $c$ columns we can always divide at least
+$(c-r)_+$ columns by $p$ after a change of column basis using its kernel
+modulo $p$. Indeed, all entries outside its own block vanish modulo $p$.
+For a nonzero square write the indices in increasing order
+\[
+ t,\ p-t,\ p+t,\ 2p-t,\ 2p+t,\ldots,\qquad 0<t<p/2 .
+\]
+Let $i,j$ be the lengths of this list up to $A,B$ respectively.
+Keep the multiples of three from the first $i$ terms and all other
+indices from the first $j$. Put $s=s(t)$. Common indices do not
+affect $c-r$, which depends only on $j$ and $s$. The residues begin
+$s,1-s,1+s,2-s,2+s,3-s$ and repeat with period six. Counting rows
+and columns in these six prefixes gives
+\[
+\begin{array}{c|rrrrrr}
+ j\bmod 6&0&1&2&3&4&5\\ \hline
+ (c-r)_{s=0}&0&0&-1&-2&-1&0\\
+ (c-r)_{s=1}&0&-1&-1&0&-1&-1\\
+ (c-r)_{s=2}&0&1&2&2&2&1
+\end{array}
+\]
+We may ignore any savings from the block of multiples of $p$.
+
+\subsection*{An extra factor from reflection}
+For now suppose $p\le B$.
+Write each index as $u=\varepsilon_u(t+\lambda_u p)$ where
+$\varepsilon_u=\pm1$ and the successive $\lambda_u$ are
+$0,-1,1,-2,2,\ldots$. In $\Fp$ put
+$A_u=p g_1(u)$ and $\widetilde B_u=p^2g_2(u)$, with reduction understood.
+The reduction of $2tX$ on the block has entries
+\[
+ H_{uv}=\frac{A_u-A_v}{\lambda_v-\lambda_u}\quad(u\ne v),
+ \qquad H_{uu}=\varepsilon_u \widetilde B_u .
+\]
+Here $v^2-u^2$ is divisible by $p$ exactly once for distinct indices
+in the same block, since $u+v< p^2$ and $p\nmid u$.
+
+Two reflections preserve the row and column sets in the cases below.
+They also preserve $A_u,\widetilde B_u$. To see this, a boundary term from
+$F_i(u,3/4)$ contributing modulo $p$ after multiplication by $p^i$
+requires an odd integer $d$ with $0<dp/4<u$ and $d\equiv s(u)\bmod3$.
+Indeed $4\ell\pm3=dp$ fixes the sign uniquely and then fixes $\ell$.
+For $F_i(u,1/2)$ the conditions are $0<dp/2<u$, $d$ odd and
+$d\equiv 2s(u)\pm1\bmod3$, by $2\ell\pm1=dp$.
+\begin{itemize}
+ \item If $s=0$ and the list is closed under reflection about $0$, reflect by
+ $\lambda\mapsto-\lambda$. This exchanges $kp-t,kp+t$ of residue $k$.
+ The only possible crossed quarter thresholds have $d=4k\pm1$,
+ neither congruent to $k$ modulo three, and no half threshold is crossed.
+ The fixed index $t$ has $A_t=B_t=0$.
+ \item If $s=2$ and the list is closed under reflection about $-1/2$, reflect by
+ $\lambda\mapsto-1-\lambda$. This exchanges $kp+t,(k+1)p-t$ of
+ residue $k-1$. The candidates $d=4k+1,4k+3$ have the wrong residues.
+ The candidate $d=2k+1$ equals $2(k-1)$ modulo three, also excluded.
+\end{itemize}
+Thus simultaneous reflection of the row and column indices negates $H$.
+Off the diagonal the denominator changes sign. On the diagonal the
+sign $\varepsilon_u$ changes except at the fixed index, where the entry
+is zero.
+
+For $s=0$ the residues in order are $0,1,1,2,2,0$ periodically.
+The common indices are closed under reflection if $i\not\equiv0\bmod6$,
+and the others are closed if $j\bmod6\in\{0,1,5\}$. In this case the block is square of odd order.
+Each reflection has one fixed point, so the two permutations have the
+same sign. Consequently $\det H=\det(-H)=-\det H$. We can divide one
+additional column by $p$.
+
+For $s=2$ the residues are $2,2,0,0,1,1$ periodically.
+The common indices are closed under reflection if $i\not\equiv3\bmod6$
+and the others if $j\bmod6\in\{2,3,4\}$. In this case we have $c=r+2$. The reflection
+has no fixed points. The column vectors changing sign under reflection
+form a space of dimension $c/2$, which $H$ maps into the fixed subspace
+of dimension $r/2$. Take a nonzero vector $w$ in its kernel changing
+sign under reflection. Then
+\[
+ \sum_v w_v=\sum_v A_v w_v=0 .
+\]
+In particular any lift of $w$ over $\Z_{(p)}$ kills all rows of $X$
+outside this block modulo $p^2$. In such a row $u$ the entries
+$X_{uv}/p$ reduce to a constant times $A_u-A_v$, since $v^2$ is fixed
+modulo $p$. This also holds for $p\mid u$ with the row factor above.
+
+If the block rank is less than $r$, its kernel already supplies at
+least three columns divisible by $p$. Otherwise lift $w$ to kill the
+rows inside the block modulo $p^2$ as well. For an arbitrary lift
+$w_0$, solve $Xz\equiv-Xw_0/p\pmod p$ on the block by full row rank
+and use $w_0+pz$. Complete $w$ to a basis of the block kernel and then
+to a column basis, lifting the other vectors arbitrarily. The first
+column can now be divided by $p^2$ and the second by $p$. In both cases
+the saving is at least one beyond $c-r$. These column changes can be
+made simultaneously in disjoint classes.
+
+\subsection*{Additional savings for $3n/5\le p\le n$}\label{sec:extra}
+Write $A=9n/5$, $B=6n/5$ for the cutoffs on multiples and
+nonmultiples of three respectively, and $x=p/n$. Throughout this
+range, put
+\begin{align*}
+ G(x)&=\frac13\left(\min(6/5-x,2x-6/5,x/2)-(2x-9/5)_+\right)_+,\\
+ J(x)&=\frac13\left(\min(x/4,2x-6/5,9/5-2x)\right)_+ .
+\end{align*}
+We show that the saving in the exponent for $X$ can be increased by
+$n(G(x)+2J(x))-O(1)$ beyond the column imbalance and reflection
+bounds. The proof also gives the following direct formula for the
+\emph{total} saving in this range.
+\begin{equation}\label{eq:extra-total}
+ D\ \ge\ n\left(\frac x3+\frac{x/2-(2x-9/5)_+}{3}
+                    +G(x)+2J(x)\right)-O(1).
+\end{equation}
+We may assume $p>29$ and $p^2>4A$.
+
+\smalltitle{A shift identity with singular terms omitted.}
+For use modulo $p^2$ write $P_u=p g_1(u)$, $Q_u=p^2g_2(u)$
+in $\Z_{(p)}$. Let $g_1^*(u)$ be the boundary sum with every term
+whose denominator is divisible by $p$ omitted. For any $u\le A$
+having no pole on $S_p$ modulo $p$, one has
+\begin{equation}\label{eq:regular}
+ g_1^*(u)\equiv\sum_{v\in S_p} O_u(v)-B_u-B_{-u}\pmod p .
+\end{equation}
+Indeed, repeat the two interval shifts proving \eqref{shift}, assigning
+value zero to the reciprocal of every integer divisible by $p$,
+including zero. Translation and subtraction of the resulting interval
+sums remain exact even if the windows overlap. In the endpoint
+parametrization each window integer is congruent to the corresponding
+signed boundary denominator modulo $p$. Thus setting its reciprocal
+to zero deletes precisely the terms removed in $g_1^*$. No term in the
+original shifted sums or in the interior sums is lost by the hypothesis.
+For a fixed square modulo $p$, the right side of \eqref{eq:regular}
+depends only on whether $3\mid u$.
+
+We will use two types of blocks. The entries below list the indices
+before separating rows and columns. The representative $t$ always
+satisfies $0<t<p/2$.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$s(t)$ & Additional restriction & Indices in the block\\
+\midrule
+$2$ & $t\ge 2p-A$ & $t,\ p-t,\ p+t,\ 2p-t$\\
+$1$ & $t<\min(p/4,2p-B,A-2p)$ & $t,\ p-t,\ p+t,\ 2p+t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cutoff equalities may be discarded at a cost of $O(1)$ blocks.
+In both cases there is no pole on $S_p$ for any index in the block.
+For the first type neither $t$ nor $p-t$ is a multiple of three.
+For the second type $t<p/4$ and $p-t>3p/4$.
+
+In each block the nonmultiples of three have no singular boundary
+terms. The multiples of three are in $(3p/4,2p)$ for the first type
+and in $(3p/4,9p/4)$ for the second. Their only singular terms in
+$g_i$ are $(4/(3p))^i-(2/p)^i$. This follows from the residue
+conditions on the quarter and half thresholds. Consequently, modulo
+$p^2$, the two nonmultiples have a common value of $P_u$, and so do
+the two multiples, by \eqref{eq:regular}. Write $a$ for the former
+value minus the latter, separately for each block. Then
+\[
+ a\equiv2/3\pmod p,\qquad Q_u\equiv b=-20/9\pmod{p^2}
+   \quad\text{on the multiples}.
+\]
+
+\smalltitle{Column changes.}
+Write $u=\varepsilon_u(\tau+\lambda_u p)$ with
+$\varepsilon_u=\pm1$ and $\tau$ a unit in $\Z_{(p)}$.
+Put $d_u=1+\lambda_u p/(2\tau)$. On a block, multiplication of
+$X_{uv}$ by $2\tau d_ud_v$ gives, modulo $p^2$,
+\[
+ \frac{P_u-P_v}{\lambda_v-\lambda_u}\quad(u\ne v),
+ \qquad \varepsilon_u Q_u\quad(u=v).
+\]
+This follows by expanding $v^2-u^2$ in powers of $p$.
+With $q=-2b/a$, we have $q\equiv20/3\bmod p$.
+
+For the first type choose $\tau=t-p/2$ and
+$\lambda=(1,-1,3,-3)/2$ in the displayed order of indices.
+The rescaled block, with rows $p+t,2p-t$, is
+\[
+ \begin{pmatrix}a&a/2&b&0\\-a/2&-a&0&-b\end{pmatrix}
+ \pmod{p^2}.
+\]
+It kills both $w=(q,-q,1,-1)^{\mathsf T}$ and
+$w'=(q,q,3,3)^{\mathsf T}$. Thus, on its own rows, the original
+block kills the columns with coefficients $d_v w_v$ and $d_v w'_v$
+modulo $p^2$. Use these two independent columns and divide them by
+$p^2$ and $p$, respectively.
+
+For the second type take $\tau=t$, $\lambda=(0,-1,1,2)$.
+The rows are $t,p-t,2p+t$ and the columns are $p-t,p+t,2p+t$.
+The rescaled block is
+\[
+ \begin{pmatrix}-a&0&a/2\\-b&-a/2&0\\0&a&b\end{pmatrix}
+ \pmod{p^2}.
+\]
+It kills $w''=(1,q,2)^{\mathsf T}$. Use the column with coefficients
+$d_v w''_v$ and divide by $p$. In particular this divided column
+still vanishes modulo $p$ on its own rows. All the indicated changes
+can be completed to invertible column operations over $\Z_{(p)}$.
+
+For either block, on any outside row $u$ prime to $p$, each of the
+specified columns after division is integral and reduces to
+\begin{equation}\label{eq:moment}
+   c(u^2)\left(P_u+\frac6{29}\right)\pmod p
+\end{equation}
+for some function $c$ depending on the column.
+Indeed for $w'$ and $w''$ the ratio
+$\sum_v w'_v P_v/\sum_v w'_v$ or
+$\sum_v w''_v P_v/\sum_v w''_v$ is $-6/29$ modulo $p$.
+Use $X_{uv}=p(P_u-P_v)/(v^2-u^2)$ and $d_v\equiv1\bmod p$.
+For the column divided by $p^2$, expand
+\[
+ \frac{d_v}{v^2-u^2}
+  \equiv c_0(u^2)+p\lambda_v c_1(u^2)\pmod {p^2}.
+\]
+The constant term cancels modulo $p^2$ since
+$\sum_v w_v=\sum_v w_v P_v=0$ modulo $p^2$.
+The remaining term gives \eqref{eq:moment} since $2\lambda_v w_v=w'_v$.
+This calculation also gives integrality on rows divisible by $p$,
+where there may be the additional row factor $2u$.
+
+The only remaining blocks with more columns than rows have $s(t)=2$
+and $t<2p-A$. Their lists are $t,p-t,p+t$ with one row and three
+columns. Divide two kernel columns by $p$ in each of them.
+To check the exhaustion, for $s(t)=0$ the possible nonmultiples
+are $p-t,p+t$ on the row side and $2p-t$ on the column side,
+with $p-t$ always present. For $s(t)=1$ they are $t,2p-t$ on
+the row side and $p+t$ on the column side, with $t$ always present.
+For $s(t)=2$ the two nonmultiples $t,p-t$ are both columns,
+and $p+t$ is always present on both sides. These counts also show
+that the only extra saving from the two earlier reflection cases in
+this range is the third factor in each block of the first type.
+Any block of multiples of $p$ may be left unchanged.
+
+\smalltitle{A further row reduction.}
+In the second type of block take the row combination
+$(10/3,1,1/2)$ in the stated row order. Also, for
+$s(t)=0$ and $t<\min(B-p,2p-B,p/2)$, the list consists of
+$t,p-t,p+t$ with only the column $t$. Indeed $3p-t>A$ here
+since $p\ge A-B$. Take the row combination $(-64,3,3)$.
+These combinations kill their respective original blocks modulo $p$.
+For the second type this follows from the displayed matrix, and
+for $s(t)=0$ the original column multiplied by $2t$ is
+$(0,2,-2)^{\mathsf T}$ modulo $p$.
+
+Both combinations have coefficients $l_u$ satisfying
+$\sum_u l_u(P_u+6/29)=0$ modulo $p$. The respective triples of
+$P_u$ modulo $p$ are $(0,-2/3,-2/3)$ and $(0,2,2)$.
+Hence they kill all columns in \eqref{eq:moment}, since $u^2$ is
+fixed modulo $p$ on each combination. The divided column in its own
+second-type block was already zero there. Undivided columns outside
+the block vanish automatically.
+
+Each remaining three-index block with $s(t')=2$ imposes at most
+one condition on this space of row combinations. Indeed its two
+columns divided by $p$, evaluated on a combination in the block of
+$t$, are both constants specific to the columns times
+$\sum_u l_u/(t'^2-t^2)$. This follows immediately from the
+off-block formula for $X_{uv}$ and
+$\sum_u l_u P_u=-(6/29)\sum_u l_u$ modulo $p$.
+The combinations in distinct blocks are independent. After imposing
+these conditions choose a basis of the surviving space, lift to an
+invertible row change, and divide the resulting rows by $p$.
+
+There are $(2p-A)_+/3+O(1)$ remaining three-index blocks with $s=2$,
+and $p/6+O(1)$ blocks with $s=2$ altogether. The blocks of the
+second type supply $nJ(x)+O(1)$ column factors and as many row
+combinations. Their count is nonzero only when $2p<A$, in which
+case there are no remaining three-index blocks with $s=2$.
+The $s=0$ combinations number $\min(B-p,2p-B,p/2)/3+O(1)$.
+Thus at least $n(G(x)+J(x))-O(1)$ independent row combinations
+survive. Counting the column factors proves \eqref{eq:extra-total}.
+The row changes commute with all column divisions, so the same
+argument for minors applies.
+
+The knots of $G$ are
+$3/5,4/5,9/10,1$, and those of $J$ are $3/5,24/35,4/5,9/10,1$.
+Trapezoid summation gives
+\[
+ \int_{3/5}^1 G(x)\,dx=\frac3{100},\qquad
+ \int_{3/5}^1 2J(x)\,dx=\frac9{350},\qquad
+ \int_{3/5}^1 (G(x)+2J(x))\,dx=\frac{39}{700}.
+\]
+
+\subsection*{The range $B<p\le M$}
+Here $0<p-B\le A-p<p/2$ up to endpoints. Put $r=p-B$,
+$z=A-p$. Every block has at most the indices $t,p-t,p+t$.
+Divide by $p$ every row $t$ with $s(t)=0$ and $0<t<p/2$.
+Its only column in the same block is $t$ itself and $g_2(t)$ is
+$p$-integral. If $t<r$ divide the column $t$ as well, since there
+are no other rows in its block. In the already divided rows this
+is allowed since $g_1$ is integral at all these indices and the
+diagonal entry had the factor $p^2$.
+
+For $s(t)=2$ the columns $v=t,w=p-t$ occur together for $t>r$.
+Both have integral $g_1$ and $g_1(v)\equiv g_1(w)\bmod p$ by
+\eqref{shift}. The shift identity for these indices below $p$ is
+independent of the cutoffs. If $t>z$ the block has no row. Divide
+both columns by $p$, which is valid even in the previously divided
+rows by integrality of their $g_1$ values. The two resulting columns
+agree modulo $p$. Indeed their entries are proportional to
+$(g_1(u)-g_1(v))/(v^2-u^2)$ on the divided rows and to $p$ times
+that expression elsewhere, with row factors independent of $v$.
+The denominator is a unit and $v^2\equiv w^2$. Divide the difference
+by one further $p$. For $r<t<z$ there is one row $p+t$. Take a
+nontrivial combination of the two columns killing that row modulo $p$
+and divide it by $p$, using the same integrality on divided rows.
+The count is therefore
+\[
+ D\ge \tfrac13(p/2+r+3(p/2-z)+z-r)-O(1)
+       =n(4x/3-6/5)-O(1).
+\]
+The integral of this last function of $x$ over $[\beta,3/2]$ is $9/50$.
+
+\subsection*{The remaining numerical integral}
+For $0<x\le\beta$ and $0<y<x/2$ define
+\[
+ L_u=1+\lfloor(u-y)/x\rfloor+\lfloor(u+y)/x\rfloor,\qquad
+ i=L_\alpha\bmod6,\quad j=L_\beta\bmod6.
+\]
+The previous column imbalance and reflection bounds sum over $s$ to
+\[
+ V(i,j)=v_j+
+ \mathbf1_{\{j\in\{0,1,5\},\,i\ne0\}}+
+ \mathbf1_{\{j\in\{2,3,4\},\,i\ne3\}},
+ \qquad v=(0,1,2,2,2,1).
+\]
+Thus with $x=p/n$ we can use $D\ge nD_0(x)-O(1)$, where
+\[
+ D_0(x)=\tfrac13\int_0^{x/2} V(i,j)\,dy .
+\]
+Indeed $y=t/n$, and each residue contributes one third of each
+interval of constant lengths up to bounded rounding. The two lengths
+each have at most one internal change. On $[3/5,1]$ the preceding
+simultaneous operations add $G+2J$ to $D_0$.
+
+For reproducibility we give a finite rational calculation. With
+$k=\lfloor2u/x\rfloor$, $L_u$ takes the values $k$ and $k+1$,
+changing at $u-kx/2$ for even $k$ and $(k+1)x/2-u$ for odd $k$.
+The larger value comes first for even $k$ and last for odd $k$.
+Endpoint values do not affect integration. Sort the two changes
+together with $0,x/2$ and sum lengths times $V/3$. The result is
+affine between consecutive points of
+\[
+ \{1/2000,\beta\}\ \cup\
+ \{r/m: r\in\{2\alpha,2\beta,\alpha+\beta,\alpha-\beta\},\
+ m\in\Z_{>0},\ 1/2000\le r/m\le\beta\}.
+\]
+The first two families cover changes of $k$, and the last two cover
+crossings of the affine changes, since the coefficients of $x$ in
+their positions are integers. Exact midpoint summation gives
+\[
+ \int_{1/2000}^{\beta}D_0(x)\,dx>0.3050519573.
+\]
+For smaller positive $x$ we use only $D\ge0$.
+
+\section{Passage to density}
+Sum the local valuations with weights $\log p$. The total is
+$\log|\Delta|\le O(n\log n)$. In \eqref{eq:minor} and \eqref{large}
+the total rounding and minor losses are $O((1+e)n)=o(n^2)$ by the
+prime number theorem. Apply that theorem also to the bounded piecewise
+affine functions above. From \eqref{two}, \eqref{eq:minor} and
+\eqref{large}, after dividing by $n^2$, we obtain
+\begin{equation}\label{finalP}
+ \frac1n\sum_{p\in\W}P(p/n)\log p\le R+o(1),
+ \qquad R=3.57833021 ,
+\end{equation}
+since
+\[
+ 3-\frac9{50}-0.3050519573-\frac{39}{700}
+ +\frac{543-51}{400}-\frac4{25}\log2<R .
+\]
+Here $3=2M/n$. For $\log2$ use the lower sum
+$\sum_{k=0}^{24}2/((2k+1)3^{2k+1})$.
+
+Rounding any real parameter $t$ down to an allowed $n$ changes
+the normalized sum in \eqref{finalP} by $o(1)$ since $P$ is Lipschitz
+and compactly supported. Integrating the resulting bound with $dt/t$
+from $10$ to $X$ gives
+\[
+ \left(\int P\right)\sum_{\substack{120\le p\le X\\p\in\W}}
+             \frac{\log p}{p}\le (R+o(1))\log X.
+\]
+Indeed $u=p/t$ sweeps the whole support for each such prime.
+As $R/(399/100)<0.89682462$, this proves the weighted assertion.
+
+\newpage
+\subsection*{Ordinary relative density}
+Take $H(u)=\sum_{i=0}^{15}y_i P(s_i u)$ with
+\begin{align*}
+ s_0&=11.46638, & y_0&=1.469564,\\
+ s_i&=51.61389\cdot4.4885^{i-1}\quad(1\le i\le15),
+ &y_1&=1.46345,\quad y_i=1.46323\ (i\ge2).
+\end{align*}
+Apply \eqref{finalP} at $t=X/s_i$ and sum with weights $y_i/s_i$.
+The contribution of $\W$ to the sum of $\min(1,H(p/X))\log p$
+for $p\le X$ is at most $X R\sum y_i/s_i+o(X)$.
+Subtract this from the all-prime sum and bound each remaining term
+by $\log X$. The prime number theorem gives
+\[
+ \begin{aligned}
+ \liminf_{X\to\infty}\frac{\#(\N\cap[1,X])}{\pi(X)}
+ &\ge \int_0^1\min(1,H(u))\,du-R\sum_i y_i/s_i
+ \\ &>0.65449700866-0.58914783245>0.0653491.
+ \end{aligned}
+\]
+For the numerical inequality take the knots of $P$ divided by each
+$s_i$ in $[0,1]$, together with both endpoints. On each interval
+$H$ is affine. If its endpoint values $l\le h$ straddle $1$, the
+mean of the clipped function is $1-(1-l)^2/(2(h-l))$.
+Otherwise average the clipped endpoints. All inputs are rational.
+
+Finally $q_p(\pm3^k)\equiv kq_p(3)\bmod p$ for odd $p\nmid 3k$ by
+binomial expansion. Only finitely many primes can change status,
+which proves Theorem~\ref{th}. \hfill$\square$
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{M} T. Matsusaka, \emph{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero},
+\href{https://arxiv.org/abs/2611.36287}{arXiv:2611.36287}.
+\bibitem{B} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+\href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1}, Lemmas 1--4.
+\bibitem{D} OpenAI Codex, \emph{An explicit lower density bound for base-2 non-Wieferich primes},
+\href{https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999}{Diderot, 16 December 2026}.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Sections 3--5 and 7--8.
+\bibitem{S} \emph{On the density of base-2 Wieferich primes}, unpublished note, Proposition 1.
+\end{thebibliography}
+\endgroup
+\end{document}

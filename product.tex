@@ -1,0 +1,475 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={An exact product for minors of one parity},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Minors of one parity}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries An exact product for minors of one parity}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+We give a product formula for certain minors of the symmetric
+Bachmann matrix. It covers every partition of $2n$ consecutive
+shifts of one parity into disjoint sets of $n$ rows and $n$ columns,
+and also the principal block on the first $n$ odd shifts.
+For the first $2n$ positive shifts of either parity and for the odd principal block, all prime factors of the determinant occur below $12n$.
+On the odd principal block the rank estimate from the interval sum is exact for every prime $p>4n$. We also give a congruence in terms of the Fermat quotient for mixed minors with unequal index sets.
+\end{abstract}
+
+\section{The product}
+We use the normalization in Ogarko \cite[Section 2]{O}
+of the matrix introduced by Bachmann \cite{B}. For $u\ge0$ integral put
+\[
+ g_j(u)=\sum_{\substack{0<k<2u\\ k\ {\rm odd}}}(2/k)^j
+ -\sum_{\substack{0<k<3u\\3\nmid k\\k\not\equiv u\bmod 2}}(3/k)^j
+ \quad(j=1,2).
+\]
+For distinct $u,v$ set $S_{uv}=(g_1(u)-g_1(v))/(v^2-u^2)$, and
+for $u>0$ set $S_{uu}=g_2(u)/(2u)$. We do not use $S_{00}$.
+Write $(a)_k=\prod_{h=0}^{k-1}(a+h)$ and
+$V(X)=\prod_{x<x',\ x,x'\in X}(x'-x)$. Set
+\[
+ \mathbf a=(1/4,3/4,1/6,5/6,r),\quad s=\sum_{i=1}^5 a_i=2+r,
+ \quad d(r)=\frac{14}{4(4(2r+1)^2-1)(9(2r+1)^2-4)} .
+\]
+\begin{theorem}\label{prod}
+Take $n\ge1$ and $r\in\frac12\Z$.
+Partition the $2n$ shifts $2r,2r+2,\ldots,2r+4n-2$
+into two sets of size $n$, placing distinct opposite shifts on different
+sides. Let $X,Y$ be the sets of absolute values on the two sides,
+in increasing order. With $X^2/4=\{x^2/4:x\in X\}$, we have
+\[
+ \det S_{X,Y}
+ =d(r)^n V(X^2/4)V(Y^2/4)
+ \prod_{j=0}^{n-1}
+ \frac{j!\prod_{i<k}(a_i+a_k)_j}
+      {\prod_i(s-a_i)_{n-1+j}} .
+\]
+For $r=1$, $1/2$ or $1/2-n$, neither numerator nor denominator
+has a prime factor greater than or equal to $12n$.
+\end{theorem}
+
+The first two choices start at $2$ or $1$ and give $d(1)=1/770$,
+$d(1/2)=7/960$. The third has $X=Y=\{1,3,\ldots,2n-1\}$.
+Thus each indicated matrix has full rank modulo every prime $p>12n$.
+The formula treats one parity at a time. It does not impose a
+new density bound on Wieferich primes.
+
+\begin{theorem}\label{exactp}
+Let $O=\{1,3,\ldots,2n-1\}$ and
+$s_p=\lfloor p/4\rfloor-\lfloor p/6\rfloor$.
+For every prime $p>4n$,
+\[
+ v_p(\det S_{O,O})=\max(0,n-s_p),\qquad
+ \operatorname{rank}_{\mathbb F_p} S_{O,O}=\min(n,s_p).
+\]
+\end{theorem}
+
+\newpage
+\section{A polynomial functional}
+Work over $\mathbb Q(r)$ and let $x$ be a further indeterminate.
+For nonnegative integer vectors $\nu$ of length five, write
+$m=\sum_i\nu_i$ and put
+\[
+ R_\nu(x)=\prod_{i=1}^5\prod_{h=0}^{\nu_i-1}
+ (x+(a_i+h)^2),\qquad
+ T_\nu=\frac{\prod_{i<k}(a_i+a_k)_{\nu_i+\nu_k}}
+                  {\prod_i(s-a_i)_{m-\nu_i}}.
+\]
+\begin{lemma}
+For each $m\ge0$ there is a linear functional $L_m$ on polynomials
+of degree at most $m$ with $L_m(R_\nu)=T_\nu$ for every $\nu$ of sum $m$.
+For $\deg P\le m$ it satisfies
+\[
+ L_{m+1}\big((x+(s+m)^2)P(x)\big)=L_m(P).
+\]
+\end{lemma}
+\begin{proof}
+At a fixed $\nu$ put $b_i=a_i+\nu_i$ and $S_0=\sum b_i=s+m$.
+Write $e_j$ for the elementary symmetric functions of the $b_i$ and put
+$U=S_0 e_4-e_5$, $V=S_0 e_2-e_3$. For the coordinate vectors $\mathbf e_i$,
+\[
+ \frac{T_{\nu+\mathbf e_i}}{T_\nu}
+ =\frac{\prod_{k\ne i}(b_i+b_k)}
+        {\prod_{k\ne i}(S_0-b_k)}
+ =\frac{U+Vb_i^2}{U+VS_0^2}.
+\]
+The second equality follows on expanding
+$\prod_k(z+b_k)$ at $z=-b_i$ and $z=-S_0$.
+Thus the values on $R_\nu(x)(x+b_i^2)$ depend affinely on $b_i^2$,
+and extrapolation to $S_0^2$ gives $T_\nu$.
+
+To justify existence, use as a basis the $m+1$ polynomials
+$R_{(i,m-i,0,0,0)}$ for $0\le i\le m$. Evaluation at
+$-(a_1+k)^2$, $0\le k\le m$, gives a triangular matrix with
+nonzero diagonal since $a_2-a_1=1/2$. Define $L_m$ on this basis
+by the desired values. For any other index, remove a unit in a
+coordinate $i\ge3$ and call the resulting vector $\mu$.
+Write $x+(a_i+\mu_i)^2$ as the affine combination of
+$x+(a_j+\mu_j)^2$, $j=1,2$, and multiply by $R_\mu$.
+The same combination holds for the proposed values by the ratio
+formula. Induction on the sum of the last three coordinates gives
+the assertion. The extrapolation already proved gives the second
+identity by taking $P=R_\nu$ and then using linearity.
+\end{proof}
+
+\section{Evaluating the determinant}
+Put $N=n-1$, $z_i=(r+i)^2$ for $0\le i\le 2N+1$, and
+$Q(x)=\prod_i(x+z_i)$. At adjacent indices the lemma gives
+\[
+ L_{2N}\left(\frac{Q(x)}{(x+z_i)(x+z_{i+1})}\right)
+ =L_i(R_{i\mathbf e_5})=\prod_{k=1}^4\frac{(r+a_k)_i}{(s-a_k)_i}
+ =\frac{d(r+i)}{d(r)}.
+\]
+Indeed the recurrence first removes $x+z_{2N+1}$ and then each
+successive factor down to $x+z_{i+2}$ when present. The last equality
+uses $\{1-a_k:k\le4\}=\{a_k:k\le4\}$.
+
+By cancellation in the defining sums, as in \cite[(2.3)]{O}, with $z=u+1$,
+\[
+ g_1(u)-g_1(u+2)=D(u),\quad
+ g_2(u+2)-g_2(u)=D'(u),\qquad
+ D(u)=\frac{14z}{(4z^2-1)(9z^2-4)} .
+\]
+For distinct indices $i<j$ consider the rational function
+\[
+ B_{ij}(r)=\frac{\sum_{k=i}^{j-1}D(2r+2k)}{4(z_j-z_i)}
+ =d(r)L_{2N}\left(\frac{Q(x)}{(x+z_i)(x+z_j)}\right),
+ \qquad B_{ji}=B_{ij}.
+\]
+To see the equality, multiply the adjacent identity by
+$d(r)(z_{i+1}-z_i)=d(r)(2r+2i+1)$ and telescope the differences
+of $Q(x)/(x+z_k)$. For positive half-integral $r$ this is the desired
+entry of $S$.
+
+\newpage
+\subsection*{Two changes of polynomial basis}
+Take a partition of the indices into lists $I,J$ of length $n$.
+Let $M_{kl}=L_{2N}(x^{k+l})$, $0\le k,l\le N$. The expression inside
+$L_{2N}$ for $i\in I,j\in J$ is the product of
+$\prod_{k\in I\setminus\{i\}}(x+z_k)$ and its analogue for $J$.
+The coefficient determinant for the first list of polynomials,
+in increasing powers of $x$, is $\prod_{i<k}(z_k-z_i)$ with pairs
+ordered as in $I$. This follows by evaluation at $-z_i$.
+Taking determinants gives
+\[
+ \det B_{I,J}=d(r)^n V_I V_J\det M,
+\]
+where the $V$ factors use the order in each list.
+
+For a second change of basis put
+\[
+ P_i^{u,v}(x)=\prod_{k=0}^{i-1}(x+(u+k)^2)
+              \prod_{k=0}^{N-i-1}(x+(v+k)^2),
+ \quad
+ D_N(u,v)=\prod_{i=0}^N(u+v+i)_{N-i}(v-u-i)_{N-i}.
+\]
+The coefficient determinant of the $P_i^{u,v}$ is $D_N(u,v)$.
+Indeed evaluation at $-(u+k)^2$ gives diagonal entries
+$(-1)^k k!(2u+k)_k(u+v+k)_{N-k}(v-u-k)_{N-k}$.
+Divide their product by the Vandermonde of the evaluation points.
+
+Write $(a,b,c,d,e)=\mathbf a$ and $T=a+b+N$.
+Using the bases $P_i^{a,b}$ and $P_j^{c,d}$ in the two arguments of $M$,
+the lemma now gives
+\[
+ D_N(a,b)D_N(c,d)\det M
+  =\det_{0\le i,j\le N} T_{(i,N-i,j,N-j,0)} .
+\]
+Here the factors in the numerator that depend jointly on $i,j$ are
+\begin{align*}
+ &(a+c)_{i+j}(a+d)_{i+N-j}(b+c)_{N-i+j}(b+d)_{2N-i-j}\\
+ &\quad=(a+c)_i(a+d)_i(b+c)_{N-i}(b+d)_{N-i}
+ P_j^{c+T/2,d+T/2}(-(a+i-T/2)^2).
+\end{align*}
+The determinant of the last polynomial matrix is
+$D_N(c+T/2,d+T/2)\prod_{i=0}^N i!(b-a-i)_{N-i}$
+by the Vandermonde formula. Dividing this by the two basis determinants
+gives
+\[
+ \prod_{i=0}^N\frac{i!(c+d+T+i)_{N-i}}
+ {(a+b+i)_{N-i}(c+d+i)_{N-i}}.
+\]
+The remaining numerator factors $(a+b)_N(c+d)_N$ in each row
+combine with the denominator here to give $(a+b)_i(c+d)_i$.
+Likewise $(c+d+T+i)_{N-i}/(s-e)_{2N}=1/(s-e)_{N+i}$.
+Restoring the other separate row and column factors and reversing
+$i\mapsto N-i$ in products as needed gives
+\[
+ \det M=\prod_{i=0}^{N}
+ \frac{i!\prod_{j<k}(a_j+a_k)_i}{\prod_j(s-a_j)_{N+i}} .
+\]
+
+\newpage
+\section{Opposite shifts and the prime bound}
+Specialize the rational identity to any $r\in\frac12\Z$ as in the
+theorem. Since $D(-u-2)=-D(u)$, signed shifts with distinct absolute
+values give precisely the off-diagonal entries of $S$ by telescoping.
+For a pair $-u,u$, adding $h$ to all the shifts gives denominator
+$4uh$ in $B_{ij}$ and a numerator with zero constant term and
+linear coefficient
+\[
+ \sum_{k=0}^{u-1} D'(-u+2k)=2g_2(u).
+\]
+The sum is $0$ at $u=0$ and $7/2=2g_2(1)$ at $u=1$.
+Increasing $u$ by two adds $2D'(u)=2(g_2(u+2)-g_2(u))$.
+Removing the singularity therefore gives $g_2(u)/(2u)$.
+The factors on the right of the determinant identity are all
+finite and nonzero at the allowed specializations. Taking the lists
+in increasing order of absolute value proves the formula.
+
+For $r=1$ or $1/2$, each pairwise sum $a_i+a_k$ has denominator
+dividing $12$ and is less than $2$. Each $s-a_i$ has denominator
+at most $6$ and is less than $3$. Thus the rising factorials use
+only primes below $12n$. For $r=1/2-n$ the factors involving $r$
+have reduced denominator at most $6$ and absolute value below $2n$
+in the rising factorials, with $s-r=2$ contributing $(2)_{n-1+j}$.
+The two quadratic terms of $d(r)$ split into linear factors of
+size below $12n$ for the three choices. The Vandermondes split into
+sums and differences of shifts divided by powers of two.
+This proves Theorem~\ref{prod}. \hfill$\square$
+
+\section{Rank on the odd principal block}
+\begin{proof}[Proof of Theorem~\ref{exactp}]
+At $r=1/2-n$ all entries of $S_{O,O}$ are $p$-integral for $p>4n$.
+The first boundary sum has denominators below $4n$. In the second
+they are even and below $6n$, and the differences of squares also
+have prime divisors below $4n$. For $n=1$ the result follows from
+$S_{11}=7/8$. Suppose $n\ge2$.
+
+The Vandermondes and the factorials in Theorem~\ref{prod} are units.
+So is $d(r)$ since its denominator factors over the integers with
+linear terms of absolute values $4n-5,4n-3,6n-8,6n-4$, the last two
+even. The pairwise sums involving $r$ are $3/4-n,5/4-n,2/3-n,4/3-n$,
+and the $s-a_i$ are $9/4-n,7/4-n,7/3-n,5/3-n,2$. Consequently all
+their rising factorials are units as well. Among pairs drawn from
+the first four parameters, two sums equal $1$. The four others
+are $b/12$ with $b\in\{5,11,13,19\}$. A factor $12k+b$ occurring
+in the numerator is odd and below $12n<3p$. Hence it contributes
+exactly when it equals $p$. There is just one possible $b$ modulo
+$12$, and the multiplicity is
+\[
+ \max(0,n-1-(p-b)/12)=\max(0,n-s_p).
+\]
+The equality follows by taking $p$ in each of the four residue
+classes modulo $12$.
+
+For the rank, all the shifts are odd and below $p/2$.
+By \cite[Lemma 3.1]{O} the matrix, up to multiplication of the
+rows by units, is a sum modulo $p$ of $s_p$ matrices of rank at most one.
+The interior correction vanishes on the odd block for every such prime.
+Thus the nullity is at least $\max(0,n-s_p)$. It is at most the
+valuation of the determinant by row reduction, so equality holds.
+\end{proof}
+
+\newpage
+\section{The first poles in the odd block}
+The rank formula extends below $4n$ after the first pole scalings.
+For $3n<p<4n$ put $d_a=p$ when $a\in O$ exceeds $p/2$
+and $d_a=1$ otherwise. Let $D_p=\operatorname{diag}(d_a)$ and
+$U=D_p S_{O,O}D_p$. We claim that
+\[
+ U\in M_n(\Z_{(p)}),\qquad
+ v_p(\det U)=n-s_p,\qquad \rank_{\mathbb F_p}U=s_p.
+\]
+
+For the valuation write $p=4m+\epsilon$, with $\epsilon=1$ or $3$, and
+$b=n-\lfloor(p+1)/4\rfloor$. Thus $b$ counts the scaled coordinates.
+If $p=7$ then $n=2$, and direct substitution in Theorem~\ref{prod}
+gives $v_7(\det S_{O,O})=2$ and $b=0$.
+Otherwise $p\ge11$. In the proof of Theorem~\ref{exactp} the four
+factors with denominator $12$ still contribute $n-s_p$.
+Although $3p$ can now be below $12n$, none of their numerators
+is a multiple of three. The Vandermondes are units since the sums
+and differences of odd shifts are even and less than $2p$ in
+absolute value. The factors with denominator three remain units.
+The only changes come from $d(r)$ and terms with denominator four.
+
+If $b=0$ none of these contributes. For $b\ge1$ put
+$\delta=1$ if $p\equiv1\bmod4$ and $\delta=-1$ otherwise.
+The following table gives every occurrence of $\pm p$ in the
+numerators of the rising factorial factors with denominator four,
+after multiplication by four. The multiplicity counts the number of
+indices $j$ in Theorem~\ref{prod} whose product includes the indicated
+offset $h$.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Source & Equality & Offset $h$ & Multiplicity\\
+\midrule
+Numerator & $4-\delta-4n+4h=-p$ & $b-1$ & $n-b$\\
+Denominator & $8-\delta-4n+4h=-p$ & $b-2$ & $n$ if $b\ge2$, else $0$\\
+Denominator & $8+\delta-4n+4h=p$ & $2n-b-2$ & $b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the ranges are $0\le h<j$ and $0\le h<n-1+j$,
+respectively, and the other sign choices give no integral offsets
+in range. The factor $d(r)^n$ contributes $-n$ exactly when
+$b=1$, since then $p$ is $4n-3$ or $4n-5$. Thus the total
+change is $-2b$ and the coordinate scalings restore $2b$.
+
+For the rank take $T_p=\{t\in2\Z:p/3<t<p/2\}$.
+Each scaled index $a$ has $t=p-a\in T_p$, since $a<2p/3$.
+Its only nonintegral terms in $g_1,g_2$ are $2/p,4/p^2$.
+In particular $U$ is integral at $p$, as distinct odd shifts have
+distinct squares modulo $p$. Define vectors indexed by $T_p$ by
+\[
+ v_a(t)=\frac1{t^2-a^2}\quad(a<p/2),\qquad
+ v_a=\frac1{p-a}\mathbf e_{p-a}\quad(a>p/2).
+\]
+Then $U_{ac}\equiv\sum_{t\in T_p}(-2t)v_a(t)v_c(t)\bmod p$.
+For two unscaled indices this is \cite[Lemma 3.1]{O}.
+At a scaled $a$ the diagonal entry reduces to $2/a$, the entry
+against an unscaled $c$ to $2/(c^2-a^2)$, and the entry against
+a distinct scaled index to zero, just as in the displayed sum.
+The rank is therefore at most $s_p$, and the valuation gives
+the matching lower bound.
+
+\newpage
+\section{A rank test with unequal index sets}
+We now use the interval identity directly. The resulting exact
+congruence shows which primes attain the rank bound, even for some
+nonsymmetric minors. Let $p\ge5$ be prime, $q=(2^{p-1}-1)/p\bmod p$,
+$T=\{t\in2\Z:p/3<t<p/2\}$ and $s=|T|=s_p$.
+Take lists of distinct positive odd indices $O_R,O_C$ below $p/2$
+and distinct positive even indices $E_R,E_C$ below $p/3$,
+with distinctness required within each list only. For lists $I,J$
+put $K(I,J)=((j^2-i^2)^{-1})_{i\in I,j\in J}$ over $\Fp$ when defined.
+Concatenation is denoted by a comma within parentheses.
+
+\begin{theorem}\label{rect}
+Write $a=|E_R|$, $b=|E_C|$. If $|O_R|=s+b$ and $|O_C|=s+a$,
+set $R=(O_R,E_R)$ and $C=(O_C,E_C)$. Then in $\Fp$,
+\begin{align*}
+ \det S_{R,C}
+ ={}&(-1)^{ab}(2q)^{a+b}
+ \left(\prod_{t\in T}(-2t)\right)\\
+ &{}\cdot\det K(O_R,(T,E_C))\det K(O_C,(T,E_R)).
+\end{align*}
+For $a+b>0$ this determinant vanishes exactly when $p$ is
+Wieferich. The rank is then $s$.
+\end{theorem}
+\begin{proof}
+All indices are ordinary in \cite[Lemma 3.1]{O}. Divide its identity
+by the row factor $2i$. The result is
+\[
+ S_{R,C}=K(R,T)\operatorname{diag}(-2t)K(C,T)^{\mathsf T}
+ +2q\begin{pmatrix}
+  0 & K(O_R,E_C)\\
+  K(O_C,E_R)^{\mathsf T}&0
+ \end{pmatrix}.
+\]
+The sign in the lower left uses both the interchange of
+parities and the reversal of the difference of squares.
+Write $U=K(O_R,(T,E_C))$ and $V=K(O_C,(T,E_R))$.
+Both are invertible by the Cauchy determinant formula, since the
+squared nodes on each side are distinct and disjoint from those
+on the other. Multiply the odd rows by $U^{-1}$ and the odd columns
+on the right by $V^{-\mathsf T}$. With row groups of sizes $s,b,a$
+and column groups $s,a,b$, the resulting array has the form
+\[
+ \begin{pmatrix}
+  D&0& *\\
+  0&0&2q I_b\\
+  *&2q I_a&*
+ \end{pmatrix},\qquad D=\operatorname{diag}(-2t).
+\]
+Expanding along the middle rows and middle columns proves the
+identity. When $q=0$ the original factorization and the invertible
+first block give rank exactly $s$.
+\end{proof}
+
+\section{Consequences for the density method}
+For the matrices of \cite{E}, let $A,B,H$ be the even integers
+defining the two cutoffs on each side. The rows have even and
+odd cutoffs $A-H,B+H$, the columns $A+H,B-H$, and $L$ includes
+the row factors and least common multiple scalings there.
+Take $p>2(A+H)$ and
+$m=(B-H)/2\ge s$. The scaled matrix $L$ has rank exactly $s$
+modulo $p$ at a Wieferich prime. Indeed the upper bound follows
+from the low rectangle argument in \cite{E} since all indices are
+below $p/2$. For the lower bound take $s$ common odd indices in
+Theorem~\ref{rect} with $a=b=0$. Their scalings are units.
+At a non-Wieferich prime the rank is at least
+\[
+ s+2\min\{m-s,\#\{z\in 2\Z:0<z\le A-H,\ z<p/3\}\}.
+\]
+Take $a=b$ equal to the displayed minimum and choose the
+corresponding submatrix. All its scalings are units as well.
+Thus when the minimum is positive, the two cases have different
+ranks. The test depends on $p$ and gives no extra divisibility at a
+Wieferich prime beyond the rank bound already used in \cite{E}.
+
+
+In fact, at such a Wieferich prime the first $m$ Smith factors of
+$L$ have valuations
+\[
+ \underbrace{0,\ldots,0}_{s},
+ \quad\underbrace{1,\ldots,1}_{m-s}
+\]
+in nondecreasing order. The leading odd principal minor on the first
+$m$ odd integers has valuation $m-s$ by Theorem~\ref{exactp},
+since $p>4m$ and its scalings are units. The sum of the first $m$
+valuations is at most the valuation of any minor of order $m$,
+by the determinantal divisor formula. The rank calculation forces
+at least $m-s$ in that sum and proves equality. Any improvement
+over the rank estimate in the determinant valuation must therefore
+come from the remaining factors.
+
+\subsection*{Finite checks}
+The programs \texttt{verify\_product.py} and
+\texttt{verify\_mixed.py} compare the formulas to direct evaluations.
+They check 2,752 rational products, 565 odd-block valuations and
+ranks, and 684 mixed examples at small primes. Two additional tests
+use $a=3$, $b=5$ in Theorem~\ref{rect}. The computed values are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$& Order & Rank modulo $p$ & Determinant modulo $p$\\
+\midrule
+1093&99&91&0\\
+3511&300&292&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These tests check implementations and examples. The preceding
+arguments establish the identities for general parameters.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{B} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes},
+\href{https://arxiv.org/abs/2612.09531v1}{arXiv:2612.09531v1}.
+\bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
+\href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}.
+\bibitem{E} F. Slaughter, \emph{Nonsymmetric determinants and the density
+of base-2 Wieferich primes}, companion research draft.
+\end{thebibliography}
+\endgroup
+\end{document}
