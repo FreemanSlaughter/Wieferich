@@ -1,0 +1,5 @@
+Theta transformations across both parities 1248
+Coset identities 80896
+Even-twist Parseval checks 30
+Distinct off-diagonal frequencies counted by prime 172
+All finite assertions passed.

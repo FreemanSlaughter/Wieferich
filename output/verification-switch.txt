@@ -1,0 +1,5 @@
+across orders 336
+projections 268
+switches 129108
+two-level sieves 162
+All finite assertions passed.

@@ -15,6 +15,14 @@ These research drafts give proposed upper bounds on the relative upper density o
 
 ## Weighted moments of Fermat quotient characters
 
+[Multiplicative orders and twisted moments](output/pdf/orders.pdf) gives three results about the weighted moment.
+
+- Theorem 1 shows that reduced ratios with height at least $\exp((\log Q)^\beta)$ for fixed $\beta>13/18$ and order at most $Q^{2/3}(\log Q)^{0.09}$ contribute $o(\log Q)$ to the mean.
+- Theorem 2 gives the sharp mean $(2+o(1))\log Q$ after averaging over additional twists modulo $p$. It holds uniformly over cosets and both parities when the even subgroup order $d$ dividing $p-1$ satisfies $d\le\sqrt Q\exp(- (\log Q)^b)$ for fixed $9/14<b<1$. The original family has $d=p-1$ and remains outside this range.
+- Theorem 3 relates the variance across individual even twists to the moment at $\sigma=1$. A mean variance tending to zero would imply density zero for every fixed integer base.
+
+Run `python3 verify_switch.py` for [exact checks](output/verification-switch.txt) of the order, projection, factor switching and sieve arguments. Run `python3 verify_twists.py` for [numerical checks](output/verification-twists.txt) of the theta transformations, character averages and variance identity on finite sums.
+
 [Small ratios and the Fermat quotient moment](output/pdf/packing.pdf) improves the proposed pointwise bound to $O(p^{1/4}(\log p)^{1/4})$. At Wieferich primes for a fixed base $a$ it becomes $O_a(p^{1/4}(\log p)^{-1/4})$. Each multiplicatively independent fixed rational in the kernel saves a further factor of $\sqrt{\log p}$ relative to the unrestricted bound. Theorem 1 gives a uniform estimate in terms of the number of reduced fractions of height at most $p^{0.001}$ in the kernel. Theorem 2 treats shifted moments.
 
 Run `python3 verify_packing.py` for [finite checks](output/verification-packing.txt) of the fourth moment identity, packing and multiplicative energy inequalities. The tests use scaled examples at 89 primes.
@@ -112,7 +120,7 @@ Each note is self-contained as a TeX source. The collection includes previously 
 
 ```
 mkdir -p output/pdf
-for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing reflected extension barrier product partitions
+for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing orders reflected extension barrier product partitions
 do
     latexmk -pdf -outdir=output/pdf "$note.tex"
 done
