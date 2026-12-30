@@ -35,12 +35,15 @@ Freeman Slaughter\\[-1pt]
 \end{center}
 
 \begin{abstract}
-We adapt Bachmann's determinant to the Fermat quotient of $3$. The
-row and column sets share the multiples of three and have different
-remaining residue classes. Unequal cutoffs yield a large contribution
-at two. Reflection and simultaneous row and column operations give
-additional local divisibility at odd primes. A Fourier calculation
-provides a nonzero minor of codimension $O(\log n)$.
+We obtain a lower relative density greater than $6.53491\%$ for
+base-$3$ non-Wieferich primes. With weight $(\log p)/p$ the lower
+bound is $10.317538\%$. Both bounds more than double Koide's
+corresponding estimates of $3.0467\%$ and $5.0390\%$.
+We use different cutoffs for multiples of three and the other
+indices in a determinant with distinct row and column sets.
+The unequal cutoffs increase divisibility at two. Reflection
+and simultaneous row and column operations give further
+divisibility at odd primes.
 \end{abstract}
 Let $\W$ be the primes $p>3$ for which $p^2\mid 3^{p-1}-1$, and $\N$
 the remaining primes $p>3$. Write $W_3(X)=\#(\W\cap[1,X])$.
@@ -53,6 +56,16 @@ We have
 \]
 Both bounds hold for each fixed base $\pm3^k$ with $k\ge1$.
 \end{theorem}
+Koide \cite[Theorem 1.1]{K} obtained lower bounds
+$12A/(81-8A)$ and $A/4$ for the natural and weighted lower
+densities of $\N$, where $A=(23-18\log 3)/16$. Our bounds
+for $\N$ follow by taking complements in Theorem~\ref{th}.
+We use the same interval $(p/2,3p/4)$ and residue classes
+modulo three as Koide \cite[Sections 2--3]{K}. Here the cutoffs
+for the common and remaining indices are in the ratio $3:2$.
+A Fourier calculation gives a nonzero minor of codimension
+$O(\log n)$.
+
 We use ideas from Matsusaka and Bachmann \cite{M,B}, the density
 argument in \cite{S}, and the pole scalings, reflection and numerical
 combinations in \cite{D,O}. The theorem leaves relative density zero
@@ -851,6 +864,9 @@ which proves Theorem~\ref{th}. \hfill$\square$
 \href{https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999}{Diderot, 16 December 2026}.
 \bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
 \href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Sections 3--5 and 7--8.
+\bibitem{K} A. Koide, \emph{A Positive Lower Density for Non-Wieferich Primes to Base Three},
+Figshare, 24 December 2026,
+\href{https://doi.org/10.6084/m9.figshare.35491330.v1}{doi:10.6084/m9.figshare.35491330.v1}.
 \bibitem{S} \emph{On the density of base-2 Wieferich primes}, unpublished note, Proposition 1.
 \end{thebibliography}
 \endgroup

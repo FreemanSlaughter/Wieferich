@@ -6,6 +6,8 @@ These are research drafts for verification. The proposed bounds need independent
 
 ## Results
 
+[Ogarko’s Theorem 1.1](https://doi.org/10.5281/zenodo.25727924) gives a lower density above 2.05% for base-5 non-Wieferich primes. The proposed lower bound of **2.87935%** counts only primes congruent to ±1 modulo 5 in the numerator, with all primes in the denominator.
+
 - [Base 5](output/pdf/base5.pdf) gives a proposed upper relative density below **0.9712065** for base-5 Wieferich primes. The upper bound with weights log(p)/p is **0.9509125**. Both bounds hold for every fixed base of the form ±5^k with k a positive integer. Section 5 explains the role of the three polynomial blocks. Section 6 combines the divisibility estimates and the 16 scales.
 - [Averages over bases](output/pdf/varying.pdf) bounds the mean proportion of Wieferich primes up to X over integer bases from 5 through H. It tends to zero if log(H)/log(log(X)) tends to infinity. For H = (log(2X))^3 the upper limit is below 0.34352 using Ogarko's Theorem 1.1. A separate estimate bounds the upper limit of the mean over bases 5, 10 and 20 by 7/9.
 

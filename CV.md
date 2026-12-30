@@ -1,0 +1,1 @@
+**[Wieferich prime densities](https://github.com/FreemanSlaughter/Wieferich) · Research preprints.** Developed determinant methods that more than double Koide’s natural and weighted lower bounds for base-3 non-Wieferich primes and raise Ogarko’s base-5 lower bound by 40.5%.

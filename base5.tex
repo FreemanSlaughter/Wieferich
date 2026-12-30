@@ -35,13 +35,14 @@ Freeman Slaughter\\[-1pt]
 \end{center}
 
 \begin{abstract}
-We give a determinant argument for a positive proportion of primes
-$p\equiv\pm1\pmod 5$ satisfying $5^{p-1}\not\equiv1\pmod {p^2}$.
-The two shifted harmonic sums at fifths give two parameters.
-Three polynomial blocks allow one parameter to remain free when the
-Fermat quotient vanishes. A Fourier estimate controls the rank over
-the rationals, while interpolation on a single residue class limits
-the denominator at $5$.
+We raise Ogarko's lower bound for the relative density of
+base-$5$ non-Wieferich primes from $2.05\%$ to $2.87935\%$,
+an increase of about $40.5\%$. We count only primes
+$p\equiv\pm1\pmod 5$ in the numerator and use all primes
+in the denominator. The corresponding lower bound with
+weight $(\log p)/p$ is $4.90875\%$. Three polynomial blocks
+allow one of the two parameters from shifted harmonic
+sums at fifths to remain free when the Fermat quotient vanishes.
 \end{abstract}
 
 For a fixed integer $a$ with $|a|>1$ and an odd prime $p\nmid a$, write
@@ -64,7 +65,11 @@ In particular, for each fixed $a=\pm5^k$ with $k$ a positive integer,
        \sum_{\substack{p\le X\\p\in\W_a}}\frac{\log p}{p}<0.9509125.
 \]
 \end{theorem}
-The first bound for $\N$ uses all primes in the denominator.
+Ogarko \cite[Theorem 1.1]{O5} proved a lower bound of
+$41/2000$ for the lower relative density of all base-$5$
+non-Wieferich primes by averaging two shifts. The first bound
+of Theorem~\ref{th} increases this by $0.82935$ percentage
+points while restricting the numerator to $\mathcal F$.
 Among primes in $\mathcal F$ the corresponding lower bound is
 $0.057587$, by the prime number theorem in arithmetic progressions.
 By partial summation the weighted upper bound holds also with
@@ -837,7 +842,7 @@ Its integral with the residue-class factor is
  =\tfrac5{336}+\tfrac58+\tfrac{125}{24}=\tfrac{655}{112}.
 \]
 
-\section{From the determinant to densities}
+\clearpage\section{From the determinant to densities}
 We combine the preceding estimates with \eqref{eq:arch}. For
 $x=p/m<5/2$ use the estimate of Section~4, including the saving
 for $p\in\mathcal F$. In the overlap $15/7<x<5/2$ the resulting
@@ -883,7 +888,7 @@ $2A_0/p$, by substituting $x=p/t$. Consequently
  \ge\frac{A_0-R_0}{2A_0}>0.0490875 .
 \]
 
-\subsection*{Ordinary relative density}
+\clearpage\subsection*{Ordinary relative density}
 For $0\le i\le15$ put
 \[
  s_i=28.62204\cdot 6.097857^i,\qquad
@@ -920,6 +925,9 @@ $\sum_{p\le X}(\log p)/p\sim\log X$ proves Theorem~\ref{th}.
 \href{https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999}{Diderot, 16 December 2026}.
 \bibitem{O} V. Ogarko, \emph{More than one third of primes are non-Wieferich},
 \href{https://arxiv.org/abs/2612.36233v2}{arXiv:2612.36233v2}, Sections 3--5 and 7--8.
+\bibitem{O5} V. Ogarko, \emph{Positive lower natural density of base-5 non-Wieferich primes},
+Zenodo, 28 December 2026,
+\href{https://doi.org/10.5281/zenodo.25727924}{doi:10.5281/zenodo.25727924}.
 \bibitem{S} \emph{On the density of base-2 Wieferich primes}, unpublished note, Proposition 1.
 \bibitem{Ni} Y. Nishibuchi, \emph{Infinitude of non-Wall-Sun-Sun primes:
 at least $4.07\%$ of primes are non-Wall-Sun-Sun primes},

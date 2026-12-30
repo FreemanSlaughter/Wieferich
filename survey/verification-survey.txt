@@ -1,0 +1,4 @@
+Independent full C++ search through 2147483648 agrees for each base.
+Verified all 31 prime counts and table rows through 2147483648.
+Verified primality and the congruence for all 8 listed hits.
+Independent exhaustive Python search through 1048576 agrees for each base.

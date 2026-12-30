@@ -2,7 +2,21 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-These research drafts give proposed upper bounds on the relative upper density of Wieferich primes. They do not settle density zero or cover all fixed bases. The numerical density certificates use exact arithmetic. The mathematical proofs still require external review. No claim of priority is made.
+The [base-3 draft](output/pdf/base3.pdf) **more than doubles both of Koide’s lower bounds** for the density of non-Wieferich primes. The [base-5 draft](output/pdf/base5.pdf) **raises Ogarko’s lower bound by about 40.5%**. The drafts use no conjectural assumptions. The numerical certificates use exact arithmetic, and the proofs await independent review. Density zero for Wieferich primes at any fixed integer base greater than one remains open here.
+
+## Lower bounds for non-Wieferich primes
+
+| Base and density | Earlier lower bound | Proposed lower bound | Earlier result |
+| --- | ---: | ---: | --- |
+| 3, natural | 3.0467% | **6.53491%** | [Akihiro Koide, Theorem 1.1](https://doi.org/10.6084/m9.figshare.35491330.v1) |
+| 3, weighted | 5.0390% | **10.317538%** | [Akihiro Koide, Theorem 1.1](https://doi.org/10.6084/m9.figshare.35491330.v1) |
+| 5, natural | 2.05% | **2.87935%** | [Vitaliy Ogarko, Theorem 1.1](https://doi.org/10.5281/zenodo.25727924) |
+
+Natural lower density uses all primes in the denominator. For base 5, even the subset of non-Wieferich primes congruent to $1$ or $-1$ modulo $5$ gives the stated bound. Its weighted lower bound is **4.90875%**. Weighted density uses the sum of $(\log p)/p$ over the indicated primes up to $X$, divided by $\log X$. The comparisons are between lower bounds. They do not assume that the densities exist.
+
+## Upper bounds for Wieferich primes
+
+Taking complements gives the bounds below. For base 2 the [reflected determinant argument](output/pdf/reflected.pdf) lowers [Ogarko’s upper bound](https://arxiv.org/abs/2612.36233v2) from 0.663232425 to **0.6632319065888**.
 
 | Base | Upper bound | Document |
 | --- | --- | --- |
@@ -10,7 +24,7 @@ These research drafts give proposed upper bounds on the relative upper density o
 | 2 | 0.6632321441158 | [Nonsymmetric determinants](output/pdf/extension.pdf) · [Collected proofs](output/pdf/base2-collection.pdf) |
 | 2 | 0.663232301874 | [Short note](output/pdf/base2.pdf) |
 | 2 | 0.663232301768 | [Short note and supplement](output/pdf/base2-with-supplement.pdf) |
-| 3 | 0.9346509 | [Base-3 note](output/pdf/base3.pdf) |
+| 3 | **0.9346509** | [Base-3 note](output/pdf/base3.pdf) |
 | 5 | **0.9712065** | [Base-5 note](output/pdf/base5.pdf) · [Verification](BASE5.md) |
 
 ## Weighted moments of Fermat quotient characters
@@ -85,7 +99,11 @@ The larger family of all possible nonsymmetric determinants is outside the scope
 
 The base-2 bounds use [Vitaliy Ogarko, More than one third of primes are non-Wieferich, v2](https://arxiv.org/abs/2612.36233v2). The short argument uses eight cutoff choices and 50 scales. The supplement gives a separate proof of the improved cost at the first cutoff, using unequal row and column sets. Its local argument relies in particular on Ogarko's Lemmas 6.5 and 6.6. The supplementary estimate gives an upper bound of 0.525417350881 for the logarithmically weighted upper density. The model set in the two notes explains why even the improved numerical inequalities alone allow a positive density.
 
-The base-3 note uses common multiples of three, different nonzero residue classes and a large nonzero minor. It gives a lower relative density exceeding 0.0653491 for non-Wieferich primes, and a weighted lower bound of 0.10317538. For each base the bounds also hold for its signed positive powers. The weighted density here uses the sum of log(p)/p divided by log(X).
+The base-3 argument uses Koide’s interval and residue classes with cutoffs in the ratio 3 to 2 for the common and remaining indices. For each of the three bases, the bounds also hold for its signed positive powers.
+
+## Finite prime survey
+
+Two independent searches through $2^{31}$ agree on the counts of odd Wieferich primes. There are **2 in base 2, 2 in base 3 and 4 in base 5** among the 105,097,565 primes through that cutoff. The [survey](survey/README.md) includes counts on successive intervals, source code and checks. A finite cutoff gives no upper bound on the limiting density.
 
 ## Checking the calculations
 
