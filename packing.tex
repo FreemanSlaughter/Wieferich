@@ -1,0 +1,384 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Small ratios and the Fermat quotient moment},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Small ratios and the Fermat quotient moment}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\Large\bfseries Small ratios and the Fermat quotient moment}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+A sieve on one variable in a long rectangle improves the upper
+bound for the weighted second moment from $p^{1/4}(\log p)^{1/2}$
+to $p^{1/4}(\log p)^{1/4}$ up to absolute factors. At a Wieferich
+prime for any fixed base the exponent of the logarithm decreases
+to $-1/4$. More generally each independent fixed rational in the
+kernel saves another half power of the logarithm. We prove a
+uniform version in terms of the number of small rational elements
+of the kernel. The logarithmic mean required for density zero
+remains open.
+\end{abstract}
+For odd primes $p$ put $q_p(n)=(n^{p-1}-1)/p\bmod p$ for $p\nmid n$.
+Write $e(t)=\exp(2\pi it)$ and let
+$\chi_{p,h}(n)=e(hq_p(n)/p)$ on the units and zero elsewhere.
+For $1\le h<p$ these characters are even and primitive modulo $p^2$,
+since $q_p(-1)=0$ and $q_p(1+p)=-1$. We study
+\[
+ \mathcal M_{\sigma,p}=\frac1p\sum_{h=1}^{p-1}
+ \frac{\int_{\mathbb R}|\Gamma((\sigma+it)/2)L(\sigma+it,\chi_{p,h})|^2\,dt}
+ {\int_{\mathbb R}|\Gamma((\sigma+it)/2)|^2\,dt},
+ \qquad \mathcal M_p=\mathcal M_{1/2,p}.
+\]
+Let $\mathcal P_Q$ be the primes in $(Q/2,Q]$. A bar and subscript
+$Q$ denote their arithmetic mean. Let $D_p(T)$ count ordered pairs
+$m,n\in[1,T]\cap\mathbb Z$ with $p\nmid mn$ and $q_p(m)=q_p(n)$,
+and $A_p(T)$ the count of coprime pairs. For $T<p$ write
+$C_p(T)=D_p(T)$. All logarithms are natural.
+
+Write $R=\log p$. A positive reduced fraction $u/v$ has height
+$\max(u,v)$ and quotient $q_p(u)-q_p(v)$ when $p\nmid uv$.
+Thus $A_p(T)$ counts kernel fractions of height at most $T$.
+
+\begin{theorem}\label{main}
+Let $K_0=A_p(p^{0.001})$. For any fixed $B>0$ and $0<\eta<1$ put
+\[
+ K=\max\big\{K_0^{1-\eta},\ \min(K_0,R^B)\big\}.
+\]
+Then
+\[
+ \mathcal M_p\ll_{B,\eta}p^{1/4}R^{1/4} K^{-1/2}.
+\]
+In particular $\mathcal M_p\ll p^{1/4}R^{1/4}$. If $r$ fixed
+multiplicatively independent positive rationals $a_1,\ldots,a_r$
+belong to the kernel, then
+\[
+ \mathcal M_p\ll_{a_1,\ldots,a_r}p^{1/4}R^{1/4-r/2}.
+\]
+\end{theorem}
+
+Indeed, if their heights are at most $H\ge2$, all products
+$\prod a_i^{j_i}$ for $0\le j_i\le 0.001R/(r\log H)$ are distinct
+and counted by $K_0$. Take $B=r$ in the theorem. This argument even
+allows varying rationals, with a factor $(\log H)^{r/2}$ on the
+right and an implied constant depending only on $r$.
+
+\smalltitle{Relation to density.}
+By \cite[Theorem 3]{D}, the mean upper bound
+$\overline{\mathcal M}_Q\le(2+o(1))\log Q$ suffices for density
+zero at every fixed integer base. Our upper bound retains a power
+of $Q$ even on restriction to the primes of interest. The restriction
+exploits an obstruction to many large ratios coexisting with small ones.
+
+\section{A fourth moment over primes}
+Drop $p$ from $A_p,D_p$ locally and take all norms on $h\bmod p$
+with uniform probability, including the principal character.
+Write $S_{\mathcal L}(h)=\sum_{n\in\mathcal L}\chi_{p,h}(n)$
+and $S_X=S_{[1,X]\cap\Z}$.
+
+\begin{lemma}\label{four}
+For $p^{0.66}\le X\le p^{0.79}$ and any subset $\mathcal L$
+of the primes in $(p^{0.38},X]$,
+\[
+ \|S_{\mathcal L}\|_4^4\ll X^4/(pR^3).
+\]
+\end{lemma}
+Only one of two products of primes needs a sieve majorant. On
+the other side one retains the exact mass, gaining a factor $R$
+over the estimate in \cite[Section 1]{M}.
+
+\begin{proof}
+Let $p^{1.32}\le U,V\le p^{1.58}$. Give the integers $1\le m\le U$
+arbitrary weights $0\le a_m\le 2$, and put
+$A_0=\sum_{m\le U,\,p\nmid m}a_m$.
+Let $F$ be fixed, even, smooth, nonnegative, supported on $[-2,2]$,
+and at least one on $[0,1]$. Put $I=\int_0^\infty F(x)\,dx$.
+For $d\le p^{0.002}$ and any $c\bmod p$ we have
+\begin{equation}\label{one}
+ \sum_{\substack{m\le U,\ n\ge1,\ p\nmid mn \\
+ q_p(m)-q_p(n)=c}} a_m F(dn/V)
+ =\frac{IV}{dp}A_0+O\left(\frac{UV}{dp}p^{-0.03}\right).
+\end{equation}
+The principal term in character orthogonality gives this main term
+up to the stated error. For the other terms, the mean square over $h$
+of the $m$ sum is at most $4D(U)\le U^2p^{-1+o(1)}$ by the initial
+packing estimate of \cite[Section 1]{M}. For $h\ne0$ Poisson summation
+on the $n$ sum, using the primitivity and evenness of $\chi_{p,h}$,
+gives
+\[
+ \epsilon_h\frac{V}{dp}\sum_{r\ge1}\widehat F(rV/(dp^2))
+ \overline{\chi_{p,h}(r)},\qquad |\epsilon_h|=1 .
+\]
+This sum can be truncated at $p^{0.71}$ with error $O(p^{-10})$
+by rapid decay. Thus its mean square, including the prefactor but
+excluding $h=0$, is $\ll (V/(dp))^2 D(p^{0.71})
+\le(V/(dp))^2p^{0.92+o(1)}$ by the same estimate. Cauchy--Schwarz
+proves \eqref{one}.
+
+Set $z=p^{0.001}$. For $P^-$ denoting least prime factor, with
+$P^-(1)=\infty$, we conclude that
+\[
+ \sum_{\substack{m\le U,\ n\le V,\ p\nmid mn \\
+ q_p(m)-q_p(n)=c,\ P^-(n)>z}}a_m
+ \ll \frac{VA_0}{pR}+\frac{UV}{p}p^{-0.02}.
+\]
+Use the Selberg weights of \cite[Section 1]{M}. These satisfy
+$\lambda_1=1$, $|\lambda_b|\le b$ for $b\le z$, and
+$\sum_{b,e\le z}\lambda_b\lambda_e/[b,e]\ll1/R$.
+Majorize the restriction on $n$ by the square of the divisor sum of
+these weights. For the term indexed by $b,e$ apply \eqref{one} with
+$d=[b,e]$ and a translated $c$. The total error is
+$\ll (UV/p)p^{-0.03} z^4$.
+
+Now fix
+$p^{0.66}\le X\le p^{0.79}$. Take $U=V=X^2$ and
+$a_m$ the number of ordered representations of $m$ by a product of
+two primes in $\mathcal L$. Then $a_m\le2$ and $A_0\ll U/R^2$.
+The other prime product has no prime divisor $\le z$ and multiplicity
+at most two. Applying the last bound with $c=0$ gives
+\begin{equation}\label{prime4}
+ \|S_{\mathcal L}\|_4^4\ll X^4/(pR^3).
+\end{equation}
+\end{proof}
+
+\section{Packing with small ratios}
+For the rest of the proof constants may depend on $B,\eta$.
+Write $Z=p^{0.245}$. We will use the following inequality
+simultaneously for all the short factors in the later decomposition.
+
+\begin{lemma}\label{grow}
+Let $1\le x\le p^{0.12}$ and $Y=(4x)^2$. Then
+\[
+ A(Z)\gg K x^{-1/20} A(Y).
+\]
+\end{lemma}
+\begin{proof}
+For sufficiently large $p$ one has $Y\le Z$.
+First prove the estimate with $K_0^{1-\eta}$ in place of $K$.
+For any fixed integer $k$ and any finite set $\mathcal F$ of
+positive reduced fractions of height at most $Y$, there is a subset
+$\mathcal F'$ of size $\gg_{k,\epsilon}|\mathcal F|x^{-\epsilon}$
+such that all products of $k$ members remain reduced before any
+cancellation. Color primes randomly in two colors, keeping fractions
+with all numerator primes in the first color and all denominator
+primes in the second. The claim follows from expectation and
+$2^{\omega(uv)}\ll_\epsilon x^\epsilon$ for $u,v\le Y$, where
+$\omega$ counts distinct prime divisors. The number of representations
+of each product within the subset is $\ll_{k,\epsilon} x^\epsilon$
+by the fixed-order divisor bound.
+
+Choose a fixed $k\ge 1/\eta$. If $Y^k\le Z$, apply the preceding
+argument to all the fractions counted by $A(Y)$. Taking $\epsilon$
+sufficiently small yields
+\[
+ A(Y)\ll x^{1/20} A(Z)^{1/k}.
+\]
+Now use $A(Z)\ge K_0$. If $Y^k>Z$ then $x\ge p^{0.1/k}$
+for sufficiently large $p$. Let $\mathcal U,\mathcal V$ be the
+sets counted by $A(Y),K_0$ respectively. Choose subsets
+$\mathcal U',\mathcal V'$ by the same coloring argument separately
+with twofold products, now losing at most $p^{o(1)}$ in size and
+multiplicity. The number of quadruples $uv=u'v'$ from the two
+subsets is at most
+\[
+ \sqrt{E(\mathcal U')E(\mathcal V')}
+ \le p^{o(1)}|\mathcal U'||\mathcal V'|,
+\]
+where $E$ counts equal twofold products inside a set. The first
+inequality follows by Cauchy--Schwarz on the ratios $u/u'=v'/v$.
+By a second Cauchy--Schwarz the product set has size at least
+$A(Y)K_0 p^{-o(1)}$. Its reduced elements have height at most
+$Yp^{0.001}\le Z$ and quotient zero. Since $p^{o(1)}\le x^{1/20}$
+in this case, this proves the first estimate.
+
+For the estimate with $\min(K_0,R^B)$, the case $x\ge R^{20B}$
+follows from monotonicity. Otherwise choose an integer $j>81B+2$.
+Consider the prime exponent vectors of the fractions of height
+at most $Y$ in the kernel. If their rank over $\mathbb Q$ is
+less than $j$, restriction to at most $j$ prime coordinates is
+injective on their span, by a nonsingular minor. Each coordinate
+is bounded by $\log_2 Y$ in absolute value. Thus
+$A(Y)\ll_j(1+\log x)^j\ll_j x^{1/20}$, which suffices.
+If the rank is at least $j$, products of $j$ independent fractions
+with exponents from $0$ to $\lfloor\log Z/(j\log Y)\rfloor$ give
+\[
+ A(Z)\gg_j(R/\log Y)^j \gg_B R^B A(Y),
+\]
+since $\log Y\ll_B \log R$ and $A(Y)\le Y^2\le256R^{80B}$.
+\end{proof}
+
+\section{Critical heights}
+Let $p^{0.748}\le T\le p^{0.752}$, and set
+\[
+ U=\sqrt p\,R^{3/2},\qquad P=p/K,\qquad
+ T_*=\sqrt{PU},\qquad F_*=\sqrt{P/U}.
+\]
+Here $1\le K\le p^{0.001}$ for all sufficiently large $p$.
+Indeed $K_0\le p^{0.001+o(1)}$ by taking $1000$-fold products
+as above, since $A(p)\le p-1$. This last inequality follows
+from injectivity into the kernel modulo $p^2$ by cross
+multiplication. The kernel has size $p-1$ since $q_p(1+p)=-1$.
+
+\begin{lemma}\label{height}
+In the stated range
+\[
+ A(T)/T\ll F_* \min\{(T/T_*)^{1/2},(T_*/T)^{1/2}\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal E$ consist of the integers up to $T$ that are at most
+$p^{0.06}$ or have a divisor in $[p^{0.06},p^{0.38}]$.
+By the medium-divisor estimate and initial packing in
+\cite[Section 1]{M},
+\[
+ \|S_{\mathcal E}\|_2^2\ll T p^{0.235+o(1)},\qquad
+ D(T)\le T p^{0.25+o(1)}.
+\]
+Thus the number of pairs involving an element of $\mathcal E$
+is $\ll T p^{0.2425+o(1)}$ by Cauchy--Schwarz. After division
+by $T$ this is admissible, since $F_*\ge p^{0.2495+o(1)}$ and
+$p^{-0.003}\le T/T_*\le p^{0.003}$.
+
+Every remaining integer is $m\ell$ with $m<p^{0.06}$ and a
+single prime $\ell>p^{0.38}$. Indeed two such primes would
+exceed $T$ in product, and the smaller prime factors would give
+a forbidden divisor by consecutive multiplication if their
+product reached $p^{0.06}$. Consider the primitive pairs
+$u=m\ell,v=n\ell'$ in dyadic blocks
+$M\le m<2M$, $N\le n<2N$. Necessarily $\ell\ne\ell'$.
+Let $B_{M,N}$ count such pairs with equal quotient and put
+$x=MN$, $Y=(4x)^2$. We have
+\begin{equation}\label{block}
+ B_{M,N}\ll \frac{T^2}{U}\min\{1,x^{-1/2+1/40}\sqrt{A(Y)}\},
+ \qquad B_{M,N}\ll\frac{P x^{3/40}}{\sqrt{A(Y)}}.
+\end{equation}
+
+For the first bound enlarge to independent ranges
+$m\le2M,n\le2N,\ell\le T/M,\ell'\le T/N$ with both primes above
+$p^{0.38}$. Orthogonality bounds the count by the mean of the
+product of the absolute values of four sums. Use Lemma~\ref{four}
+on the prime sums, since $T/M,T/N\in[p^{0.66},p^{0.79}]$.
+For the other sums use the trivial bounds, or use H\"older
+with all four exponents equal to four and
+\[
+ \|S_{2M}\|_4^4\ll_\epsilon M^\epsilon D(4M^2)
+ \ll_\epsilon M^{2+\epsilon}A(Y)
+\]
+and the corresponding estimate at $N$. These follow by counting
+factorizations and then removing common factors. This proves
+the first part of \eqref{block}.
+
+For each ordered prime pair, the possible reduced fractions $m/n$
+have a common quotient. If there are $b$ such fractions, their
+twofold products give $\gg b^2 x^{-1/20}$ distinct rationals by
+the coloring argument. Dividing by the square of a fixed original
+fraction gives kernel elements of height at most
+$(2M)^2(2N)^2=Y$. Hence $b\ll x^{1/40}\sqrt{A(Y)}$.
+Now choose just one $u/v$ for each prime pair present. Multiply
+each choice by every kernel fraction of height at most $Z$.
+The resulting fractions are distinct, since after reduction the
+primes $\ell,\ell'$ can be recovered as the only primes above
+$p^{0.38}$ on their respective sides. The height is at most
+$TZ<p$, so the total is at most $p-1$. Multiplying the bound
+$p/A(Z)$ on the number of prime pairs by the bound for $b$ and
+using Lemma~\ref{grow} proves the second part of \eqref{block}.
+
+Taking the geometric mean of the two estimates involving $A(Y)$
+gives $B_{M,N}/T\ll F_* x^{-1/5}$. Take another geometric mean,
+with $T/U$ for $T\le T_*$ and with $P x^{3/40}/T$ otherwise.
+This gives
+\[
+ B_{M,N}/T\ll F_* x^{-1/16}
+ \min\{(T/T_*)^{1/2},(T_*/T)^{1/2}\}.
+\]
+Sum geometrically over both dyadic variables. This proves the lemma.
+\end{proof}
+
+\clearpage\section{The central and shifted moments}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $P_0=e^{\gamma/2}p/\sqrt{4\pi}$ and write $s=\sqrt{u^2+v^2}$.
+By \cite[Theorem 1]{M},
+\[
+ \mathcal M_p=2\sqrt2\sum_{s\le P_0}\frac{\log(P_0/s)}s+O(1)
+\]
+over all positive reduced kernel fractions $u/v$. Each dyadic
+height range $(T/2,T]$ contributes $\ll R A(T)/T$.
+Outside the critical range $A(T)/T\le p^{0.248+o(1)}$ for
+$T\le p$ by the initial packing in \cite[Section 1]{M}.
+The bound also applies to dyadic endpoints by splitting at the
+two boundaries. Summing Lemma~\ref{height} geometrically inside
+the range gives
+\[
+ \mathcal M_p\ll R F_* + p^{0.248+o(1)}
+ \ll p^{1/4}R^{1/4} K^{-1/2}.
+\]
+\end{proof}
+
+\begin{theorem}\label{shift}
+For each fixed $1/2<\sigma\le 2/3$, the sum of
+$(2/(u^2+v^2))^\sigma$ over reduced kernel fractions of height in
+$[p^{0.748},p^{0.752}]$ is
+\[
+ \ll_{B,\eta,\sigma} p^{1-3\sigma/2} R^{-3\sigma/2} K^{-(1-\sigma)}.
+\]
+In particular this part is $O(R^{-1})$ at $\sigma=2/3$.
+For each fixed $1/2<\sigma<2/3$ the full moment satisfies
+\[
+ \mathcal M_{\sigma,p}\ll_\sigma p^{1-3\sigma/2} R^{-3\sigma/2}.
+\]
+On primes with $r$ fixed independent rationals in the kernel
+one can insert the factor $R^{-r(1-\sigma)}$ in this last bound
+with an implied constant also depending on the rationals.
+\end{theorem}
+
+\begin{proof}
+Each block contributes $\ll_\sigma T^{1-2\sigma}A(T)/T$.
+By Lemma~\ref{height}, after extracting $F_* T_*^{1-2\sigma}$
+the two geometric exponents in $T/T_*$ are $3/2-2\sigma>0$
+below $T_*$ and $1/2-2\sigma<0$ above. This proves the first
+claim. For $\sigma<2/3$ apply the relative formula and the
+fixed power saving outside the critical range from
+\cite[Theorem 3 and its proof]{M}. This saving absorbs any fixed
+logarithmic factor, proving both full moment bounds.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{D} F. Slaughter, \emph{The diagonal in Fermat quotient collisions},
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/diagonal.pdf}{research draft}.
+\bibitem{M} F. Slaughter, \emph{Weighted moments of Fermat quotient characters},
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/moments.pdf}{research draft}.
+\end{thebibliography}
+\endgroup
+\end{document}

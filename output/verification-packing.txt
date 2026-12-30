@@ -1,0 +1,5 @@
+Primes tested including 1093 and 3511 89
+Total representative prime pairs 60
+Total distinct products counted separately by prime 120
+1093 and 3511 [small ratios, representatives, products] [7, 2, 14] [7, 6, 42]
+All finite assertions passed.

@@ -14,6 +14,10 @@ These research drafts give proposed upper bounds on the relative upper density o
 
 ## Weighted moments of Fermat quotient characters
 
+[Small ratios and the Fermat quotient moment](output/pdf/packing.pdf) improves the proposed pointwise bound to $O(p^{1/4}(\log p)^{1/4})$. At Wieferich primes for a fixed base $a$ it becomes $O_a(p^{1/4}(\log p)^{-1/4})$. Each multiplicatively independent fixed rational in the kernel saves a further factor of $\sqrt{\log p}$ relative to the unrestricted bound. Theorem 1 gives a uniform estimate in terms of the number of reduced fractions of height at most $p^{0.001}$ in the kernel. Theorem 2 treats shifted moments.
+
+Run `python3 verify_packing.py` for [finite checks](output/verification-packing.txt) of the fourth moment identity, packing and multiplicative energy inequalities. The tests use scaled examples at 89 primes.
+
 [Weighted moments of Fermat quotient characters](output/pdf/moments.pdf) studies the second moment in Theorem 3 of the diagonal paper. Theorem 1 gives a formula on the critical line in terms of reduced fractions, with bounded absolute error. The resulting upper bound is $O(p^{1/4}\sqrt{\log p})$. The desired mean upper bound of $(2+o(1))\log Q$ and even a fixed multiple of $\log Q$ remain open.
 
 - Theorem 2 extends the collision estimate to short intervals. If $\log T=(\log Q)^{b+o(1)}$ for fixed $0<b\le 1/2$, the mean collision count is at most $T^{2-(5+\sqrt{65})b/10+o(1)}$.
@@ -103,7 +107,7 @@ Each note is self-contained as a TeX source. The collection includes previously 
 
 ```
 mkdir -p output/pdf
-for note in base2 unequal base3 base5 varying uniform collisions diagonal moments extension barrier product partitions
+for note in base2 unequal base3 base5 varying uniform collisions diagonal moments packing extension barrier product partitions
 do
     latexmk -pdf -outdir=output/pdf "$note.tex"
 done
