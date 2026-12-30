@@ -49,8 +49,11 @@ zero for $a$. Averaging over primes gives an error
 $Q^{-9/20+o(1)}$ for the distribution on arcs and improves
 the error exponent $1/4$ for intervals of consecutive twists.
 We also strengthen the pointwise estimate for the original
-moment using small fractions in the kernel. Its logarithmic
-upper bound and the density-zero problem remain open.
+moment using small fractions in the kernel. At $\Re s=1$ we
+characterize when the original moment is $o(\log\log p)$
+and improve its mean upper bound using bases $2,3,5$ together.
+The logarithmic upper bound on the critical line and the
+density-zero problem remain open.
 \end{abstract}
 
 A count up to a finite cutoff cannot by itself establish density
@@ -744,6 +747,264 @@ $p^{1/4}R^{-3/4}/\sqrt{K_{0.12}}$ tends to infinity.
 The upper bound for the original moment still carries
 a power of $p$ even at primes with a prescribed fixed base in the
 kernel.
+
+\section{The original family near the line \texorpdfstring{$\Re s=1$}{Re s = 1}}
+
+We now use information at several bases together, working with
+the original characters $\chi_{p,h}$ alone. Denote their
+moment by $\mathcal M_{\sigma,p}$, defined as $2R f_p(1)$ with
+$1/2$ replaced by $\sigma$ in the argument of the $L$-function and $1/4$ by
+$\sigma/2$ in both gamma factors. Here put
+\[
+ L=\log\log Q,\quad \sigma=1-z/L,\quad 0\le z\le Z,\qquad
+ B_0=(\sqrt{65}-5)/2,\quad B_1=4286/2353.
+\]
+Use $y=(\log Q)^B$ for fixed $B>0$. Define
+\[
+ H_p(y)=\sum_{\substack{\ell\le y\\q_p(\ell)\ne0}}
+             \frac1\ell,\qquad
+ I(t)=\int_0^\infty e^{2tu}\rho(u)^2\,du
+\]
+with $\rho$ the Dickman function. Throughout this section $\ell$
+runs over primes. For a fixed finite set $S$ of primes let
+$S_p=\{\ell\in S:q_p(\ell)\ne0\}$. For $A\subseteq S$ put
+\[
+ c(A)=\int_0^1\prod_{\ell\in A}
+       \frac{(1-1/\ell)^2}{|1-e(x)/\ell|^2}\,dx,
+ \qquad c(\varnothing)=1.
+\]
+
+\begin{theorem}\label{local}
+For $B>B_1$ and $p\in\mathcal P_Q$ the following estimates hold
+uniformly for $0\le z\le Z$:
+\begin{align}
+ \mathcal M_{\sigma,p}&\ll_{B,Z}\frac{L}{\sqrt{1+H_p(y)}},
+       \label{massbound}\\
+ \mathcal M_{\sigma,p}&\le
+    \big(c(S_p)\pi B I(Bz)+o_{B,Z,S}(1)\big)L.\label{localbound}
+\end{align}
+For $B>B_0$ the estimates hold outside $O_B(Q^{1-\eta})$
+primes for some $\eta>0$. In both ranges, if $H_p(y)$ stays
+bounded, then $\mathcal M_{\sigma,p}\gg L$ with a constant
+depending on that bound and on $B,Z$.
+\end{theorem}
+
+In particular, along any sequence covered by the theorem,
+$\mathcal M_{\sigma,p}=o(L)$ if and only if $H_p(y)\to\infty$.
+This characterizes a saving over the $\log\log Q$ bound in
+\cite[Theorem 6]{M}. It leaves open the sharper target
+$\zeta(2)+o(1)$ for the mean at $\sigma=1$.
+
+\begin{proof}
+By \cite[Theorem 6 and its proof]{M}, with the stated exceptions
+for $B>B_0$, we have
+\[
+ \mathcal M_{\sigma,p}=U+o(1),\qquad
+ U=\sum_{\substack{m,n\in\mathcal S(y)\\q_p(m)=q_p(n)}}
+        (mn)^{-\sigma}\sech^\sigma(\log(m/n)),
+\]
+where $\mathcal S(y)$ consists of all positive integers with
+prime factors at most $y$. The proof there removes prime factors
+above $y$ pointwise once the exceptional primes in its Theorem 5
+are removed. Dropping the quotient constraint gives
+$U_0=(\pi B I(Bz)+o(1))L$.
+
+\smalltitle{Fourier representation.}
+Write $\sech^\sigma x=\int_{\mathbb R} K_\sigma(t)e^{itx}\,dt$,
+where the beta integral gives the positive density
+\[
+ K_\sigma(t)=\frac{2^{\sigma-1}}{2\pi\Gamma(\sigma)}
+        |\Gamma((\sigma+it)/2)|^2\ll e^{-c|t|}.
+\]
+This follows by substituting $e^{2x}$ in the Fourier integral
+and applying Stirling's formula. With $r_\ell=\ell^{-\sigma}$,
+put $V=\prod_{\ell\le y}(1-r_\ell)^{-1}\asymp_{B,Z} L$ and
+\[
+ P_h(t)=\prod_{\ell\le y}
+ \frac{1-r_\ell}{1-r_\ell e(hq_p(\ell)/p)\ell^{it}},\qquad
+ D_h(t)=\sum_{\ell\le y}r_\ell
+     \big(1-\Re(e(hq_p(\ell)/p)\ell^{it})\big).
+\]
+Then $U=V^2\E_h\int K_\sigma |P_h|^2$, with $h$ uniform in
+$\Fp$, and $U_0$ uses just $h=0$.
+All series converge absolutely. The logarithm series gives
+\[
+ e^{-D_h(t)-O(1)}\le |P_h(t)|\le e^{-D_h(t)}
+\]
+since $\sum_\ell r_\ell^2\ll1$. Also $D_h(t)^{1/2}$ is
+subadditive in $(h,t)$ by the triangle inequality for the vector
+of phases minus one with weights $r_\ell/2$.
+Write $H=\E_h D_h(0)=\sum_{q_p(\ell)\ne0,\ \ell\le y}r_\ell$.
+Then $H=H_p(y)+O_{B,Z}(1)\le\log L+O_{B,Z}(1)$ by Mertens'
+theorem and $\sum_{\ell\le y}(\log\ell)/\ell\ll\log y$.
+
+\smalltitle{Concentration in the real variable.}
+For $s_0=1+1/\log y$,
+\begin{equation}\label{local-zeta}
+ |P_0(t)|\ll\frac{|\zeta(s_0-it)|}{L}
+ \ll\frac1L\left(\frac1{L^{-1}+|t|}+1+|t|\right).
+\end{equation}
+Indeed $\sum_{\ell\le y}|r_\ell-\ell^{-s_0}|\ll1$
+by the same prime sum and $\sum_{\ell>y}\ell^{-s_0}\ll1$
+by partial summation. This proves the comparison by taking
+logarithms, and the last inequality follows by comparing
+the zeta series with its integral using the first derivative.
+For every $u\in\mathbb R$,
+\begin{equation}\label{local-norm}
+ \int_u^{u+1}|P_h(t)|^{3/2}\,dt
+ \ll\int_{\mathbb R}e^{-t^2}|P_0(t)|^{3/2}\,dt\ll 1/L.
+\end{equation}
+Majorize the interval by a constant times $e^{-(t-u)^2}$.
+Expand $|P_h^{3/4}|^2$ using the positive coefficients of
+$(1-w)^{-3/4}$, then use the positive Fourier transform of
+the Gaussian and discard all phases. The final integral bound
+follows from \eqref{local-zeta}. In particular the integral of
+$K_\sigma |P_h|^2$ over $|t|>T$ is $O(e^{-c' T}/L)$.
+On any set with $D_h(t)>d$ the cost is $O(e^{-d/2}/L)$.
+
+\smalltitle{An inverse estimate.}
+Assume $H$ is large. For $1\le d\le H$ put
+\[
+ A_d=\{h\in\Fp:D_h(t)\le d\text{ for some }|t|\le H\},
+ \qquad \delta=|A_d|/p.
+\]
+We claim $\delta\ll\sqrt{d/H}$. Suppose instead that
+$\delta>C\sqrt{d/H}$ for a sufficiently large fixed $C$.
+By the Cauchy--Davenport theorem the sum of $k$ copies of $A_d$
+covers $\Fp$ for $k=\lceil 2/\delta\rceil\le3/\delta$.
+Choose one representation per $h$ and add the corresponding
+real numbers to get $s_h$ with
+\[
+ |s_h|\le kH,\qquad D_h(s_h)\le k^2d=:D_*\le 9H/C^2.
+\]
+Thus for $v=s_h+s_j-s_{h+j}$ we have $D_0(v)\le9D_*$.
+The lower bound for $|P_0(v)|$ and \eqref{local-zeta} imply
+$|v|\ll e^{9D_*}/L$, since
+$(1+3kH)e^{9D_*}=o(L)$ for $C$ large.
+Averaging $v$ over $j$ gives $|s_h|\ll e^{9D_*}/L$.
+For all real $s$,
+\[
+ D_0(s)\ll 1+\log(1+L|s|).
+\]
+Indeed, use $1-\cos(s\log\ell)\le(s\log\ell)^2/2$
+up to $\log\ell\le1/|s|$ and Mertens' theorem above this
+cutoff, with $s=0$ immediate. Hence $D_h(0)\ll1+D_*$
+for every $h$. Averaging gives $H\le C'(1+9H/C^2)$
+with $C'$ independent of $C$, a contradiction for large $C,H$.
+
+Apply \eqref{local-norm} on the levels
+$d-1\le D_h(t)<d$ for integers $1\le d\le\lfloor H\rfloor$
+and $|t|\le H$. Their combined contribution to $U$ is
+\[
+ \ll L\sum_{d\ge1}e^{-(d-1)/2}\sqrt{d/H}\ll L/\sqrt H.
+\]
+The two remaining tails are exponentially small in $H$ relative
+to $L$. This proves \eqref{massbound}, using $U\le U_0$ for bounded
+$H$. Conversely if $H$ is bounded, $D_h(0)\le2H$ for all $h$.
+On $|t|\le1/L$ this gives $D_h(t)\ll1+H$, and the lower bounds
+for $|P_h|$ and $K_\sigma$ give $U\gg_H L$.
+
+\smalltitle{Several nonzero quotients.}
+To prove \eqref{localbound} it suffices to treat subsequences
+on which $H$ is bounded. Indeed \eqref{massbound} suffices
+if $H\to\infty$, and every sequence has a subsequence of one
+of these types. For bounded $H$ the Euler products give
+$|P_h(t)|\ll_H |P_0(t)|$ since only the primes counted in $H$
+can change a factor. Thus \eqref{local-zeta} makes the
+contribution to $U$ from $|t|>L^{-1/2}$ at most $O_H(L^{1/2})$.
+
+Write $P_h=J_h R_h$, taking $J_h$ to be the normalized factors
+at $\ell\in S_p$. On the remaining interval
+$|J_h(t)|^2=|J_h(0)|^2+O_S(L^{-1/2})$. Also for every $h$,
+\[
+ \int_{\mathbb R}K_\sigma |R_h|^2
+ \le \int_{\mathbb R}K_\sigma |R_0|^2
+ = U_0/V^2+o(1/L).
+\]
+For the inequality expand the remaining Euler products and use
+the nonnegative Fourier transform of $K_\sigma$. For the equality
+use $J_0(0)=1$, the uniform lower bound $|J_0(t)|\gg_S1$ and
+the same tail estimate. Thus $U\le U_0\E_h |J_h(0)|^2+o(L)$.
+
+For each $\ell\in S_p$ the values of $h q_p(\ell)$ form a
+permutation of $\Fp$. The mean of the product of the nonnegative
+factors is maximized when they are in the same decreasing order.
+Indeed, write each factor as the integral of indicators of
+superlevel sets and bound every intersection by the smallest
+cardinality. Taking all the multipliers to be one attains this
+bound, since the factors decrease with distance to zero modulo one.
+The resulting Riemann sum tends to $c(S_p)$, with uniform error
+over the finitely many subsets of $S$ since $\sigma\to1$.
+This proves \eqref{localbound}.
+\end{proof}
+
+\smalltitle{A test using many primes.}
+For any fixed $\beta>0$ let $H_p^*=H_p((\log p)^\beta)$,
+omitting $\ell=p$ if necessary. Then
+\[
+ \frac{\sum_{5<p\le X}\mathcal M_{1,p}}{\pi(X)\log\log X}\to0
+ \quad\Longleftrightarrow\quad
+ \frac{\#\{5<p\le X:H_p^*\le C\}}{\pi(X)}\to0
+ \ \text{for every fixed }C>0,
+\]
+where $p$ runs over primes on both sides. Indeed, apply
+Theorem~\ref{local} with fixed $B>B_1$. Mertens' theorem gives
+$H_p^*=H_p(y)+O_{B,\beta}(1)$ on each dyadic interval.
+If the right side holds, split at $H_p^*=C$ and then send
+$C$ to infinity in \eqref{massbound}. Conversely, on
+$\sqrt X<p\le X$ with $H_p^*\le C$, each moment is
+$\gg_{C,\beta}\log\log X$ by the lower bound. The primes
+up to $\sqrt X$ have negligible relative count. This test
+concerns a growing collection of prime bases. Deleting any fixed
+base changes $H_p^*$ by $O(1)$ and preserves the test.
+
+\subsection*{Numerical consequence for the prime mean}
+
+Write $b_\ell(p)=\mathbf1_{q_p(\ell)\ne0}$ for $p>5$. The factors
+defining $c(A)$ are at most one. Telescoping the product in
+increasing order shows that for $S=\{2,3,5\}$,
+\[
+ c(S_p)\le 1-\frac23 b_2(p)-\frac1{10}b_3(p)
+                 -\left(\frac7{30}-\frac{584}{2835}\right)b_5(p).
+\]
+In fact the loss on adding $\ell$ is smallest when every
+preceding prime is present. The successive integrals are
+$1/3,7/30,584/2835$. To evaluate them, expand
+\[
+ \prod_{\ell\in A}\frac{1-1/\ell}{1-w/\ell}
+ =\sum_{\ell\in A}\frac{d_\ell}{1-w/\ell},
+ \qquad
+ d_\ell=(1-1/\ell)\prod_{r\in A\setminus\{\ell\}}\frac{r-1}{r-\ell}
+\]
+for nonempty $A$. Parseval gives
+$c(A)=\sum_{\ell,r\in A}d_\ell d_r/(1-1/(\ell r))$.
+The estimate allows arbitrary overlap of the three sets of primes.
+
+Putting $\sigma=1$ and using the density estimates in
+\cite{R,T,V} gives
+\begin{align*}
+ \limsup_{X\to\infty}
+  \frac{\sum_{5<p\le X}\mathcal M_{1,p}}
+       {\pi(X)\log\log X}
+ &\le 0.768166\,\pi B_0 I(0),\\
+ \limsup_{X\to\infty}
+  \frac{\sum_{5<p\le X}(\log p)\mathcal M_{1,p}/p}
+       {(\log X)\log\log X}
+ &\le 0.671953\,\pi B_0 I(0).
+\end{align*}
+Use \eqref{localbound} dyadically for fixed $B>B_0$,
+bounding $\log\log Q$ above by $\log\log X$ for the nonnegative
+coefficient. Exceptional primes give a negligible contribution by
+the pointwise estimate for $B>B_1$ and their power saving in number.
+The prime number theorem gives the two normalizations. Now use
+the natural and weighted lower densities of non-Wieferich primes,
+respectively, then let $B$ decrease to $B_0$.
+Using only base two in the first bound, as in \cite[Section 5]{M},
+would give the multiplier $0.7754879\ldots$ with the same input
+for base two. The numerical bounds here use the determinant
+drafts and are checked by \texttt{verify\_phases.py}.
+The estimates near one give no continuation of the sharp mean
+to the critical line.
 
 \begingroup\small
 \begin{thebibliography}{9}

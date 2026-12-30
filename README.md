@@ -40,6 +40,14 @@ A sharp upper bound of $2+o(1)$ on the left is therefore equivalent to density z
 
 Theorem 5 gives $\mathcal M_p\ll p^{1/4}(\log p)^{1/4}/\sqrt{K_{0.12}}$ for the **original untwisted family**, where $K_\alpha$ counts positive reduced fractions $u/v$ of height at most $p^\alpha$ with equal Fermat quotients. This raises the earlier height exponent from $0.001$ to $0.12$ and uses the full count. A logarithmic bound for the original prime mean remains open.
 
+Theorem 6 works directly with the original family near $\Re s=1$. For any fixed $\beta>0$, put
+
+$$
+H_p^*=\sum_{\substack{\ell\le(\log p)^\beta\\ \ell\ \mathrm{prime},\ \ell\ne p\\ q_p(\ell)\ne0}}\frac1\ell.
+$$
+
+The prime mean of $\mathcal M_{1,p}$ is $o(\log\log X)$ **if and only if** for every fixed $C$ the primes with $H_p^*\le C$ have relative density zero. This criterion is unchanged by deleting any one fixed base. On the same line, combining the proposed bounds for bases 2, 3 and 5 lowers the multiplier of $\pi B_0 I(0)$ in the natural prime mean bound from approximately $0.775488$ to $0.768166$. The argument allows arbitrary overlap of the three sets of primes. The target $\zeta(2)+o(1)$ for this mean remains open.
+
 Run `python3 verify_phases.py` for the [constants and finite Fourier checks](output/verification-phases.txt) and `python3 verify_square.py` for the [square class tests](output/verification-square.txt).
 
 [Multiplicative orders and twisted moments](output/pdf/orders.pdf) gives five results about the weighted moment.

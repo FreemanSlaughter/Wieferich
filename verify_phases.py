@@ -58,6 +58,50 @@ def exponents_check():
     print("Exponent inequalities verified for j = 1 through 10")
 
 
+def local_checks():
+    # Exact Parseval integral from the partial fractions in Theorem 6.
+    def c(A):
+        if not A:
+            return F(1)
+        d = {l: F(l-1, l) for l in A}
+        for l in A:
+            for r in A:
+                if r != l:
+                    d[l] *= F(r-1, r-l)
+        return sum(v*w*F(l*r, l*r-1)
+                   for l, v in d.items() for r, w in d.items())
+
+    S = (2, 3, 5)
+    multipliers = [c(S[:i]) for i in range(4)]
+    assert multipliers == [1, F(1, 3), F(7, 30), F(584, 2835)]
+    losses = {a: multipliers[i]-multipliers[i+1] for i, a in enumerate(S)}
+    for mask in range(8):
+        A = [a for j, a in enumerate(S) if mask >> j & 1]
+        assert c(A) <= 1-sum(losses[a] for a in A)
+    print("Local factors", " ".join(map(str, multipliers)))
+    for label, bounds, rounded in [
+        ("Natural", ["0.6632319065888", "0.9346509", "0.9712065"], "0.768166"),
+        ("Weighted", ["0.5254172012486", "0.89682462", "0.9509125"], "0.671953")
+    ]:
+        upper = 1-sum(losses[a]*(1-F(b)) for a, b in zip(S, bounds))
+        assert F(rounded)-F(1, 10**6) < upper < F(rounded)
+        print(label, "mean multiplier <", rounded)
+
+    # Permutations of the three local factors at sigma = 1.
+    from itertools import product
+    checks = 0
+    for p in (5, 7, 11, 17, 23):
+        factors = [[(a-1)**2/abs(a-e(h/p))**2 for h in range(p)] for a in S]
+        aligned = sum(x*y*z for x, y, z in zip(*factors))
+        # A change of variable fixes the first nonzero multiplier at one.
+        for j, k in product(range(1, p), repeat=2):
+            v = sum(factors[0][h]*factors[1][h*j % p]*factors[2][h*k % p]
+                    for h in range(p))
+            assert v <= aligned+1e-11
+            checks += 1
+    print("Local rearrangement checks", checks)
+
+
 def weight(p, u, v):
     r = hypot(u, v)
     return sqrt(2)/(log(p)*r)*sum(
@@ -123,6 +167,7 @@ if __name__ == "__main__":
     assert __debug__
     constants()
     exponents_check()
+    local_checks()
     primes = [p for p in range(5, 150) if prime(p)]+[1093]
     totals = list(map(sum, zip(*(finite_checks(p) for p in primes))))
     print("Primes tested", len(primes))

@@ -2,6 +2,10 @@ Base 2   C rounds to 0.740384   2(1+C U) < 2.982093 for U = 0.6632319065888
 Base 3   C rounds to 0.548569   2(1+C U) < 3.025441 for U = 0.9346509
 Base 5   C rounds to 0.348444   2(1+C U) < 2.676822 for U = 0.9712065
 Exponent inequalities verified for j = 1 through 10
+Local factors 1 1/3 7/30 584/2835
+Natural mean multiplier < 0.768166
+Weighted mean multiplier < 0.671953
+Local rearrangement checks 892
 Primes tested 34
 Fourier coefficients 1665
 Nonempty half-circle selections 96
