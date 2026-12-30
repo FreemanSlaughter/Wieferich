@@ -47,7 +47,10 @@ products with more than one representation and groups orders by
 their large prime factors. We also obtain the sharp leading constant
 two for a family of second moments with additional twists. For
 individual even twists we relate the variance to the moment at
-$\sigma=1$. The logarithmic bound for the original family remains open.
+$\sigma=1$. For most generators of the even character group the
+sharp mean holds on every interval of consecutive twists of length
+at least $p^{1/4}(\log p)^{-3/4}\log\log p$. The logarithmic
+bound for the original family remains open.
 \end{abstract}
 For odd primes $p$ put $q_p(n)=(n^{p-1}-1)/p\bmod p$ for $p\nmid n$.
 Write $e(t)=\exp(2\pi it)$ and let
@@ -741,6 +744,192 @@ $\overline{\mathcal M}_{1,Q}=\zeta(2)+o(1)$, with the bar denoting
 the mean of $\mathcal M_{1,p}$ over $\mathcal P_Q$.
 Neither convergence follows from the estimates here.
 
+\clearpage\section{Short intervals of consecutive twists}
+
+We can use far fewer twists if they need not form a subgroup.
+Let $\theta$ range uniformly over generators of the group of even
+characters modulo $p$, of order $N=(p-1)/2$. All the results in
+this section also hold for $\theta$ uniform over the entire group.
+Write
+\[
+ f_p(\psi)=\frac{\mathcal M_{p,p-1}(\psi)}{2\log p},\qquad
+ E_p(\theta,J_0)=\sup_{\substack{\psi\bmod p\\J\ge J_0}}
+ \left|\frac1J\sum_{j=0}^{J-1}f_p(\psi\theta^j)-1\right|
+\]
+for positive integers $J_0,J$. We allow both parities for $\psi$.
+The interval starting at the principal character contains the
+original moment with weight $1/J$.
+
+\begin{theorem}\label{short}
+Let $g(x)=x\log(e+1/x)$ for $x>0$ and $g(0)=0$.
+For every sufficiently large prime, every $J_0\ge1$ and
+every $\epsilon>0$ we have
+\begin{equation}\label{interval}
+ \frac{|f_p(1)-1|}{2J_0+1}\le \E_\theta E_p(\theta,J_0)
+ \ll_\epsilon g\left(\frac{|f_p(1)-1|}{J_0}\right)
+       + R^{-1/2+\epsilon}.
+\end{equation}
+For $J\ge1$ we also have the signed mean
+\[
+ \E_\theta\frac1J\sum_{j=0}^{J-1}f_p(\theta^j)
+ =1+\frac{f_p(1)-1}J+O_\epsilon(R^{-1/2+\epsilon}).
+\]
+Consequently, for any $J_0=J_0(Q)\ge1$,
+\[
+ \frac1{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+       \E_\theta E_p(\theta,J_0)=o(1)
+ \quad\Longleftrightarrow\quad
+ \frac{\overline{\mathcal M}_Q}{2\log Q}=1+o(J_0).
+\]
+\end{theorem}
+
+\smalltitle{Unconditional lengths.}
+For $K_0=A_{p-1}(p^{0.001})$, fixed $B>0$, $0<\eta<1$, set
+\[
+ K=\max(K_0^{1-\eta},\min(K_0,R^B)),\qquad
+ U_p=p^{1/4}R^{-3/4}/\sqrt K .
+\]
+By \cite[Theorem 1]{P}, $f_p(1)\ll_{B,\eta}U_p$.
+Thus whenever $J_0/U_p\to\infty$, a proportion tending to one
+of generators give an interval mean of the moments equal to
+$(2+o(1))\log p$, uniformly in starting character and length
+$J\ge J_0$, by Markov's inequality.
+One may take $J_0=\lceil p^{1/4}R^{-3/4}\log R\rceil$ in general
+and $\lceil p^{1/4}R^{-5/4}\log R\rceil$ at Wieferich primes
+for a fixed base $a\ge2$. For the latter take $B=1$ and use
+$K_0\gg_a R$ by counting powers of $a$.
+
+\begin{proof}
+For the off-diagonal fractions $x=u/v$ of Theorem~\ref{variance}
+at $d=p-1$, let $a_x$ be the exact even weight in
+\eqref{twistexpand} divided by $2R$. Put $A=\sum_x a_x$. Then
+\[
+  f_p(\psi)=1+\sum_x a_{x,\kappa}\psi(x)+O(1/R),
+  \qquad a_{x,0}=a_x,\quad 0\le a_{x,1}\ll a_x\ll 1/r .
+\]
+Indeed for $r\le P_p$ both unnormalized weights are
+$\ll (1+\log(p/r))/r$ by Gaussian decay, and the even weight
+has the matching lower bound by taking $j\le p/r$ in
+\eqref{twistexpand}. The terms with $r>P_p$ contribute $O(1)$
+before normalization by the same dyadic tail estimate as in
+Theorem~\ref{twist}, starting at height $P_p/\sqrt2$.
+Consequently $A=f_p(1)-1+O(1/R)$.
+
+\smalltitle{Controlling the orders.}
+Let $m=m(x)$ be the order of $x$ in $\Fp^\times/\{\pm1\}$.
+As in Theorem~\ref{variance} these classes are distinct and
+$m>1$. Write $A_m$ for the mass of order $m$. We claim
+\begin{equation}\label{orderror}
+ \sum_{1<m\mid N}A_m\frac{\tau(m)}{\varphi(m)}
+ \ll_\epsilon R^{-1/2+\epsilon}.
+\end{equation}
+There are at most $m$ fractions of order $m$, so $A_m\ll\sqrt m$
+by summing $O(1/r)$ over all pairs up to radius $\sqrt m$ and
+using the cardinality bound beyond it.
+For $m\le R/(5\log R)$ we have $p^2\mid u^m\pm v^m$ for one
+sign by lifting from the kernel. The integer is nonzero, so
+$r\ge(p^2/2)^{1/m}$ and $A_m\ll mR^{-8}$.
+Fix a large integer $k$ depending on $\epsilon$. For
+$m>p^{1/(2k)}$ the estimate $A_m\ll\sqrt m$ and the divisor
+bound on $N$ give a total $O(p^{-1/(4k)+o(1)})$.
+
+For the intermediate range group $D<m\le2D$ and count fractions
+of height at most $T\le p^{1/k}$. For each $m$ they lie in
+$G_{2m}$. The argument for \eqref{Binit} with $k$ factors gives
+$O_{k,\nu}(m^{1/k}T^\nu)$ fractions for arbitrary $\nu>0$.
+Indeed the coloring and divisor losses are powers $T^{o(1)}$,
+and reduced products of height $\le T^k\le p$ inject into $G_{2m}$.
+Summing over at most $D+1$ orders gives the bound
+\[
+ \ll_{k,\nu}\min(T^2,D^{1+1/k}T^\nu).
+\]
+On each dyadic height interval $(T/2,T]$ multiply by
+$O_\nu(D^{-1+\nu}/T)$ to bound the contribution to
+\eqref{orderror}. Splitting at $T=D^{(1+1/k)/2}$ and summing
+geometrically gives $O_{k,\nu}(D^{-1/2+1/(2k)+2\nu})$
+for $0<\nu<1/4$. Heights above $p^{1/k}$ cost
+$O_\nu(D^{1+\nu}/p^{1/k})$ by the cardinality bound.
+Choose $k$ large and $\nu$ small, then sum over dyadic $D$ to
+prove \eqref{orderror}.
+
+\smalltitle{Averaging the step.}
+Over generators $\theta$, the value $\theta(x)$ is uniform among
+primitive $m$th roots of unity by surjectivity of reduction on
+units from $N$ to $m$. Over all even steps it is uniform on all
+$m$th roots. In either case
+\[
+ |\E_\theta\theta(x)^j|\le (j,m)/\varphi(m),\qquad j\ge1.
+\]
+For generators this follows from the prime power formula for
+Ramanujan sums and multiplicativity. For all steps it is immediate.
+Since $\sum_{1\le j<J}(j,m)\le J\tau(m)$, expansion of the
+terms with $j\ne0$ and \eqref{orderror} prove the signed mean.
+
+\smalltitle{Uniformity over intervals.}
+For $1\le H\le J_0$ smooth an interval by adding the difference
+of two independent integers uniform on $[0,H-1]$. The smoothing
+multiplier at $z=e(t)$ is
+\[
+ F_H(z)=\left|H^{-1}\sum_{j=0}^{H-1}z^j\right|^2.
+\]
+For the upper bound sum the smoothed values of $f_p$ centered
+at every integer of $[-(H-1),J-1+(H-1)]$. Every original index
+receives weight one, and the exterior terms are nonnegative.
+For the lower bound sum instead at centers in $[H-1,J-H]$,
+assigning weight at most one inside and zero outside.
+If the inner interval is empty, the missing lower bound is
+covered by the boundary error $2(H-1)/J$.
+
+Each interval of centers has length at most $3J$. Dividing
+its geometric sum by $J$ and multiplying by $F_H(e(t))$ gives
+an absolute bound $3b(\|t\|)$, where $\|t\|$ denotes distance
+to the nearest integer and
+\[
+ b(s)=\min(1,1/(J_0s))\min(1,1/(Hs)^2),\qquad b(0)=1.
+\]
+Consequently, writing $\theta(x)=e(t_x)$, we have
+\[
+ E_p(\theta,J_0)\ll R^{-1}+(H-1)/J_0+\sum_x a_x b(\|t_x\|).
+\]
+The proportion of primitive $m$th roots in any arc of normalized
+length $v$ equals $v+O(\tau(m)/\varphi(m))$ by inclusion-exclusion.
+The same holds for all $m$th roots. Integrate the level sets of
+$b$, using monotonicity and splitting its integral at $1/J_0$
+and $1/H$, to get
+\[
+ \E_\theta b(\|t_x\|)\ll
+ \frac{1+\log(J_0/H)}{J_0}+\frac{\tau(m)}{\varphi(m)} .
+\]
+Take $H=\min(J_0,\max(1,\lceil A\rceil))$. The boundary term
+is at most $A/J_0$. By \eqref{orderror} the resulting bound is
+$O_\epsilon(g(A/J_0)+R^{-1/2+\epsilon})$. Since $g$ is increasing
+and concave with $g(0)=0$, it is subadditive. Replacing $A$ by
+$|f_p(1)-1|$ thus costs $O((1+\log R)/R)$.
+
+Conversely, subtract the sum of length $J_0$ starting at $\theta$
+from that of length $J_0+1$ starting at the principal character.
+This proves the lower bound in \eqref{interval}. Finally the mean
+of $|f_p(1)-1|$ is $o(J_0)$ exactly when the mean of $A$ is
+$o(J_0)$, equivalently $\overline{\mathcal M}_Q/(2\log Q)=1+o(J_0)$
+since $R/R_Q=1+O(1/R_Q)$. Apply Jensen's inequality to
+\eqref{interval} to obtain the equivalence.
+\end{proof}
+
+\smalltitle{What remains at bounded length.}
+For any fixed $J_0$ the signed mean in Theorem~\ref{short}
+keeps a proportion $1/J_0$ of the excess at the principal character.
+For example, when $p$ is Wieferich to base $a\ge2$, the terms
+$a/1$ and $1/a$ in \eqref{primitive} give
+\[
+ \E_\theta\frac1{J_0}\sum_{j=0}^{J_0-1}f_p(\theta^j)
+ \ge 1+\frac{2\sqrt2}{J_0\sqrt{1+a^2}}+o_a(1).
+\]
+All primes have lower bound $1-o(1)$ for this average. Thus even
+a sharp upper bound in the prime mean for the interval starting at
+one, with any fixed length, would imply relative density zero.
+The unconditional lengths above tend to infinity, so a fixed
+excess at the principal character can disappear in that average.
+
 \begingroup\small
 \begin{thebibliography}{9}
 \bibitem{C} F. Slaughter, \emph{Collisions of Fermat quotients},
@@ -749,6 +938,8 @@ Neither convergence follows from the estimates here.
 \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/diagonal.pdf}{research draft}.
 \bibitem{M} F. Slaughter, \emph{Weighted moments of Fermat quotient characters},
 \href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/moments.pdf}{research draft}.
+\bibitem{P} F. Slaughter, \emph{Small ratios and the Fermat quotient moment},
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/packing.pdf}{research draft}.
 \end{thebibliography}
 \endgroup
 \end{document}

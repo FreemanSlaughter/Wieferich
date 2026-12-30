@@ -1,0 +1,5 @@
+Root distributions, Ramanujan bounds and signed means 5867
+Inner and outer intervals with exact weights 1924
+Smoothed Fourier multipliers and envelopes 11544
+Converse by subtraction with rational weights 1380
+All finite assertions passed.
