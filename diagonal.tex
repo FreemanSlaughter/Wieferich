@@ -1,0 +1,1042 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={The diagonal in Fermat quotient collisions},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The diagonal in Fermat quotient collisions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\pplus}[1]{\left(#1\right)_+}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\smalltitle}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries The diagonal in Fermat quotient collisions}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+We bound collisions of Fermat quotients by estimating how much
+information is lost when one multiplies reduced fractions.
+We group prime powers by their frequency among the colliding pairs
+and use a fourth moment of Heilbronn sums to control the possible
+dependence between factors. In the mean bound the leading coefficient
+of the excess exponent decreases from $2/3$ to $71/117$.
+We also isolate ranges of multiplicative orders giving a negligible
+contribution and give a sufficient second moment estimate for the
+diagonal asymptotic. A constant bound for the normalized count
+remains open here.
+\end{abstract}
+
+For an odd prime $p$ and $p\nmid n$ set
+$q_p(n)=(n^{p-1}-1)/p\bmod p$. Let $\mathcal P_Q=\{p\text{ prime}:Q/2<p\le Q\}$. For $1\le H<Q/2$ count ordered pairs by
+\[
+ C_p(H)=\#\{b,c\in[1,H]\cap\mathbb Z:q_p(b)=q_p(c)\},\quad
+ \overline C_Q(H)=\frac{\sum_{p\in\mathcal P_Q}C_p(H)}{|\mathcal P_Q|}.
+\]
+Throughout the main argument, as $Q\to\infty$, write
+\[
+ R=\log Q,\qquad L=\log R,\qquad H=\lfloor\exp(R/L)\rfloor.
+\]
+Logarithms without a subscript are natural.
+\begin{theorem}\label{thm}
+For this choice of $H$,
+\[
+ \overline C_Q(H)\le H^{1+(71/117+o(1))(\log L)/L},
+ \qquad
+ \max_{p\in\mathcal P_Q} C_p(H)\le H^{1+(64/71+o(1))(\log L)/L}.
+\]
+\end{theorem}
+The previous coefficients in \cite[eq.~(10)]{C} were $2/3$ and $1$,
+respectively. There are $H$ diagonal pairs. A prime with
+$q_p(a)=0$ for fixed $a\ge2$ contributes at least
+$2\sum_{j\ge1}\lfloor H/a^j\rfloor=2H/(a-1)+O_a(\log H)$
+additional pairs, obtained from $(b,a^jb)$ and their reversals.
+Thus $\overline C_Q(H)=H+o(H)$ would imply relative density zero
+for each such base by dyadic summation. Theorem~\ref{thm} still
+allows $\overline C_Q(H)/H$ to grow without bound.
+
+\smalltitle{Strategy.}
+A product of many coprime fractions can be formed in many ways.
+Permuting the prime powers between the rows of a product table
+measures this ambiguity. We estimate the entropy gained by the
+permutations. A bound for several possible quotient differences
+is crucial because the two coordinates of a collision may be
+dependent. Theorem~\ref{thm:order-removal} uses the same argument
+on subgroups. Theorem~\ref{thm:central-moment} gives a separate
+criterion in terms of Dirichlet $L$-functions.
+
+\smalltitle{How to read the exponent.}
+With $A=\log T$, the sieve controls the contribution from reduced
+pairs of height about $T$ having more than $(2/3+\eta)A/L$ distinct
+prime factors in total. For a fixed number $m$ of distinct factors
+below this threshold, the log count exceeds $A$ by at most
+$(sm/2+o(A/L))\log(R/A)$ for $71/39<s<2$. This gives the
+coefficient $(2/3)(71/78)=71/117$.
+
+\clearpage\section{Packing and a sieve on subgroups}
+The two identities
+\[
+ q_p(ab)=q_p(a)+q_p(b),\qquad q_p(a+hp)=q_p(a)-h/a
+\]
+follow by expansion in $\mathbb F_p$. The kernel $\Gamma_p$ of
+$q_p$ on units modulo $p^2$ maps bijectively to $\mathbb F_p^\times$
+by reduction. It consists of the $p$th powers and has order $p-1$.
+For $d\mid p-1$ let $G_{p,d}$ be its subgroup of size $d$.
+Let $A_{p,d}(Y)$ count reduced positive pairs $u,v\le Y$ with
+$p\nmid uv$ and $uv^{-1}\in G_{p,d}$ modulo $p^2$. Write $D_{p,d}(Y)$
+for the same count without the coprimality requirement.
+Dropping the index $d$ means $d=p-1$. Write $d_j(n)$ for the number
+of ordered factorizations into $j$ positive factors including ones,
+$\tau=d_2$, and $\omega(n)$ for the number of distinct prime divisors.
+
+Fix $1/2<\beta<1$. In this section $\exp(R^\beta)\le T\le H$,
+and all errors are uniform here. Put
+\[
+ A=\log T,\qquad K=\lfloor 3R/A\rfloor,\qquad D(n)=d_K(n),\qquad
+ Z_{p,d}=\sum_{(u,v)\text{ counted by } A_{p,d}(T)}
+ \frac{1}{D(u)D(v)}.
+\]
+The proof extends the argument in \cite[Sections 2--3]{C}.
+For $1\le Y\le Q$ we claim
+\begin{equation}\label{pack}
+ A_{p,d}(Y)Z_{p,d}^{\,k}\le d Q^{o(1)},\qquad
+ k=\lfloor\log(Q/Y)/\log T\rfloor .
+\end{equation}
+
+\smalltitle{Proof of \eqref{pack}.}
+Fix one pair $(U,V)$ counted on the left and let $S$ be the primes
+dividing $UV$. Write each pair in $Z_{p,d}$ as $(ax,by)$ with
+$a,b$ its full parts supported on $S$. We have
+\[
+ \sum_{a:\,\ell\mid a\ \Rightarrow\ \ell\in S}\frac1{D(a)}
+ =\left(1+\frac1{K-2}\right)^{|S|}=T^{o(1)},
+\]
+where $\ell$ denotes a prime. Indeed
+$1/d_K(\ell^i)=(K-1)\int_0^1 t^i(1-t)^{K-2}\,dt$.
+Sum the geometric series and use $|S|\ll R/L$ from $|S|!\le Q^2$.
+By multiplicativity some fixed $a,b$ leave weight
+$\sum 1/(D(x)D(y))\ge Z_{p,d} T^{-o(1)}$
+on residual pairs whose ratios lie in $(b/a)G_{p,d}$.
+Color the primes up to $T$ independently in two colors. Requiring
+the primes of $x$ to have the first color and those of $y$ the
+second retains probability $2^{-\omega(xy)}=T^{-o(1)}$ uniformly.
+Fix a coloring retaining this proportion of the weight.
+
+Take $k$ ordered pairs from this family with repetitions and multiply
+their coordinates to form $(x',y')$. Each resulting pair has total
+weight at most one. Indeed it has at most $d_k(x')d_k(y')$
+representations and the weight of each is at most the reciprocal.
+Here $k\le K$ and $d_k(ab)\le d_k(a)d_k(b)$, by splitting each
+prime exponent among the coordinates of a factorization.
+When $k=0$ use only $(1,1)$.
+This gives at least $Z_{p,d}^k Q^{-o(1)}$ distinct reduced products.
+The pairs $(Ux',Vy')$ are reduced, have height at most $Q$ and lie
+in at most $T^2$ ratio cosets as $a,b$ vary. Each residue ratio
+accounts for $O(1)$ reduced pairs, since distinct vectors in one
+class have nonzero determinant divisible by $p^2$ and lengths at most
+$\sqrt{2}Q$, so their directions are separated by at least $p^2/(2Q^2)$.
+Each final pair has only $Q^{o(1)}$ choices of $(U,V)$ by the ordinary
+divisor bound. This proves \eqref{pack}.
+
+Write $d=Q^\sigma$. Then $1\le Z_{p,d}\le T^{\sigma+o(1)}$.
+If $Z_{p,d}\ge T^{\sigma-\delta}$ for $\delta\ge0$, \eqref{pack} followed by summation over the common divisor gives
+\[
+ A_{p,d}(Y)\le Y^\sigma Q^{\delta+o(1)},\qquad
+ D_{p,d}(Y)\le YQ^{\delta+o(1)}\quad(1\le Y\le Q).
+\]
+
+\smalltitle{The subgroup sieve.}
+For the moment choose one divisor $d$ per prime in a subset of
+$\mathcal P_Q$. By a finite partition with mesh tending to zero,
+we can work with $d=Q^{\sigma+o(1)}$ and
+$Z_{p,d}=T^{\sigma-\delta+o(1)}$ for common $0\le\delta\le\sigma$.
+Equivalently, take boxes of side $1/L$ in the two exponents and
+absorb their $O(1/L)$ errors into $o(1)$. Let $\mathcal X_{p,d}$
+be the group of characters modulo $p^2$ trivial on $G_{p,d}$,
+of size $J_p=p(p-1)/d$. For
+\[
+ \lambda=\max\{5/2,1+2\sigma-\delta\},\qquad N=Q^\lambda,
+\]
+we claim that
+\begin{equation}\label{eq:subgroup-sieve}
+ \sum_p\sum_{\chi\in\mathcal X_{p,d}\setminus\{1\}}
+ \left|\sum_{n\le N}a_n\chi(n)\right|^2
+ \le Q^{3+o(1)}\sum_{n\le N}|a_n|^2.
+\end{equation}
+The imprimitive nonprincipal characters satisfy this by the usual
+large sieve modulo primes, since $N\le Q^3$. For $\lambda=5/2$
+the primitive part follows from the additive square-modulus sieve
+of Baier and Zhao \cite{BZ} with constant
+$Q^{o(1)}(Q^3+N+\min(N\sqrt Q,\sqrt N Q^2))$, via the expansion below.
+
+Put $e(x)=\exp(2\pi i x)$ and
+$w(x)=(\sin(\pi x/2)/(\pi x/2))^2$, with $w(0)=1$.
+This weight is bounded below by a positive constant on $[-1,1]$
+and has bounded triangular Fourier transform supported on $[-1/2,1/2]$.
+Expand the dual linear combination by the Gauss formula for primitive characters,
+\[
+ \sum_{p,\chi}^{\rm prim} b_{p,\chi}\chi(n)=
+ \sum_p\sum_{a\bmod p^2}^{*} F_{p,a}e(an/p^2).
+\]
+Here the star restricts to units. The coefficients $F_{p,a}$ are
+constant on each coset of $G_{p,d}$, since the dependence on $a$
+is through $\overline\chi(a)$. By Parseval,
+$\sum_a^* |F_{p,a}|^2=(1-1/p)\sum_{\chi}^{\rm prim}|b_{p,\chi}|^2$.
+For $\lambda>5/2$ weight the squared norm in $n$ by a constant times $w(n/N)$
+and sum over $\mathbb Z$. Poisson summation and
+$2|F F'|\le |F|^2+|F'|^2$ bound it by
+\[
+ \ll N\sum_{p,a}^* |F_{p,a}|^2 K(p,a),
+ \quad K(p,a)=\#\{(q,b):\|a/p^2-b/q^2\|\le1/N\}.
+\]
+Here $q$ runs over the chosen primes, $b$ over units modulo $q^2$,
+and $\|\cdot\|$ denotes distance to the nearest integer.
+For $p=q$ there is exactly one neighbor. Otherwise there is
+$m\equiv aq^2-bp^2\bmod p^2q^2$ with
+$|m|\le M=Q^4/N=Q^{3-2\sigma+\delta}\ge Q$.
+For fixed $p$, the pair $m,q$ determines $a,b$. Thus for $a$
+in one coset $C$ we can bound the total over other primes by
+counting $m,q$ with $|m|\le M$, $q\in\mathcal P_Q\setminus\{p\}$
+and $m q^{-2}\in C$ modulo $p^2$.
+Majorize this interval by a constant times $w(m/M)$ and use
+orthogonality in $\mathcal X_{p,d}$. The principal term is $O(MQ/J_p)$.
+For $U_\chi=\sum_m w(m/M)\chi(m)$, Poisson summation gives
+$U_\chi=0$ for imprimitive nonprincipal characters since $M\ge p$.
+For primitive characters, Poisson summation gives
+\[
+ U_\chi=(M/p)\epsilon_\chi
+ \sum_{|a|\le p^2/M}\widehat w(aM/p^2)\overline{\chi(a)}
+ \qquad (|\epsilon_\chi|=1).
+\]
+Extending the dual second moment to the full group gives
+\[
+ \frac1{J_p}\sum_{\chi\ne1}|U_\chi|^2
+ \ll (M/p)^2 D_{p,d}(Q^2/M)\le MQ^{\delta+o(1)} .
+\]
+Positive and negative arguments are separated before applying
+orthogonality. For $V_\chi=\sum_{q\ne p}\chi(q)^2$, over the same
+primes as before, we have
+$J_p^{-1}\sum_\chi |V_\chi|^2\ll Q$. Indeed, for distinct $q,q'$
+the reduced ratio $q/q'$ must have square in $G_{p,d}$. There are
+at most $2d$ such residues, each accounting for $O(1)$ reduced
+pairs by determinant separation. Thus the Cauchy--Schwarz bound for $q\ne p$ is
+\[
+ \ll MQ/J_p+(MQ^{1+\delta+o(1)})^{1/2}
+ \le M Q^{\sigma-1+o(1)}.
+\]
+The contribution from $q=p$ is $d$ and is absorbed. Division by
+$d$ and multiplication by $N$ now give \eqref{eq:subgroup-sieve} by duality.
+
+
+\smalltitle{A weighted moment.}
+Assume $t>1$ and $K^t\log\log T=o(\log T)$. This includes every
+fixed $1<t<\beta/(1-\beta)$. We also use the moving value
+\[
+ t=(L-6\log L)/\log K\qquad (H^{1/L}\le T\le H),
+\]
+since then $K^t=R/L^6$ and $A\gg R/L^2$.
+Convexity on prime powers gives
+$D(n)^t\le d_{\lceil K^t\rceil}(n)$ by multiplying the inequalities
+$((K+i)/(1+i))^t\le(K^t+i)/(1+i)$ for successive $i\ge0$.
+Summing over all but one factor thus gives
+\begin{equation}\label{mom}
+ \sum_{n\le T}D(n)^t\le T(1+\log T)^{\lceil K^t\rceil-1}=T^{1+o(1)}.
+\end{equation}
+Write $r=(t-1)/2$ and let $B_{p,d}$ count all pairs in $D_{p,d}(T)$
+with weights $D(u)^r D(v)^r$. H\"older gives
+\begin{equation}\label{holder}
+ A_{p,d}(T)\le Z_{p,d}^{r/(1+r)} B_{p,d}^{1/(1+r)},
+ \qquad
+ A_{p,d}(T)^{1+t}\le Z_{p,d}^{t}\left(\sum_{n\le T}D(n)^t\right)^2.
+\end{equation}
+Let $W=\sum_{n\le T}D(n)^r$ and $j=\lfloor\lambda R/A\rfloor$.
+For the $j$-fold multiplicative convolution $a_n$ of these
+weights restricted to $[1,T]$, Cauchy--Schwarz over ordered
+factorizations, $j\le K$ and submultiplicativity give
+\[
+ \sum_n a_n^2\le \sum_{n_1,\ldots,n_j\le T}
+ d_j(n_1\cdots n_j)\prod_i D(n_i)^{2r}
+ \le\left(\sum_{n\le T}D(n)^t\right)^j\le T^j Q^{o(1)}.
+\]
+By orthogonality $B_{p,d}$ is the average of the squared character
+sums with weights $D(n)^r$ over $\mathcal X_{p,d}$. Zeroing the
+principal term and applying the power mean inequality gives
+\[
+ (B_{p,d}-W^2/J_p)^j\le
+ \frac1{J_p}\sum_{\chi\in\mathcal X_{p,d}\setminus\{1\}}
+ \left|\sum_n a_n\chi(n)\right|^2.
+\]
+Apply \eqref{eq:subgroup-sieve} to obtain
+\[
+ \sum_p (B_{p,d}-W^2/J_p)^j\le Q^{1+\sigma+o(1)}T^j
+\]
+on the chosen subset, since $J_p=Q^{2-\sigma+o(1)}$.
+To sum over all divisors in a box choose a maximizing divisor for
+$B_{p,d}$ at each eligible prime, then multiply by $\tau(p-1)$.
+H\"older with exponents $j,j/(j-1)$ and
+$\sum_{p\in\mathcal P_Q}\tau(p-1)^2\ll Q(1+\log Q)^3$
+show that the full mean of the sum of $B_{p,d}$ over the box is
+at most $T^{1+\sigma/\lambda+o(1)}$. Here $W^2/J_p=o(1)$ and
+any fixed power of $\log Q$ is $T^{o(1)}$.
+
+\section{A bound for several quotient differences}
+From now through the proof of Theorem~\ref{thm} let
+$H^{1/L}\le T\le H$, so $R/L^2+o(1)\le A\le R/L$.
+All error terms are uniform in this interval. Fix
+$71/39<s<2$ and put $\kappa=1-1/s$, $c=1/2-\kappa$.
+For primes with $A_p(T)\ge T^{1-o(1)}$ the second inequality in
+\eqref{holder}, with the moving $t\to\infty$, gives
+$Z_p\ge T^{1-o(1)}$. Therefore \eqref{pack} and the common divisor
+sum give
+\[
+ D_p(Y)\le YQ^{o(1)}\quad(1\le Y\le Q).
+\]
+For this set of primes the subgroup sieve with $\sigma=1,\delta=0$
+and $d=p-1$ also gives, by the weighted moment above,
+\begin{equation}\label{Bmean}
+ \frac1{|\mathcal P_Q|}\sum_{p\text{ in this set}}B_p
+ \le T^{4/3+o(1)}.
+\end{equation}
+Here and below such a set is defined using any fixed uniform error
+tending to zero in the lower bound on $A_p(T)$.
+
+\smalltitle{A coset estimate.}
+We adapt the Heilbronn sum argument of \cite[Section 6]{BFKS},
+using the additive energy estimate of Shkredov, Solodkova and
+Vyugin \cite[Theorem 24]{SSV}. For these primes and every $y\in\Fp$,
+\begin{equation}\label{bfks}
+ \#\{n\le p^s:p\nmid n,\ q_p(n)=y\}\le p^{s-1+o(1)} .
+\end{equation}
+Indeed let $C$ be the corresponding coset of $\Gamma_p$ and
+$S_C(r)=\sum_{a\in C}e(ra/p^2)$. The cited estimate and
+orthogonality give
+\[
+ \sum_{r\bmod p^2}|S_C(r)|^4
+ =p^2 E(\Gamma_p)\le p^{2+32/13+o(1)},
+\]
+where $E$ counts ordered quadruples in the subgroup with equal
+pairwise sums modulo $p^2$. Multiplication by a unit preserves this
+count. Since $S_C$ is constant on each frequency coset, the sum
+of the fourth powers over one representative per unit coset is
+at most $p^{1+32/13+o(1)}$. Put $Y=p^{2-s}$ and let $n_i$
+count the positive frequencies up to $Y$ in each coset. Then
+$\sum_i n_i^2=D_p(Y)\le Yp^{o(1)}$. Two applications of
+Cauchy--Schwarz give
+\[
+ \sum_{1\le r\le Y}|S_C(r)|
+ \le \left(\sum n_i\right)^{1/2}\left(\sum n_i^2\right)^{1/4}
+       \left(\sum_i |S_C(r_i)|^4\right)^{1/4}
+ \le Y^{3/4}p^{(1+32/13)/4+o(1)}\le p^{1+o(1)}.
+\]
+Here $r_i$ are the representatives and
+$3(2-71/39)+1+32/13=4$. Weight integers by a constant times
+$w(n/p^s)$ and use Poisson summation in classes modulo $p^2$.
+The resulting upper bound is
+$\ll p^{s-2}\sum_{|r|\le Y}|S_C(r)|$, proving \eqref{bfks}
+since $S_C(0)=p-1$.
+
+\smalltitle{From cosets to an entropy inequality.}
+For any integer $j\le 10L^4$ the divisor function satisfies
+$d_j(n)=\exp(o(R))$ uniformly for $n\le Q^3$. Indeed the primes up to
+$\sqrt R$ contribute at most $(1+5R)^{j\sqrt R}$, and the larger ones
+contribute at most $j^{6R/L}$. For $0\le h\le A+O(1)$ let
+$\mathcal U$ be a set of positive integers at most $e^h$.
+Put $S_{\mathcal U}(t)=\sum_{u\in\mathcal U}e(tq_p(u)/p)$ and take norms
+with respect to uniform probability on $t\in\mathbb F_p$. We have
+\begin{equation}\label{single}
+ \|S_{\mathcal U}\|_4^2\le |\mathcal U|\exp(\kappa h+o(A)).
+\end{equation}
+If $h<A/L$ the trivial estimate suffices. Otherwise take
+$j=\lfloor s\log p/h\rfloor\ge2$. A product of $j$ members
+is $\le p^s$ and has at most $\exp(o(R))$ representations.
+By \eqref{bfks}, for any fixed first $j$-tuple there are at most
+$p^{s-1}\exp(o(R))$ second $j$-tuples with the same quotient of their
+product. Orthogonality thus gives
+$\|S_{\mathcal U}\|_{2j}^{2j}\le |\mathcal U|^j p^{s-1}\exp(o(R))$.
+Use $jh=s\log p+O(A)$, $o(R)/j=o(A)$ and monotonicity of probability norms.
+
+For sets $\mathcal U,\mathcal V$ of integers up to $e^{h_1},e^{h_2}$
+respectively and $\mathcal D\subseteq\mathbb F_p$, let $F$ count pairs
+$(u,v)\in\mathcal U\times\mathcal V$ with $q_p(u)-q_p(v)\in\mathcal D$.
+Cauchy--Schwarz and Parseval give
+\[
+ F^2\le |\mathcal D|\,\|S_{\mathcal U}S_{\mathcal V}\|_2^2
+ \le |\mathcal D|\,|\mathcal U|\,|\mathcal V|\exp(\kappa(h_1+h_2)+o(A)).
+\]
+We use entropy $\HH$ and mutual information $\II$ of finite random
+variables in nats, with $\HH(X)=-\sum_x \PP(X=x)\log\PP(X=x)$,
+$\HH(X\mid Y)$ the average over the conditional laws, and
+$\II(X;Y)=\HH(X)-\HH(X\mid Y)$. We use the chain rule and the
+fact that conditioning reduces entropy. For arbitrary positive integer valued $U,V$ in these two
+intervals put $D=q_p(U)-q_p(V)$. The last bound implies
+\begin{equation}\label{entropy-bfks}
+ 2\HH(U,V)\le \HH(D)+\HH(U)+\HH(V)+\kappa(h_1+h_2)+o(A).
+\end{equation}
+Indeed condition on the triple of integer parts of
+$-\log \PP(U=u),-\log\PP(V=v),-\log\PP(D=d)$ at the sampled values,
+truncating each at $\lceil 10A\rceil$. The entropy of the triple is
+$O(\log A)$. The probability of any truncation is $O(e^{-7A})$,
+since the support sizes are at most $\exp(2A+O(1))$. Its contribution
+to the conditional entropy of $(U,V)$ is negligible. For every remaining
+triple $(i,j,k)$ the corresponding sets $\mathcal U,\mathcal V,\mathcal D$
+have sizes at most $e^{i+1}, e^{j+1},e^{k+1}$. Bound the conditional entropy
+by $\log F$ and average.
+
+We also need a rectangular estimate. Let $0\le h_1,h_2\le A+O(1)$
+and let $\mathcal F$ be a family of pairs $u\le e^{h_1},v\le e^{h_2}$
+such that $q_p(u)-q_p(v)$ is fixed. Suppose a fixed coloring of primes
+puts all primes dividing any first coordinate in one color and all
+primes dividing any second coordinate in the other. Then
+\begin{equation}\label{rect}
+ \log |\mathcal F|\le (h_1+h_2)/2+o(A).
+\end{equation}
+For $h_1+h_2\ge A/L$, take
+$j=\lfloor (2\log p-1)/(h_1+h_2)\rfloor$. Coordinatewise products
+of $j$ members are reduced by the coloring. Their ratios belong to a
+fixed coset of size $p-1$ modulo $p^2$, and equal residues imply equal
+reduced pairs since the absolute determinant is less than $p^2$.
+The divisor bound gives $|\mathcal F|^j\le p\exp(o(R))$.
+The remaining case follows trivially.
+
+\section{Mixing one column}
+Let $(D,X)$ be a pair of variables and let $X$ have at most $M$
+possible values. Assume that $\PP(X=x\mid D=d)\le 1/r$
+for every $x$ and every $d$ of positive probability, where $1\le r\le M$.
+Take $k$ independent copies $(D_i,X_i)$ and mix one column by setting
+$Y_i=X_{\sigma(i)}$ with $\sigma$ an independent uniform permutation of
+$\{1,\ldots,k\}$. Write $D^k=(D_1,\ldots,D_k)$ and similarly for $Y^k$.
+For any $b>0$ such that $\log(M/r)\le bL$, we claim
+\begin{equation}\label{mix}
+ \HH(Y^k\mid D^k)\ge k\HH(X\mid D)
+ +k\log k\,\frac{\II(X;D)-2\log k-1}{bL}-O(k).
+\end{equation}
+The absolute constant is independent of the variables.
+
+To prove this put $\Lambda(d,x)=\PP(X=x\mid D=d)/\PP(X=x)$ on the
+marginal support and $\theta=\PP(\Lambda(D,X)\ge k^2)$.
+Since $\log\Lambda\le-\log\PP(X=x)-\log r$ on the joint support,
+\[
+ \II(X;D)=\E\log\Lambda(D,X)\le 2\log k+\theta bL+1.
+\]
+Here $\E(-\log\PP(X)-\log M)_+\le1$, where $\PP(X)$ denotes
+the probability mass of the observed value. Indeed the tail at $t\ge0$
+is bounded by $M(e^{-t}/M)$.
+Now estimate $\sigma(i)$ from $D^k,Y_i$ by choosing the unique index
+$j$ with $\Lambda(D_j,Y_i)\ge k^2$ whenever there is one. Any false
+index meets this threshold with probability at most $k^{-2}$ conditional
+on the true index, since the likelihood ratio under the product law has
+expectation one. Success thus has probability at least $\theta-1/k$.
+Revealing the error indicator and then the index when in error gives
+\[
+ \HH(\sigma(i)\mid D^k,Y_i)\le \log 2+(1-\theta+1/k)\log k .
+\]
+Summing these bounds controls $\HH(\sigma\mid D^k,Y^k)$, whereas
+$\HH(\sigma\mid D^k)=\log k!\ge k\log k-k$.
+Thus $\II(\sigma;Y^k\mid D^k)\ge k\theta\log k-O(k)$.
+Since $\HH(Y^k\mid D^k,\sigma)=k\HH(X\mid D)$, this proves \eqref{mix}.
+
+\section{A bound with a prescribed number of prime divisors}
+For an ordered primitive pair $u,v\le T$ of equal quotient let
+$m=\omega(uv)$ and $z=mL/A$. Write $A_p^{[m]}(T)$ for the count of such
+pairs with this $m$. Uniformly $z\le2+o(1)$, since $m!\le T^2$ and
+$\log A=L+O(\log L)$. Define
+\begin{equation}\label{phi}
+ P_c(z)=z-c\,\frac{2z}{2-z}\quad(0\le z\le1).
+\end{equation}
+This function is nondecreasing since $4c<1$.
+We show that if $A_p^{[m]}(T)\ge T$, then $z\le 1+o(1)$ and
+\begin{equation}\label{target}
+ \log A_p^{[m]}(T)\le A+\bigl(P_c(\min(z,1))+o(1)\bigr)
+ \frac{A\log(R/A)}{L}.
+\end{equation}
+The assertion $z\le1+o(1)$ follows already by counting integers.
+With $K=\lfloor 3R/A\rfloor$, $D(n)=d_K(n)$ and
+$t=(L-6\log L)/\log K$, the divisor moment estimate in \eqref{mom} gives $\sum_{n\le T} D(n)^t\le T^{1+o(1)}$.
+On these pairs $(D(u)D(v))^t\ge\exp(m(L-6\log L))$,
+so $A_p^{[m]}(T)\le\exp((2-z+o(1))A)$.
+
+\subsection*{Rows and columns}
+Fix $0<\epsilon<1/10$ and $B>4$. Freeze a pair of values for the parts
+of $u,v$ supported on primes $\le R^{1/2}$, retaining at least the
+reciprocal of the number of choices. This number is at most
+$(1+3R)^{2\sqrt R}=\exp(o(A/L))$. Divide the two coordinates by the
+frozen parts, so that their quotient difference is now a fixed value.
+As in the primitive packing proof, choose a coloring of primes with
+disjoint colors for the two coordinates, losing at most a factor
+$2^m=\exp(O(A/L))$.
+
+Represent each remaining prime by its full power $\ell^e$ in the
+appropriate coordinate. Its size parameter is $(\log\ell^e)/L$.
+Call powers of size parameter $>B$ the large powers. Partition
+$[1/2,B]$ into finitely many intervals with successive endpoints
+$b_0=1/2<b_1<\cdots<b_g=B$ and widths at most $\epsilon$.
+Use intervals $(b_{j-1},b_j]$. The lower endpoint $1/2$ cannot occur
+since $\ell>R^{1/2}$. For each interval and each coordinate, prescribe
+the number of powers and the integer part of the logarithm of their
+product. Keep a most numerous class. The number of choices is
+$\exp(O_{\epsilon,B}(\log A))$. The resulting family $\mathcal F$
+therefore satisfies
+\[
+ \log |\mathcal F|\ge\log A_p^{[m]}(T)-O(A/L)-O_{\epsilon,B}(\log A)
+ \ge A-o(A).
+\]
+Write $m_j$ for the combined number of powers in interval $j$,
+$m_{j,+},m_{j,-}$ for the two counts separately,
+and $m_*$ for the number of large powers. These are fixed.
+Put $m'=\sum_{j=1}^g m_j$. We have
+\begin{equation}\label{sizes}
+ m-o(A/L)\le m'+m_*\le m,\qquad
+ m_*\le 2A/(BL),\qquad L\sum_{j=1}^g m_j b_{j-1}\le 2A .
+\end{equation}
+
+Sample one row uniformly from $\mathcal F$. The first entry $W$ records
+the two products of large powers. Write the remaining entries $X_i$
+one per prime power, in descending order of interval index, keeping
+the two signs separate in each interval. Within each such group, order
+the powers by an independent uniform permutation. The row entropy is
+\begin{equation}\label{row-entropy}
+ \HH(W,X_1,\ldots,X_{m'})=\log|\mathcal F|+
+  \sum_{j=1}^g\sum_{\pm}\log(m_{j,\pm}!).
+\end{equation}
+Let $D_i=(W,X_1,\ldots,X_{i-1})$ and
+$J_j=\sum_{i\text{ in interval }j}\II(X_i;D_i)$.
+
+\subsection*{How much information is carried by the preceding columns?}
+For every $j$ we claim
+\begin{equation}\label{suffix}
+ \sum_{a=1}^j J_a\ \ge\ cL\sum_{a=1}^j m_a b_{a-1}-o(A).
+\end{equation}
+Write $U,V$ for the two products in intervals $1,\ldots,j$.
+By the selection of $\mathcal F$ we have
+$\log U=h_1+O_{\epsilon,B}(1)$, $\log V=h_2+O_{\epsilon,B}(1)$
+for fixed $h_1,h_2$ (take the sums of the integer parts).
+Given $U,V$, the complementary pair has quotient difference fixed
+and heights at most $\exp(A-h_1),\exp(A-h_2)$. By \eqref{rect}
+the conditional entropy of the sampled member of $\mathcal F$ is
+at most $A-(h_1+h_2)/2+o(A)$. It follows that
+\[
+ \HH(U,V)\ge(h_1+h_2)/2-o(A).
+\]
+
+Let $X^+,X^-$ be the two vectors of columns giving $U,V$, and let
+$W'$ consist of all earlier columns. The difference $D=q_p(U)-q_p(V)$
+is a function both of the pair $(U,V)$ and of $W'$. Subadditivity
+and the chain rule yield
+\begin{align*}
+ \sum_{a\le j}J_a
+ &\ge \HH(X^+)+\HH(X^-)-\HH(X^+,X^-\mid W')\\
+ &=\II(X^+;X^-)+\II((X^+,X^-);W')\\
+ &\ge \II(U;V)+\HH(D)\\
+ &\ge \HH(U,V)-\kappa(h_1+h_2)-o(A),
+\end{align*}
+where the last line uses \eqref{entropy-bfks}. This proves
+\eqref{suffix} since $h_1+h_2\ge L\sum_{a\le j}m_a b_{a-1}-O_{\epsilon,B}(1)$.
+
+\subsection*{The entropy of many rows}
+Take $k=\lfloor\log(p/2)/A\rfloor$ independent rows.
+Keep their first column $W^k$ and independently permute the $k$
+entries of every other column by new uniform permutations.
+Call the resulting matrix $Y$. For every column $i$ the entropy of
+its output given earlier outputs is at least its entropy given all
+original earlier columns $D_i^k$. Indeed, conditional on $D_i^k$ the
+permutations used to produce earlier outputs are independent of this
+column and its permutation.
+
+In a group of size $m_{j,\pm}$, a column with $r$ places remaining
+including the current place has conditional probability of any given
+symbol at most $1/r$, even given the original preceding columns. This
+follows by conditioning further on the sampled member of $\mathcal F$
+and using the random order of distinct powers. There are at most
+$M=\lfloor R^{b_j}\rfloor$ possible symbols. Put
+\[
+ d_j=\max(b_j-1,0)+\epsilon.
+\]
+For $r\ge R^{1-\epsilon}$ we have $\log(M/r)\le d_j L$.
+Use \eqref{mix} with $b=d_j$ for these columns and the weaker bound
+$k\HH(X_i\mid D_i)$ for all other columns. The latter follows by
+conditioning further on the column permutation. There are
+$O_{\epsilon,B}(R^{1-\epsilon})$ excluded columns, each with information
+at most $BL$. Thus their total information is $o(A)$. Summing, using
+$m'=O(A/L)$ and $\log k\asymp\log L$, gives
+\begin{equation}\label{mix-total}
+ \HH(Y)\ge k\HH(W,X_1,\ldots,X_{m'})
+ +\frac{k\log k}{L}\left(\sum_{j=1}^g\frac{J_j}{d_j}-o(A)\right).
+\end{equation}
+The $O(k)$ per column and $O(\log k)$ in the numerator in
+\eqref{mix} contribute $O_{\epsilon,B}(A/\log k+A\log k/L)=o(A)$
+inside the parentheses.
+
+The two products of all entries, one for each coordinate and including
+the corresponding products in $W^k$, are unchanged by the permutations.
+They are coprime by the coloring, at most $T^k\le p/2$, and the difference
+of their Fermat quotients is fixed. As in \eqref{rect}, there are at most
+$p-1$ possibilities for this pair. To reconstruct a matrix from the pair,
+split each prime exponent into a composition of positive exponents.
+The product of the numbers of choices is at most
+$2^{4kA/L}$, since all primes are $>R^{1/2}$. This determines a multiset
+of powers, each assigned to a sign and to its group by size. Assign each
+large power to one of the $k$ rows and arrange each other group in its
+prescribed positions. Consequently
+\[
+ \HH(Y)\le\log p+O(kA/L)+k m_*\log k+
+  \sum_{j=1}^g\sum_{\pm}\log((k m_{j,\pm})!).
+\]
+Since $(kn)!/(n!)^k\le k^{kn}$ and
+$(\log p)/k=A+O(A^2/R)=A+O(A/L)$, comparison with
+\eqref{row-entropy} and \eqref{mix-total} gives
+\begin{equation}\label{packing}
+ \log A_p^{[m]}(T)\le A+\frac{A\log k}{L}
+  \left(z-\frac1A\sum_{j=1}^g\frac{J_j}{d_j}+o(1)\right).
+\end{equation}
+
+
+\subsection*{Optimization}
+Since $1/d_j$ is nonincreasing, summation by parts in \eqref{suffix}
+gives
+\[
+ \frac1A\sum_{j=1}^g\frac{J_j}{d_j}
+ \ge \frac{cL}A\sum_{j=1}^g m_j
+ \frac{b_{j-1}}{\max(b_{j-1}-1,0)+2\epsilon}-o(1).
+\]
+Put $u=m'L/A\le1+o(1)$. For $u>0$, consider the tangent to
+$f(x)=x/(x-1+2\epsilon)$ at $x=2/u$. It is a decreasing affine
+minorant of $f$ on $x\ge1$ by convexity. Its intercept is at most
+$5$ for all sufficiently large $Q$. Thus for $\epsilon<1/20$ it
+also minorizes $x/(2\epsilon)$ on $1/2\le x\le1$. By \eqref{sizes}
+the weighted mean of $b_{j-1}$ with weights $m_j$ is at most $2/u$.
+The tangent bound gives
+\[
+ \frac1A\sum_{j=1}^g\frac{J_j}{d_j}
+ \ge c\,\frac{2u}{2-u+2\epsilon u}-o(1)
+ \ge c\,\frac{2\min(z,1)}{2-\min(z,1)}
+      -O(\epsilon+B^{-1})-o(1)
+\]
+since $z-2/B-o(1)\le u\le z$. This also holds if $u=0$.
+Now use \eqref{packing} with $\log k=\log(R/A)+o(1)$ and take
+$\epsilon\downarrow0$, $B\to\infty$ to obtain \eqref{target}.
+
+\subsection*{A second grouping by frequency}
+There is a second way to set up the same rows and columns.
+Keep the cutoff $B$ for the large powers, but classify the
+remaining labels (full prime powers on a specified side)
+by their frequency in the family. We apply the two groupings
+separately. Here is a regularization argument to control how much
+the frequencies change upon fixing the group counts.
+
+For a current family choose a uniform row and write $\pi_x$ for
+the probability that label $x$ occurs. Write
+$V_0=\sum_x\pi_x\log(1/\pi_x)$ on the alphabet of labels
+of size at most $R^B$ with positive probability. We have $0\le V_0\ll_B A$
+by concavity since $\sum_x\pi_x\le m\ll A/L$ and the alphabet
+has at most $2R^B$ labels.
+On each side group the labels by $-\log\pi_x/L$ into intervals
+$[a_j,a_j+\epsilon)$ with consecutive lower endpoints starting
+at zero. Use a final interval $[a_j,\infty)$ starting at the
+first endpoint above $B+1$. The number $M_{j,\pm}$ of labels
+available on either side in group $j$ satisfies
+\[
+ M_{j,\pm}\le m R^{a_j+\epsilon}
+\]
+by summing the probabilities, or by the alphabet size in the final
+interval. Partition the family by all the counts $m_{j,\pm}$ and
+integer parts of group log products as before. There are
+$\exp(O_{B,\epsilon}(L))$ parts.
+
+In a part with frequencies $\pi'_x$ and corresponding potential
+$V'_0$ put $D_0=\sum_x\pi'_x\log(\pi'_x/\pi_x)$, summing over
+positive $\pi'_x$. Its expectation over parts is $V_0-\E V'_0$.
+If this exceeds $\epsilon A$, choose a part with
+$V'_0\le V_0-\epsilon A/2$ and repeat, recomputing the groups.
+Such parts have total probability bounded below in terms of
+$B,\epsilon$ since $V_0=O_B(A)$ and $V'_0\ge0$.
+Otherwise choose a part with $D_0\le 3\epsilon A/2$ and stop.
+The negative summands in $D_0$ have total absolute value at
+most $\sum_x\pi_x/e=O(A/L)$, so these parts again have probability
+bounded below. In both cases choose the largest eligible part.
+There are $O_B(1/\epsilon)$ iterations, so the total log loss
+is $O_{B,\epsilon}(L)$. Keep the group assignment from immediately before the stopping choice.
+For every collection of final groups, summing
+only over them on both sides, we now have
+\begin{equation}\label{stable}
+ \sum_x\pi'_x\log(1/\pi'_x)\ge\sum_j m_j a_j L-2\epsilon A .
+\end{equation}
+Indeed every partial sum of $D_0$ is at most $2\epsilon A$
+for large $Q$.
+
+\smalltitle{Two bounds on every final segment of columns.}
+Expose the groups in order of decreasing $a_j$ following the large
+powers, randomizing within each side as before. Put $d_j=a_j+\sqrt\epsilon$.
+For $r\ge R^{1-\epsilon}$ one has
+$\log(M_{j,\pm}/r)\le(a_j+2\epsilon)L\le d_jL$.
+Thus the same mixing and reconstruction proof gives \eqref{packing},
+now with these $d_j$ and the new $J_j$. Indeed the assignment of
+labels to groups is still fixed for the whole family.
+
+For a suffix indexed by $i\le j$, take $U,V,h_1,h_2$ as before
+and set $h=h_1+h_2$. The two previous entropy arguments give
+\[
+ \HH(U,V)\ge h/2-o(A),\qquad
+ J_{\le j}:=\sum_{i\le j}J_i\ge ch-o(A).
+\]
+We have in addition
+\[
+ J_{\le j}\ge L\sum_{i\le j} m_i a_i-h/2-2\epsilon A-o(A).
+\]
+Indeed, for a group on one side containing $n$ powers, the sum of
+its column entropies is
+$n\log n+\sum_{x}\pi'_x\log(1/\pi'_x)$, since the law of each
+entry is $\pi'_x/n$. Given earlier groups outside the suffix, the
+quotient difference of $U,V$ is fixed, so \eqref{rect} bounds their
+conditional entropy by $h/2+o(A)$. The entropy of their orderings
+is at most the sum of the $\log(n!)$ over these groups. Subtract
+and use \eqref{stable}.
+Eliminating $h$ by a convex combination yields, for
+$\lambda=2c/(1+2c)=1-s/2$,
+\[
+ J_{\le j}\ge\lambda L\sum_{i\le j}m_i a_i-2\epsilon A-o(A).
+\]
+
+The groups with $a_i<1/8$ together have $o(A/L)$ entries.
+Indeed they form a suffix of height sum at least
+$(L/2)\sum m_i-O_{B,\epsilon}(1)$. Its entropy is at least
+$(L/4)\sum m_i-o(A)$. Counting its possible subsets gives the
+upper bound $(1/8+\epsilon)L\sum m_i+o(A)$. Here we used
+$\binom{M_{i,\pm}}{n}\le(e m R^{a_i+\epsilon}/n)^n$ for $n>0$
+and $\sum n\log(e m/n)=O_{B,\epsilon}(m)=o(A)$.
+Partial summation with the decreasing weights $1/d_i$ now gives
+\[
+ \frac1A\sum_i\frac{J_i}{d_i}
+ \ge \frac{\lambda L}{A}\sum_i\frac{m_i a_i}{a_i+\sqrt{\epsilon}}
+       -2\sqrt{\epsilon}-o(1)
+ \ge \lambda z-O(\sqrt{\epsilon}+1/B)-o(1).
+\]
+We used $m_*\le 2A/(BL)$ and the fact that the frozen primes number
+at most $\sqrt R$. Applying \eqref{packing} and passing to the limits
+proves a second bound with $sz/2$ in place of $P_c(\min(z,1))$
+in \eqref{target}.
+
+\section{From prime factors to the mean}
+Since $P_c(1)=1-2c$, \eqref{target} immediately gives the pointwise
+bound for $A_p(T)$ up to a factor $O(A)$ for summing over $m$.
+For the mean, treat $z\le2/3+\eta$ by the same estimate with
+$s(2/3+\eta)/2$ from the frequency grouping for any fixed $0<\eta<1/3$.
+
+For the other $m$ we may omit the primes for which $A_p^{[m]}(T)<T$,
+at a cost at most $T$ per $m$ in the mean. For the remaining primes
+$A_p(T)\ge T$. Thus \eqref{Bmean} applies with $t=(L-6\log L)/\log K$.
+Since $D(u)D(v)\ge K^m$ on every counted pair and $r m\log K=(z/2+o(1))A$ for $r=(t-1)/2$, we have
+\[
+ \frac1{|\mathcal P_Q|}\sum_{\substack{p\in\mathcal P_Q\\ A_p^{[m]}(T)\ge T}}
+ A_p^{[m]}(T)\le T^{4/3-z/2+o(1)}\le T^{1-\eta/2+o(1)}.
+\]
+Let $\eta$ tend to zero. We have proved
+\begin{align*}
+ \max_p A_p(T)&\le T\exp((1-2c+o(1))A\log(R/A)/L),\\
+ \frac1{|\mathcal P_Q|}\sum_p A_p(T)
+ &\le T\exp((s/3+o(1))A\log(R/A)/L).
+\end{align*}
+All factors $O(A)$ have logarithms negligible on the displayed scale.
+Each reduced pair of height $h=\max(u,v)$ gives $\lfloor H/h\rfloor$
+pairs by multiplication by a common integer. Thus a dyadic interval
+$(T/2,T]$ contributes at most $(2H/T)A_p(T)$.
+The function $A\log(R/A)$ increases up to $A=\log H$ in this range.
+Heights up to $H^{1/L}$ contribute at most $2H^{1+1/L}$.
+Finally let $s$ decrease to $71/39$, so $c$ tends to $7/142$.
+This proves Theorem~\ref{thm}.
+
+\clearpage\section{Ratios of small multiplicative order}
+
+A collision of $b,c$ means that $b/c$ lies in the kernel $\Gamma_p$
+of $q_p$ modulo $p^2$. Reduction modulo $p$ identifies $\Gamma_p$
+with $\mathbb F_p^\times$ by the lift identity. Thus the order
+$o_p(b/c)$ of a collision is the same modulo $p$ and modulo $p^2$.
+Write $h=\max(b,c)/\gcd(b,c)$ for its reduced height.
+
+\begin{theorem}\label{thm:order-removal}
+Fix $9/14<\beta<1$ and define
+\[
+ \rho_*(\beta)=
+ \begin{cases}
+ 5(2\beta-1)/(6\beta-1),&\beta\le17/22,\\
+ (s+\sqrt{s^2+8})/4,\quad s=(4\beta-3)/(2\beta-1),&\beta>17/22.
+ \end{cases}
+\]
+For fixed $0<\eta<1$ and $\epsilon>0$, the mean number of
+off-diagonal collisions up to $H$ satisfying at least one of
+the following conditions is $o(H)$.
+\begin{align*}
+ &o_p(b/c)\le \frac{\sqrt{Q/h}}{L(\log(2h))^{1+\epsilon}},\\
+ &h\ge \exp(R^\beta),\qquad o_p(b/c)\le Q^{\rho_*(\beta)-\epsilon},\\
+ &h\ge H^\eta,\qquad
+ o_p(b/c)\le Q^{1-(71/117+\epsilon)(\log L)/L}.
+\end{align*}
+In the second condition $\rho_*(\beta)>1/2$. These restrictions leave collisions of large order,
+including the possible contributions of fixed bases.
+\end{theorem}
+
+\begin{proof}
+For the first condition, fix a reduced pair $u\ne v$ of height $h$.
+If its order is at most $Y$, the prime $p$ divides
+$\prod_{m\le Y}|u^m-v^m|$ to at least the second power. Thus there
+are $O(Y^2\log h/\log Q)$ such primes. There are at most $2h$ pairs
+of height $h$, each contributing at most $H/h$ common multiples.
+Inserting the first cutoff and using the prime number theorem
+bounds the mean by
+\[
+ \ll \frac{H}{L^2}\sum_{h\ge2}\frac{1}{h(\log(2h))^{1+2\epsilon}}
+ =o(H).
+\]
+
+\smalltitle{Intermediate heights.}
+For $\exp(R^\beta)\le T\le H$ and $0\le\rho\le1$ put
+\[
+ g(\rho)=\min\{2\rho/5,\rho/(1+2\rho)\}.
+\]
+We show that for any fixed $1+8/25<t<\beta/(1-\beta)$,
+\begin{equation}\label{eq:order-bound}
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}\sum_{\substack{d\mid p-1\\d\le Q^\rho}}
+ A_{p,d}(T)
+ \le T^{1+\{2g(\rho)-(t-1)(1-\rho)\}/(1+t)+o(1)}.
+\end{equation}
+
+Use the boxes of Section 1 and choose a fixed $t$ as in the
+claim. On each box the sums of $B_{p,d}$ and $Z_{p,d}$,
+averaged with the full denominator $|\mathcal P_Q|$, are bounded
+respectively by $T^{1+\sigma/\lambda+o(1)}$ and $T^{\sigma-\delta+o(1)}$.
+Interpolating via \eqref{holder} and H\"older over $p,d$ gives the exponent
+\[
+ 1+\frac{2\sigma/\lambda-(t-1)(1-\sigma+\delta)}{1+t}.
+\]
+The function $\sigma/\lambda$ has slope in $\delta$ at most
+$4/25$, so the largest exponent occurs at $\delta=0$ when
+$t>1+8/25$. It then increases with $\sigma$.
+The $O(L^2)$ boxes cost $T^{o(1)}$, proving \eqref{eq:order-bound}.
+
+If $\epsilon\ge \rho_*(\beta)$ the second condition is empty. Otherwise set $\rho=\rho_*(\beta)-\epsilon$. Taking $t$ sufficiently close to $\beta/(1-\beta)$ gives a fixed
+saving in the exponent whenever
+$2(1-\beta)g(\rho)<(2\beta-1)(1-\rho)$. Equality gives precisely
+$\rho=\rho_*(\beta)$, with the transition at $\rho=3/4$.
+For heights in $(T/2,T]$ multiply by $2H/T$ and sum over dyadic
+$T$. This proves the second assertion.
+
+\smalltitle{The endpoint.}
+For $H^\eta\le T\le H$ write
+$\rho=1-(71/117+\epsilon)(\log L)/L$.
+We explain why the entropy bound persists with an extra saving
+$1-\rho$ in the exponent for ratios in any one $G_{p,d}$,
+$d\le Q^\rho$. Take $s>71/39$ close enough to $71/39$ and a
+fixed $\alpha>0$ so small that $s(2/3+\alpha)/2<71/117+\epsilon/3$.
+The contribution with $z>2/3+\alpha$ is negligible in the full mean.
+Omit primes with $A_p(T)<T^{1-1/\sqrt{L}}$.
+Their mean contribution is at most $T^{1-1/\sqrt{L}}$.
+On all the other primes \eqref{Bmean} applies and the resulting
+estimate for these $z$ is $T^{1-\alpha/2+o(1)}$ per $m$.
+
+When $z\le2/3+\alpha$, apply the frequency grouping to the
+subfamily with ratios in $G_{p,d}$ for a fixed $m$. If it has
+fewer than $T^{1-1/\sqrt L}$ pairs this suffices already.
+Otherwise its log size is $A-o(A)$ or larger, as needed in the
+suffix estimates, and the full coset input \eqref{bfks} holds.
+Freezing divides ratios by a fixed element, so all final product
+ratios lie in a single coset of $G_{p,d}$. Hence in the reconstruction
+bound $\log p$ can be replaced by $\log d$. In \eqref{packing} the
+initial $A$ is consequently replaced by $\rho A+O_\eta(A/L)$.
+All entropy gains are unchanged. As $\log(R/A)=\log L+O_\eta(1)$,
+the count per $d,m$ is at most $T^{1-(\epsilon/2)(\log L)/L}$
+for large $Q$. The mean of $\tau(p-1)$ is $O((\log Q)^2)$.
+This cost and the sums over $m$ and dyadic heights are absorbed
+by the savings after multiplying by $2H/T$.
+\end{proof}
+
+\section{A sufficient second moment with a fixed weight}
+Write $\chi_{p,h}(n)=e(hq_p(n)/p)$ on the units, extended by zero
+at multiples of $p$. For $h\not\equiv0\bmod p$ this is primitive
+modulo $p^2$ since $\chi_{p,h}(1+p)=e(-h/p)$. It is even because
+$q_p(-1)=0$. For $p\in\mathcal P_Q$ define
+\[
+ \mathcal M_p=\frac1p\sum_{h=1}^{p-1}
+ \frac{\displaystyle\int_{\mathbb R}
+ |\Gamma(1/4+it/2)L(1/2+it,\chi_{p,h})|^2\,dt}
+ {\displaystyle\int_{\mathbb R}|\Gamma(1/4+it/2)|^2\,dt}.
+\]
+\begin{theorem}\label{thm:central-moment}
+For integers $1\le H<p$ we have
+\[
+ \mathcal M_p+\sqrt2\ge
+ 2\big(\log(p/H)-2\sqrt2\big)
+ \sum_{\substack{u,v\le H,\ (u,v)=1\\q_p(u)=q_p(v)}}
+ \sqrt{\frac{2}{u^2+v^2}}.
+\]
+The sum is at least $C_p(H)/H$. Consequently a mean bound
+$\overline{\mathcal M}_Q\le(2M+o(1))\log Q$ implies
+$\overline C_Q(H)\le(M+o(1))H$ whenever $\log H=o(\log Q)$.
+In particular $M=1$ would give the diagonal asymptotic.
+The stated moment bound remains unproved.
+\end{theorem}
+\begin{proof}
+Put $\Theta_\chi(y)=\sum_{n\ge1}\chi(n)e^{-n^2y^2}$ and
+$c=\int_0^\infty e^{-2y^2}\,dy=\sqrt\pi/(2\sqrt2)$.
+For $\chi=\chi_{p,h}$, $1\le h<p$, primitivity and evenness
+give by Poisson summation
+\[
+ \Theta_\chi(y)=\epsilon_\chi\frac{\sqrt\pi}{py}
+ \Theta_{\overline\chi}\left(\frac{\pi}{p^2y}\right),
+ \qquad |\epsilon_\chi|=1.
+\]
+The Mellin transform is $\tfrac12\Gamma(s/2)L(s,\chi)$ by termwise
+integration for $\Re s>1$ and continuation using the rapid decay
+at both ends. Mellin Plancherel at $\Re s=1/2$, applied also to
+$e^{-y^2}$, identifies the ratio of integrals defining
+$\mathcal M_p$ with $c^{-1}\int_0^\infty|\Theta_\chi(y)|^2\,dy$.
+The substitution $y\mapsto\pi/(p^2y)$ shows that exactly half
+of this mass lies above $y_0=\sqrt\pi/p$.
+
+Complete the sum over $h$ to all classes modulo $p$ on this upper
+interval. The extra principal term is bounded by
+\[
+ \frac{2}{pc}\int_{y_0}^\infty
+ \left(\sum_{n\ge1}e^{-n^2y^2}\right)^2dy
+ \le\frac{2}{pc}\int_{y_0}^\infty\frac\pi{4y^2}\,dy=\sqrt2.
+\]
+Orthogonality gives a nonnegative contribution for each pair of
+equal quotient. For each primitive pair $u,v$ in the theorem, set
+$k=\max(u,v)$ and retain $(du,dv)$ for $1\le d\le(p-1)/k$.
+The contribution of these distinct pairs is at least
+\begin{align*}
+ \frac2c\sum_{d\le(p-1)/k}\int_{y_0}^\infty
+   e^{-d^2(u^2+v^2)y^2}\,dy
+ &\ge 2\sqrt{\frac{2}{u^2+v^2}}
+        \sum_{d\le(p-1)/k}\frac1d-\frac{4\sqrt2}k\\
+ &\ge 2\sqrt{\frac{2}{u^2+v^2}}\big(\log(p/k)-2\sqrt2\big).
+\end{align*}
+Indeed $1+\lfloor(p-1)/k\rfloor\ge p/k$, and
+$\sqrt{2/(u^2+v^2)}\ge1/k\ge\lfloor H/k\rfloor/H$.
+Summing gives the result.
+\end{proof}
+
+\smalltitle{Consequences for individual bases.}
+Let $\overline\delta_a$ denote the upper relative density of
+primes with $q_p(a)=0$, for a fixed integer $a\ge2$. The hypothesis
+on $\overline{\mathcal M}_Q$ in Theorem~\ref{thm:central-moment} implies
+\[
+ \overline\delta_a\le\frac{M-1}{\Delta_a},\qquad
+ \Delta_a=2\sum_{j\ge1}\sqrt{\frac{2}{1+a^{2j}}}.
+\]
+Indeed the weighted primitive sum contains $(1,1)$ at every prime.
+When $q_p(a)=0$ it also contains $(1,a^j)$ and $(a^j,1)$ for
+$a^j\le H$. Take $H=\lfloor\exp(R/L)\rfloor$, average the theorem
+and sum dyadically. For example $\Delta_2=2.65488\ldots$,
+whereas using only $C_p(H)/H$ gives the denominator $2$.
+
+\smalltitle{A family of weights.}
+An alternative conditional bound follows by broadening the
+Gaussian on the logarithmic scale. Fix $B>0$ and put
+\[
+ f_B(y)=\int_{-B}^B e^{w/2}\exp(-e^{2w}y^2)\,dw,\qquad
+ K_B(x)=\int_{-B}^B\int_{-B}^B
+ \frac{dw\,dz}{\sqrt{\cosh(x+w-z)}}.
+\]
+Multiply both integrands in $\mathcal M_p$ by
+$|2\sin(Bt)/t|^2$ to define $\mathcal M_{p,B}$.
+This is the Mellin multiplier squared for replacing $e^{-y^2}$
+by $f_B(y)$. The same Poisson identity holds by changing $w$ to
+$-w$. The principal term is $O_B(1)$ by Gaussian domination.
+In the integral for each retained multiple the cost of omitting
+$[0,y_0]$ is $O_B(1/p)$. Direct integration gives the new weight
+\[
+ \frac{\int_0^\infty f_B(uy)f_B(vy)\,dy}
+      {\int_0^\infty f_B(y)^2\,dy}
+ =\frac{K_B(\log(u/v))}{\sqrt{uv}\,K_B(0)}.
+\]
+For fixed $x$, $K_B(x)/(2B)$ tends to
+$\int_{\mathbb R}(\cosh t)^{-1/2}\,dt$ by dominated convergence
+with triangular weight $(1-|t-x|/(2B))_+$. Suppose the same
+mean bound $(2M+o(1))\log Q$ holds for $\mathcal M_{p,B}$ for
+arbitrarily large fixed $B$ with a common $M$. Retain just the
+diagonal primitive pair and the first $J$ powers in both directions.
+Taking $Q\to\infty$, then $B\to\infty$, then $J\to\infty$ gives
+$\overline\delta_a\le(M-1)(\sqrt a-1)/2$. This hypothesis too
+remains open here.
+
+\clearpage
+\section{What remains beyond the power estimates}
+The two conclusions of Theorem~\ref{thm} can hold for maps additive
+on products even when the normalized count diverges at every prime.
+This illustrates why a further input such as the moment estimate
+in Theorem~\ref{thm:central-moment} would help. We give the example
+while preserving the values at $2,3,5$.
+
+Set $y=\sqrt{\log p}$ and let $S$ be the primes in $(y/2,y]$
+exceeding $5$. On the positive integers prime to $p$ define
+\[
+ f_p(n)=q_p(n)-\sum_{\ell\in S}v_\ell(n)q_p(\ell).
+\]
+Let $C^f_p(H)$ be the collision count of this map. On each class
+of a fixed vector $(v_\ell(n))_{\ell\in S}$ the quotient values
+undergo a common translation. There are at most
+$(1+\log_2 H)^{|S|}$ vectors, so Cauchy--Schwarz applied to the
+class counts for each output value gives
+\[
+ C^f_p(H)\le (1+\log_2 H)^{|S|} C_p(H).
+\]
+The logarithm of
+this factor is $O(\sqrt R\,L)=o((\log H)/L)$. Both estimates of
+Theorem~\ref{thm} therefore persist with their stated coefficients.
+
+Choose two disjoint subsets of $S$, each of size
+$n=\lfloor |S|/2\rfloor\sim y/(4\log y)$ and take
+$j=\lfloor n/(2\sqrt y)\rfloor$. Form $u$ and $v$ by multiplying
+$j$ distinct primes from the first and second subsets respectively.
+Every such pair is reduced and $f_p(u)=f_p(v)=0$. Since
+$y^j=o(H)$, the common multiples give
+\[
+ \frac{C^f_p(H)}{H}\ge\frac1{2y^j}\binom{n}{j}^2
+ \ge \frac12\left(\frac{n^2}{yj^2}\right)^j
+ \ge \frac{4^j}{2}\longrightarrow\infty .
+\]
+These maps need not satisfy the lift identity or even be periodic
+modulo $p^2$. This example tests the consequences of the numerical
+bounds and multiplicative additivity alone. It gives no lower bound
+on the collision count of genuine Fermat quotients.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BZ} S. Baier and L. Zhao,
+\emph{An improvement for the large sieve for square moduli},
+J. Number Theory \textbf{128} (2008), 154--174.
+\bibitem{BFKS} J. Bourgain, K. Ford, S. V. Konyagin and I. E. Shparlinski,
+\emph{On the divisibility of Fermat quotients},
+Michigan Math. J. \textbf{59} (2010), 313--328.
+\bibitem{SSV} I. D. Shkredov, E. V. Solodkova and I. V. Vyugin,
+\emph{Intersections of multiplicative subgroups and Heilbronn's
+exponential sum}, \href{https://arxiv.org/abs/1302.3839v3}{arXiv:1302.3839v3},
+Theorem 24.
+\bibitem{C} F. Slaughter, \emph{Collisions of Fermat quotients},
+research draft.
+\end{thebibliography}
+\endgroup
+\end{document}
