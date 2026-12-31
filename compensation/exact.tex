@@ -1,0 +1,107 @@
+\subsection*{An exact Smith count, including a genuine Wieferich prime}
+\label{sec:exact}
+We can determine the number of positive exponents exactly in a
+range where there are negative exponents. This tests how far merely
+improving their count could go.
+
+\begin{proposition}\label{prop:exact}
+Suppose $v=1$, $q_p(7)=0$ and $7m/2+28<p<7m-28$.
+With $S,\mathcal K$ from the pole lift, set $k=|\mathcal K|$
+and $d=|S|-k$. In the full $B_m$ the counts of negative, zero
+and positive Smith exponents are respectively
+\[
+ k,\qquad d,\qquad m-|S|,
+\]
+where the last count includes infinite exponents.
+\end{proposition}
+
+\begin{proof}
+Only grid 2 is marked, on its first $k$ samples, all poles.
+Indeed its $c$ mark occurs for $t<-p/14$, and $t\ge-m/2>-p/7$.
+Thus $\mathcal K\subset S$. Modulo $p$, the operator $p B_m$ in
+grid 2 evaluations is a nonzero scalar times the projection onto
+these $k$ coordinates. Its kernel consists of polynomials $R$
+vanishing at $-r$ for $r\in\mathcal K$. Its cokernel is represented
+by the $m-k$ unmarked coordinates of grid 2.
+
+For an integral lift of such an $R$, take $B_mR$ modulo $p$
+on those unmarked coordinates. This map from kernel to cokernel
+is well defined, since changing the lift adds a vector in the
+image of $pB_m$ modulo $p$. In Smith form its rank counts exponents
+zero of $B_m$, by dividing $pB_m$ by $p$ on the kernel.
+Write $U=S\setminus\mathcal K$, and let $P_i(T)$ be the monic
+node polynomial on grid $i$. Grids 10 and 8 contain no poles.
+On either of them the interpolant of $R(T)/(T+r)$ for $r\in U$ is
+\[
+ \frac{R(T)}{T+r}-\frac{R(-r)P_i(T)}{(T+r)P_i(-r)}
+ \quad\bmod p .
+\]
+For $r\in\mathcal K$ the first term is already polynomial.
+The direct grid 2 values on the unmarked coordinates require no
+interpolation. Using the two weight identities cancels the common
+$FR$ term and the constants. We obtain, for every unmarked grid 2
+coordinate $T$, the value
+\[
+ -\sum_{i\in\{10,8\}}\lambda_i P_i(T)
+       \sum_{r\in U}\frac{R(-r)}{(T+r)P_i(-r)} .
+\]
+The $d$ evaluations $R(-r)$ are independently prescribable since
+$|S|<m$. We show that vanishing of these outputs forces all $d$
+values to vanish. Take $d>0$, the other case being immediate.
+Clearing the common denominator yields
+\[
+ P_{10}(T)A(T)+P_8(T)B(T)=0
+\]
+on $m-k$ consecutive residues, with $\deg A,\deg B<d$.
+If either polynomial vanishes identically, evaluating its formula
+at each $-r$ after clearing the denominator gives the result.
+
+Write $b_i=z_i-m/2$ for the initial node.
+Modulo $p$, grid 2 is disjoint from both other grids.
+Indeed $b_i-b_j\equiv(z_i-pZ_i)-(z_j-pZ_j)\bmod p$ with
+$14Z_i=5,11,13$ in grid order. Thus the circular distances
+from $b_2$ to both other starts are at least $3p/7-1>m$,
+and that between $b_{10}$ and $b_8$ is at least $p/7-1$.
+The identities
+\[
+ P_i(T+1)(T+1-b_i-m)=P_i(T)(T+1-b_i)
+\]
+at adjacent samples now imply the rational function identity
+\begin{equation}\label{eq:quotient}
+ \frac{H(T+1)}{H(T)}
+ =\frac{(T+1-b_{10})(T+1-b_8-m)}
+        {(T+1-b_{10}-m)(T+1-b_8)},\qquad H=-B/A .
+\end{equation}
+Indeed, first cross-multiply and eliminate the $P_i$ at consecutive
+points, without dividing by $A$ or $B$. The polynomial difference
+has degree at most $2d$ and at least $m-k-1>2d$ roots.
+The last inequality follows from
+$|k-(m/2-p/14)|\le1$, $\big||S|-p/14\big|\le1$
+and $p<7m-28$.
+
+This identity is impossible. At $b_{10}-1$ the right side has a
+zero, and neither of its poles lies within $d$ steps in either
+direction because $d\le p/7-m/2+2$ and the distances are at least
+$\min(m,p/7-1)$. The orders of $H$ at consecutive residues thus
+increase at this step and cannot decrease in the indicated
+neighborhood. If the order just before the increase is negative,
+there are at least $d$ poles counting backwards. Otherwise there
+are at least $d$ zeros counting forwards. Both contradict the degree
+bounds. This proves injectivity in the $d$ prescribed values,
+hence the rank claim and all three counts.
+\end{proof}
+
+\paragraph{A numerical instance without a modified matrix.}
+Take $p=491531$, $m=140000$, $s=5$. Trial division proves primality,
+and modular powering gives $7^{491530}\equiv1\bmod491531^2$.
+Here $S$ runs from $210657$ to $245765$, and $\mathcal K$
+from $210657$ to $245546$. The counts in Proposition~\ref{prop:exact}
+are
+\[
+ \boxed{34890\text{ negative},\quad 219\text{ zero},\quad
+              104891\text{ positive or infinite}.}
+\]
+Thus any nonzero minor of order $140000-e$ has valuation at least
+$70001-e$ at this prime. The count uses the proof and the interval
+checks in \texttt{check\_exact.py}. It does not require evaluating
+a determinant of order $140000$ or asserting full rank.

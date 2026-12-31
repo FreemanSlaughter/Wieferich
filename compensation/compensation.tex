@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Positive valuations in harmonic determinants},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Non-Wieferich primes in progressions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Positive valuations in harmonic determinants}\\[4pt]
+{\large Base seven and prescribed arithmetic progressions}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+For the base-seven problem we use three signed grids and count
+positive Smith exponents even at primes that occur in the denominators.
+For a range of primes above the matrix size we determine the counts
+of negative, zero and positive exponents exactly. For smaller primes the
+first derivative of an interpolating polynomial cancels a rational
+pole sum. The resulting cost is at most $2.747051$ against a total
+available gain of $2.214578\ldots$ if almost all primes are Wieferich.
+For any fixed integer base and prescribed reduced progression with
+grid denominator at least eight we improve both constants of the
+earlier height criterion. Neither estimate establishes
+positive density in general or at seven.
+\end{abstract}
+
+Write $q_p(a)=(a^{p-1}-1)/p\bmod p$ for odd primes $p\nmid a$.
+Our aim is a positive lower density of primes with $q_p(a)\ne0$.
+The determinants use the harmonic window method of
+\href{https://arxiv.org/abs/2612.09531v1}{Bachmann} and
+\href{https://arxiv.org/abs/2612.36233v2}{Ogarko}, in the
+\href{https://github.com/FreemanSlaughter/Wieferich/tree/main/height}
+{signed-grid formulation}. Here $G(u,b)$ sums $1/h$ over $h\equiv
+u-b\bmod 1$ strictly between zero and $u$, with a minus sign
+if $u<0$. Write $w_+=\max(w,0)$ and let braces denote fractional part.
+
+The key local issue is visible in a matrix with elementary divisors
+$p^{-1}$ and $p$. Clearing its denominator charges one power of $p$,
+although its determinant is a unit. To count both contributions we
+work with the first two levels of the Smith form after multiplying
+by $p$. A zero diagonal entry counts as exponent $+\infty$.
+In Sections~\ref{sec:seven-large} and~\ref{sec:middle} we give
+separate calculations above and below the matrix size. Section~\ref{sec:balance}
+combines them and isolates the remaining cost. Section~\ref{sec:ap}
+treats a single prescribed class.
+
+\input{large}
+\input{exact}
+\input{middle}
+\input{balance}
+\input{progressions}
+\end{document}

@@ -1,0 +1,251 @@
+\section{Large primes for three signed grids at seven}
+\label{sec:seven-large}
+
+Take $D=14$, a unit $s\bmod14$,
+$b=1/2$, $c=\{s(1/2-1/14)\}$,
+$z_i=\{b-si/14\}$ and
+\[
+ (i_1,i_2,i_3)=(2,10,8),\qquad
+ (\lambda_2,\lambda_{10},\lambda_8)=(-4,-2,6).
+\]
+Use even $m$ and the nodes $t=j+z_i$, $-m/2\le j<m/2$,
+with $j$ integral. Let $g(t)=G(t,b)-G(t,c)$,
+$E_i$ evaluate degree-$<m$ polynomials on grid $i$, and
+\[
+ B_m=\sum_i\lambda_i E_i^{-1}\operatorname{diag}(g(t))_{t\in i}E_i .
+\]
+We use the variable $t$ at primes $p>m$ for $m>14$.
+Changing between $t$ and $X=7(t-b)$ is unimodular there.
+The estimates hold for any nonzero minor $\Delta_m$ of order $m-e$.
+
+\paragraph{Weights and profiles.}
+For $p>m$ write
+\[
+ y=p/(14m),\qquad v\equiv sp^{-1}\pmod{14},\qquad
+ v\in\{\pm1,\pm3,\pm5\},\qquad H_j=(1/2-jy)_+ .
+\]
+Define
+\[
+\begin{array}{c|l|l}
+ w&K_w&G_w\\\hline
+ 1&H_1+H_5&\max(0,1-y-H_2-H_4,1-8y)\\
+ 3&H_1+H_2+H_3+H_4-2H_5&0\\
+ 5&H_2+H_3-2H_5&(1/2+2y-(6y-1/2)_+)_+
+\end{array}
+\]
+We will show
+\begin{equation}\label{eq:seven-large}
+ v_p(\Delta_m)\ \ge\
+ m\left(-K_{|v|}(y)+\mathbf1_{\{q_p(7)=0\}}G_{|v|}(y)\right)
+ -O(1+e) .
+\end{equation}
+For $p>14m$ the matrix is integral at $p$ and we use just zero.
+For the signed windows, reflection takes $(t,b,c,s)$ to
+$(-t,1-b,1-c,-s)$ and preserves the values of $g$.
+There are no integral nodes, so the reflected lists are precisely
+those for $-s$. We can therefore take $v>0$.
+
+\paragraph{The regular values.}
+For a rational argument with denominator prime to $p$, multiplication
+by $p^{-1}$ inside braces denotes the inverse action on its residue
+modulo one. Write
+\[
+ B=\{p^{-1}b\}=7/14,\quad C=\{p^{-1}c\}=(7-v)/14,
+ \quad Z_i=\{p^{-1}z_i\} .
+\]
+The triples $14(Z_2,Z_{10},Z_8)$ are $(5,11,13)$,
+$(1,5,11)$ and $(11,13,9)$ for $v=1,3,5$, respectively.
+For $u$ nonintegral let $J(u)$ be the signed sum of reciprocals
+modulo $p$ over integers strictly between $0$ and $u$, omitting
+multiples of $p$. It is $p$-periodic and even.
+Put $H_p(z)=J(pz)$ for the nonintegral fractions $z$ used below,
+and write
+\[
+ C_i=H_p(vi/14)-H_p(v(i-1)/14).
+\]
+Call a node marked when one or both windows contain a denominator
+in $p\ZZ_{(p)}$. Use an integer $r$ representing $-t\bmod p$.
+At every unmarked node of grid $i$,
+\begin{equation}\label{eq:seven-common}
+ g(t)\equiv J(pB-r)-J(pC-r)-C_i\pmod p .
+\end{equation}
+Indeed subtract $p(Z_i-B)$ from each denominator in the first
+window. The endpoints become $p(B-Z_i)$ and
+$t-p(Z_i-B)\equiv pB-r$ modulo integral multiples of $p$,
+and all new summands have integral arguments. Use $C$ in place
+of $B$ for the second window.
+
+Put $U_j=H_p(vj/7)$ and $L=H_p(1/2)$. By reflection and
+the distribution identity at two, the triple $(C_2,C_{10},C_8)$
+is
+\[
+ (-U_1+U_3-L,\ -U_2+U_1-L,\ U_3-L).
+\]
+Consequently $\sum_i\lambda_i C_i=2(U_1+U_2+U_3)=-7q_p(7)$
+by the distribution identity at seven. The same calculation
+in the real model gives $7\log7$ for the weighted mean.
+
+\paragraph{Distinct marked residues.}
+Denote by $\mathcal K$ the set of residues $r$ represented by
+a marked node and put $k=|\mathcal K|$. Each $E_i$ is invertible
+over $\ZZ_p$ and $p g(t)$ is integral since every nonzero window
+denominator has the form $j/14$ with $0<|j|<7m<p^2$.
+Thus $pB_m\bmod p$ factors through evaluation at the $k$ points
+$-r$, $r\in\mathcal K$. In particular all negative Smith exponents
+are $-1$, with at most $k$ of them.
+
+The following table lists the marked intervals for $r/m$ modulo
+$14y$. Reversed intervals are empty. Changing endpoint conventions
+costs only $O(1)$ nodes.
+\[
+\begin{array}{c|c|l|l}
+ v&i& b\text{ window}&c\text{ window}\\\hline
+ 1&2 &[7y,5y+1/2]&[6y,5y+1/2]\\
+  &10&[11y-1/2,7y]&[11y-1/2,6y]\\
+  &8 &[13y-1/2,7y]&\varnothing\\\hline
+ 3&2 &[7y,y+1/2]&[4y,y+1/2]\\
+  &10&[7y,5y+1/2]&[5y-1/2,4y]\\
+  &8 &[11y-1/2,7y]&\varnothing\\\hline
+ 5&2 &[11y-1/2,7y]&[2y,-3y+1/2]\\
+  &10&[13y-1/2,7y]&[2y,-y+1/2]\\
+  &8 &[9y-1/2,7y]&\varnothing
+\end{array}
+\]
+To obtain the table, a singular denominator at $b$ has the form
+$p\alpha$ with $\alpha\equiv Z_i-B\bmod1$ and
+$0<|\alpha|<1/(28y)<1/2$. It occurs when $t/p$ lies past
+$\alpha$ on the same side of zero. Translate by
+$r/m\equiv 14y Z_i-t/m\bmod 14y$ and repeat with $C$.
+
+For $v=1$ the union consists of the interval $[6y,5y+1/2]$
+and a possible extension to the left of $6y$ of length $H_5$.
+For $v=3$ the two intervals incident to $4y$ have lengths
+$H_1,H_3$ and the two incident to $7y$ have lengths $H_2,H_4$.
+The overlap of these two unions has length $(1-10y)_+=2H_5$.
+Both unions lie in $[5y-1/2,5y+1/2]$, so there is no additional
+overlap modulo $14y$.
+For $v=5$ the two intervals inside $[2y,7y]$ have lengths
+$H_2,H_3$ and overlap $2H_5$. Thus $k=mK_v(y)+O(1)$.
+
+\paragraph{Common unmarked residues.}
+Suppose $q_p(7)=0$. If $l$ residues occur at unmarked nodes
+on all three grids, we claim
+\[
+ v_p(\Delta_m)\ge l-k-e.
+\]
+For $k\ge m$ one may instead use the following argument with
+all columns multiplied by $p$. In general use an integral
+unimodular basis change in the input so that at least $m-k$
+basis polynomials vanish modulo $p$ at all the marked residues
+$-r$. Multiply the remaining $\min(k,m)$ columns by $p$.
+Now every summand defining $B_m$ is integral.
+Evaluate the output polynomial at the negatives of the $l$
+common residues and complete these rows to a unimodular change
+of basis. At such a residue, each integral summand can be
+evaluated on its own grid modulo $p$. The resulting sum
+vanishes by \eqref{eq:seven-common}, since
+$\sum_i\lambda_i=\sum_i\lambda_i C_i=0$.
+Every minor of order $m-e$ therefore gains at least $l-e$
+powers of $p$ after scaling. Undoing the scaling and the basis
+changes by Cauchy--Binet proves the claim.
+
+For $v=5$ the respective unmarked intervals for $r/m$ are
+\[
+ \begin{array}{l}
+ {}[11y-1/2,11y+1/2]\cap[7y,16y],\\
+ {}[13y-1/2,13y+1/2]\cap[7y,16y],\\
+ {}[9y-1/2,9y+1/2]\cap[7y,16y].
+ \end{array}
+\]
+Their intersection has length $G_5$ because $9y+1/2<16y$.
+For $v=1$ use the representatives centered at $19y,11y,13y$
+respectively. The common portion $[19y-1/2,11y+1/2]$ is
+unmarked on all three grids since $19y-1/2>7y$ and
+$11y+1/2<20y$. This gives the term $(1-8y)_+$ in $G_1$.
+
+\paragraph{Lifting through the marked poles for $v=1$.}
+Continue to assume $q_p(7)=0$. Put
+\[
+ S=\ZZ\cap(6p/14,7p/14),\qquad
+ F(T)=\sum_{r\in S}\frac1{T+r}.
+\]
+A node whose residue $r$ belongs to $S$ is called a pole.
+At a pole on grid $i$ we have $t+r=pZ_i$, since
+$|t|<p/2$, $6p/14<r<7p/14$ and $Z_i$ is one of
+$5/14,11/14,13/14$. On grid 2 exactly the $c$ window is
+marked there. On grids 10 and 8 exactly the $b$ window is
+marked there. Thus every pole is marked, and at these nodes
+\[
+ p g(t)\equiv\frac1{Z_i-D_i}\pmod p,\qquad
+ D_2=C,\quad D_{10}=D_8=B .
+\]
+The sign on grid 2 follows from the negative argument at the
+$c$ mark and the subtraction of this window. At unmarked
+nodes \eqref{eq:seven-common} gives $g(t)=F(t)-C_i\bmod p$.
+
+The table shows that each marked nonpole occurs on just one
+grid. Indeed any such residue to the right of $7y$ comes
+only from grid 2, and one to the left of $6y$ only from grid 10,
+since $13y-1/2>6y$. There are $m(H_2+H_5)+O(1)$ such residues.
+Let $S'$ consist of those $r\in S$ where grid 2 and one or both
+of grids 10 and 8 have a pole. Their number is
+$m\min(y,H_4)+O(1)=m(H_4-H_5)+O(1)$ by the table.
+
+Take an integral polynomial $R$ of degree $<m$ divisible by
+\[
+ \prod_{r\in S\cup\mathcal K}(T+r)
+ \prod_{r\in S'}(T+r)
+\]
+using the representatives in $S$ at poles. These polynomials
+span a space modulo $p$ of dimension
+\[
+ h=\left(m-|S\cup\mathcal K|-|S'|\right)_+
+   =m(1-y-H_2-H_4)_++O(1).
+\]
+For $h>0$ we can prescribe a polynomial $U$ of degree $<m$
+over $\ZZ_p$ at every residue in $\mathcal K$.
+At a marked node with $t+r=p\rho$ prescribe modulo $p$
+\[
+ U(-r)=
+ \begin{cases}
+ -\rho R'(-r),&r\notin S,\\
+ -D_i R'(-r),&r\in S.
+ \end{cases}
+\]
+The values are consistent, since at $S'$ we have $R'(-r)=0$
+modulo $p$. For every node on grid $i$,
+\[
+ g(t)(R(t)+pU(t))\equiv (FR)(t)-C_i R(t)\pmod p ,
+\]
+with both sides integral. At a marked nonpole the lifted input
+is zero modulo $p^2$. At a pole,
+$(R(t)+pU(t))/p\equiv (Z_i-D_i)R'(-r)$ and
+$(FR)(t)\equiv R'(-r)$, proving the congruence there as well.
+The right side is the value of a polynomial of degree $<m$.
+Interpolation and the two weight identities show
+$B_m(R+pU)\in p\ZZ_p[T]$. Since the lifted inputs have $h$
+independent reductions, at least $h$ Smith exponents of $B_m$
+are positive, counting zero diagonal entries as $+\infty$.
+At most $e$ can be omitted in a minor of order $m-e$.
+The lower bound $h-k-e$ proves the remaining part of
+\eqref{eq:seven-large}.
+
+\paragraph{Integrated contributions.}
+With $x=p/m$, direct integration gives
+\[
+ \begin{array}{c|ccc|c}
+ w&1&3&5&\text{mean}\\\hline
+ \displaystyle\int_1^\infty K_w(x/14)\,dx
+  &46/35&467/240&487/840&6451/5040\\
+ \displaystyle\int_1^\infty G_w(x/14)\,dx
+  &8025/1456&0&149/168&27949/13104
+ \end{array}
+\]
+All changes of slope are among $y=1/j$ for $1\le j\le14$.
+For $e=o(m)$ the prime number theorem for progressions gives
+\[
+ \frac1{m^2}\sum_{p>m}v_p(\Delta_m)\log p
+ \ \ge\ \frac{27941}{32760}
+ -\frac1m\sum_{\substack{p>m\\q_p(7)\ne0}}
+   G_{|v|}(p/(14m))\log p-o(1).
+\]

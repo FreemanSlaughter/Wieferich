@@ -1,0 +1,108 @@
+\section{The residual inequality at seven}\label{sec:balance}
+Use a fixed unit $s\bmod14$. Let $m$ tend to infinity through even
+integers and use monomials in $X=7(t-1/2)$ to define a nonzero
+maximal minor $\Delta_m$ of $B_m$ from Section~\ref{sec:seven-large}.
+Define the weight for $w=1,3,5$ by
+\[
+ f_w(x)=
+ \begin{cases}
+  P_w(x),&1/2<x<1,\\
+  G_w(x/14),&x>1,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Set
+\[
+ C_7^*=\frac{25581671}{11737440}+\frac7{24}\log7,\qquad
+ A_7^*=\frac{429079}{193752}.
+\]
+
+\begin{theorem}\label{thm:seven}
+The rank of $B_m$ is $m-O(\log^3m)$. We have
+\begin{align*}
+ \limsup_{m\to\infty}m^{-2}\log|\operatorname{num}\Delta_m|
+    &\le C_7^*,\\
+ \frac1m\sum_{\substack{p\nmid14\\ q_p(7)=0}}
+      f_{|v|}(p/m)\log p&\le C_7^*+o(1),\qquad
+          v\equiv sp^{-1}\bmod14,\quad |v|\le 5 .
+\end{align*}
+The same sum without the Wieferich condition tends to $A_7^*$.
+In particular the gap between these estimates is
+$C_7^*-A_7^*=0.532471925\ldots$.
+\end{theorem}
+
+\begin{proof}
+We detail which estimates are imported from
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/fold.tex}
+{the folded-grid proof}. Its rank and absolute value arguments
+use distinct fixed rational shifts, a common step, total weight
+zero and a nonzero weighted real constant on each block.
+Here the only cut is zero. By the harmonic identity of
+Section~\ref{sec:seven-large} the block constants after weighting
+are $7\log7+\pi\eta$ with $\eta$ algebraic, using digamma reflection.
+They are nonzero by Gelfond--Schneider. Thus the partial fraction
+and convolution proof gives the stated rank, and the replacement
+column proof gives $\log|\Delta_m|\le o(m^2)$.
+The two endpoint arguments in that proof allow zero displacement.
+
+At seven, the first endpoint has grid differences
+$X\equiv-si/2\ne0\bmod7$ for all three indices, so its interpolation
+entries cost $O(\log m)$ powers by the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/local.tex}
+{local endpoint estimate}. At the second endpoint a minor costs
+at most $(1+1/6)m^2/4+O(m\log m)$ powers by the same estimate.
+Expansion in the two endpoints yields the cost $(7/24)\log7$.
+At the other primes up to $m$ take the binomial basis in $X$.
+The grid evaluations are integral with determinant a power of
+seven, and window entries cost at most $\lfloor\log_p(7m)\rfloor$
+powers. The total normalized cost is at most $1+o(1)$ by the
+prime number theorem, including $o(1)$ from prime powers and
+the complementary minors of the basis changes. On $m/2<p<m$
+the baseline is exactly one charged power per column, so
+Proposition~\ref{prop:mid} saves the integral of $N_v$
+unconditionally and that of $P_v$ with the appropriate prime
+restriction. For $v=3$ the baseline alone is used.
+
+Each pair of classes $|v|=w$ has density $1/3$ among the primes.
+The prime number theorem for progressions therefore gives the
+following accounting. The last column is the integral available
+if every prime in the range is counted.
+\[
+\begin{array}{l|cc}
+ &\text{cost}&\text{available gain}\\\hline
+ p=7 &(7/24)\log 7&0\\
+ p\le m,\ p\ne7 &1-1650917/16432416&17051/208656\\
+ p>m &6451/5040&27949/13104
+\end{array}
+\]
+All error terms involving $e$ over $m/2<p\le14m$ cost
+$O((1+e)m)=o(m^2)$ before normalization. At larger primes
+the matrix is integral. Dropping the gains bounds the weighted
+negative part of the valuations and hence the reduced numerator
+via the ordinary estimate. Keeping them and using
+$\sum_p v_p(\Delta_m)\log p=\log|\Delta_m|$ proves the
+second inequality. In that inequality gains may offset negative
+valuations of the same minor at the same prime.
+\end{proof}
+
+\paragraph{A precise remaining target.}
+For example put
+\[
+ L_m=-m^{-2}\sum_{\substack{p\le m\\p\ne7}}v_p(\Delta_m)\log p
+ +m^{-1}\sum_{\substack{m/2<p<m\\q_p(7)=0}}P_{|v|}(p/m)\log p .
+\]
+For large $m$ the second sum excludes seven automatically.
+The proof gives $\limsup L_m\le1-1650917/16432416$.
+Keeping the other estimates fixed, a sufficient improvement is
+\[
+ \limsup L_m<A_7^*-\frac{6451}{5040}-\frac7{24}\log7
+ =0.3670\ldots .
+\]
+Indeed any strict margin $\delta>0$ below the right side
+gives $\sum_{q_p(7)\ne0}f_{|v|}(p/m)\log p\ge(\delta-o(1))m$.
+The weights are at most one and vanish above $14m$. Taking the
+largest even $m\le X/14$ gives natural lower density at least
+$\delta/14$ among all primes. Only the pairs $|v|=1,5$ contribute.
+This sufficient improvement is unproved. The same comparison
+applies to fixed signed positive powers of seven by additivity
+of Fermat quotients outside finitely many primes.

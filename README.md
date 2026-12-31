@@ -20,6 +20,10 @@ For base 2 the [progressions draft](output/pdf/progressions.pdf) proposes a natu
 
 For base 3 the [height and progressions draft](output/pdf/height.pdf) gives more than **4.782% within each reduced class modulo 6**. For base 5 the new argument covers the pair $\{2,3\}$ modulo 5, complementing the earlier pair $\{1,4\}$. The proposed natural lower bound within each pair is **5.7587%**. This leaves the individual classes modulo 5 unresolved. See the [source and verification instructions](height/) and [log](height/verification.txt).
 
+## Positive valuations at base seven
+
+The [positive valuations draft](output/pdf/compensation.pdf) counts the Smith exponents of a three-grid determinant in a range of base-7 Wieferich primes. At $p=491531$ and matrix size $140000$, every nonzero minor of codimension $e$ has valuation at least $70001-e$ for the stated choice of grids. The signed valuation estimate for density still has a gap of **0.532472**. The draft also improves the height criterion for any fixed base and prescribed reduced progression with grid denominator at least eight. Both density problems remain open here. See the [proofs and reproduction instructions](compensation/) and [verification log](compensation/verification.txt).
+
 ## Upper bounds for Wieferich primes
 
 Taking complements gives the bounds below. For base 2 the [reflected determinant argument](output/pdf/reflected.pdf) lowers [Ogarko’s upper bound](https://arxiv.org/abs/2612.36233v2) from 0.663232425 to **0.6632319065888**.

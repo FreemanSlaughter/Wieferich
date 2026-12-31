@@ -1,0 +1,39 @@
+
+check_large.py
+v = 1     cost 46/35     gain 8025/1456
+v = 3     cost 467/240     gain 0
+v = 5     cost 487/840     gain 149/168
+means     cost 6451/5040     gain 27949/13104     net 27941/32760
+local rank checks 315     equality through two Smith levels 314
+
+check_exact.py
+actual base-7 Wieferich prime 491531, m = 140000
+Smith counts (negative, zero, positive including infinite) (34890, 219, 104891)
+small adjusted matrices with all three counts exact 51
+
+check_middle.py
+v = 1     cost saved 443/3276     extra gain 361/3024
+v = 3     cost saved 0     extra gain 0
+v = 5     cost saved 23339/140448     extra gain 81/644
+means     cost saved 1650917/16432416     extra gain 17051/208656    total 206568407/1133836704
+cost 2.7470503553    gain 2.2145784302    gap 0.5324719252
+remaining-prime threshold 0.3670609859
+
+test_middle.py
+v = 1     local tests 57     both equalities 47     largest gaps (7, 1)
+v = 5     local tests 57     both equalities 16     largest gaps (6, 8)
+
+check_progressions.py
+cost, two-sign saving, threshold 51/128 107/576 577/756
+extended two-sign savings at D=8 and D=14 22073/114240 77213/354816
+repeated-residue tests 640    independent relations certified 1224
+shifted-window local tests 127    mixed poles 6
+
+check_determinants.py
+m    log numerator/m^2    denominator costs at 7, other p<=m, p>m
+8 2.206836 0.577692 0.524852 0.990775
+12 2.451519 0.689177 0.509730 1.168532
+16 2.493243 0.668907 0.576534 1.183099
+20 2.481391 0.617826 0.717879 1.093432
+24 2.517229 0.624989 0.779183 1.069338
+28 2.556827 0.625471 0.712122 1.181693

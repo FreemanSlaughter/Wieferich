@@ -1,0 +1,243 @@
+\section{A stronger criterion for prescribed progressions}\label{sec:ap}
+
+Let $|a|>1$ be an integer and $r$ a unit modulo $d$. Put
+$D=\operatorname{lcm}(d,2\operatorname{rad}(|a|))$, replacing $4$ by $8$.
+Here we treat $D\ge8$. The remaining case $D=6$ is covered by
+the individual class result for powers of three in the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/three.tex}
+{height draft}. Put $N=D/2$, and let
+\[
+ C_N=\frac12\sum_{\substack{\ell\mid N\\\ell>2\ \mathrm{prime}}}
+  \left(v_\ell(N)+\frac1{\ell-1}\right)\log\ell
+ +\frac{\mathbf1_{2\mid N}}4(v_2(N)+1)\log2 .
+\]
+When $N$ is an odd prime replace the coefficient $1/2$ by $1/4$.
+
+\begin{theorem}\label{thm:ap}
+For $24\mid m$ let $\Delta_m^*$ be any nonzero maximal minor
+of the modified folded matrix below. Put
+\[
+ H^*=\limsup_{24\mid m,\ m\to\infty}m^{-2}
+     \log|\operatorname{num}\Delta_m^*|,\qquad
+ G=\frac{577}{756},\qquad \epsilon=(DG/\varphi(D)-H^*)_+ .
+\]
+Then
+\[
+ H^*\le \frac{51D}{128}-\frac{22073D}{114240\varphi(D)}+C_N .
+\]
+Among the primes $p\equiv r\bmod d$, those with $p\nmid 2a$ and
+$q_p(a)\ne0$ have natural lower relative density at least
+$8\varphi(d)\epsilon/(13D)$ and lower relative density with weights
+$(\log p)/p$ at least $\varphi(d)\epsilon/(DG)$.
+\end{theorem}
+
+\paragraph{Comparison.}
+The coefficients of $D$, $-D/\varphi(D)$ and $D/\varphi(D)$
+in the height bound and the sufficient threshold of the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/fold.tex}
+{folded construction} were $115/288,53/288,2401/3168$.
+All three changes improve the comparison. There remains a gap of
+at least $(51/128-(22073/114240+G)/4)D+C_N>0.159D+C_N$ between
+the new upper bound and threshold.
+
+\begin{proof}
+Use the even grids and weights of the folded construction, with
+a unit $s\bmod D$ lifting $r$. In detail
+\[
+ b=1/2,\quad c=\{b-s/D\},\quad z_i=\{b-si/D\},
+ \quad 2\le i\le D-2,\quad i\text{ even}.
+\]
+Omit zero weights. The identities of the folded construction give
+\[
+ \sum_i\lambda_i=0,\qquad
+ \sum_i\lambda_i(H_p(i/D)-H_p((i-1)/D))=q_p(a).
+\]
+The real counterpart gives $-\log |a|$. With $X=N(t-b)$
+and $E_i$ evaluating in $X$ at $t=j+z_i$, $-m/2\le j<m/2$, take
+\[
+ \alpha=5/12,\quad\beta=5/24,\qquad
+ g(t)=G(t-\alpha m,b)-G(t+\beta m,c),\qquad
+ B_m^*=\sum_i\lambda_i E_i^{-1}\operatorname{diag}(g(t)) E_i .
+\]
+Here $G(u,b)$ denotes the window function, distinct from the
+constant $G$ in the theorem.
+The rank, ordinary size and grid-step estimates from that construction
+are unchanged. The cuts are now at $\alpha m,-\beta m$, both strictly
+inside the sample interval. The constant on each block is still the
+same real harmonic combination plus an algebraic multiple of $\pi$,
+and the squared error estimate uses the distances to the two cuts.
+The local antidifference proof at $\ell\mid N$ merely translates
+the integral index by $-\alpha m$ or $\beta m$. Thus the rank is
+$m-e$ with $e=O_{a,D}(\log^3 m)$, $\log|\Delta_m^*|\le o(m^2)$
+and the primes dividing $N$ cost at most $(C_N+o(1))m^2$.
+At other primes up to $m$ the binomial basis bound costs at most
+$(1+o(1))m^2$, since each window has length $<m$.
+
+\paragraph{Counting the negative exponents.}
+Write $y=p/(Dm)$ and define
+\[
+ A=(11/12-2y)_+,\quad R=(17/24-y)_+,\quad U=(1-4y)_+,
+\]
+\[
+ W=\min(1,A+(1/12-2y)_++(7/24-y)_++R).
+\]
+For $p>m$ the number of negative exponents is at most $mW+O(1)$.
+Indeed for $t$ marked by $jp/D$ the integer $j$ is even at $b$ and
+odd at $c$. Within each sign and endpoint the intervals of $t-jp/D$
+nest, with common end $\alpha m$ or $-\beta m$ and the same
+fractional part. Using $|j|\ge2,1$ respectively gives the four lengths.
+As before $pB_m^*$ factors modulo $p$ through the marked residues,
+and the negative exponents are $-1$. The function $W$ equals one
+up to $11/48$, so it includes the cost below $m$.
+
+Suppose $y>1/8$, hence $p>m$, and $p\equiv q s\bmod D$ for
+$q=\pm1$. Use representatives $x=t-jp/D$ at $b$ and
+$x=t-jp/D+qp/D$ at $c$. These are all half-integers congruent
+to $t$ modulo $p$. At $b$ only negative marks can occur, with
+$x/m$ in $[-1/2+2y,\alpha]$. At $c$, $j\equiv q(1-i)\bmod D$.
+For $q=1$ the two signs give subintervals of
+\[
+ [-1/2+2y,y-\beta],\qquad [y-\beta,1/2-2y].
+\]
+Both are contained in the $b$ interval when nonempty. For $q=-1$
+negative marks would require $j\le-3$ and are absent. Positive marks
+give $[-y-\beta,1/2-2y]$, whose intersection with the $b$ interval
+has length $U$. Thus the two upper profiles are $A$ and $A+R-U$.
+Direct trapezoids give
+\[
+ \int_0^\infty W\,dy=51/128,\qquad
+ \int_{1/8}^\infty(2W-2A-R+U)\,dy=107/576 .
+\]
+The prime number theorem in progressions is used on these two
+classes. We obtain another saving below $y=1/8$ as follows.
+
+\paragraph{Extending the two classes below $1/8$.}
+First take $1/D<y<1/8$. Put
+\[
+ K_q=A+(1/12-2y)_+
+       +\mathbf1_{\{q=-1\}}(3y-7/24)_+ .
+\]
+The negative exponents cost at most $mK_q+O(1)$. Indeed the $b$
+interval now extends on the right to $\max(\alpha,1/2-2y)$.
+For $q=1$ the previous two $c$ intervals still fit. For $q=-1$,
+negative $c$ marks have $j\le-3$ and start no further left than
+$-1/2+2y$. The positive ones can extend the union leftwards
+to $-y-\beta$, giving the last term.
+
+For $1/(2D)<y<1/D$ put
+\[
+ T_q=\big(\min((D+q)y-\beta,1/2+2y)
+       -\max(\alpha,(D-2)y-1/2)-1+Dy\big)_+ .
+\]
+We save $mT_q-O(1+e)$ powers from the baseline $m$ without
+any Wieferich condition. To prove it take $a_i=\{qi/D\}$,
+$\delta_i=-a_i$, and half-integers $x$ with
+\[
+ \max(\alpha,(D-2)y-1/2)<x/m<\min((D+q)y-\beta,1/2+2y).
+\]
+These labels are distinct modulo $p$, since the interval has length
+less than $p$ in the original units. Each $x$ gives one unmarked
+sample $x+p\delta_i$ on every retained grid. Presence follows from
+$2/D\le a_i\le1-2/D$. At $b$ and $c$ the arguments of the windows
+lie between the two neighboring possible singular denominators
+because $\alpha m<x<p+qy m-\beta m$ and
+$0<a_i-q/D<1$. In the enlarged system of Proposition~\ref{prop:mid}
+with one constrained polynomial per retained grid, the weighted sum
+of these rows modulo $p$ is evaluation of
+$\sum_i\lambda_i\delta_i B_i$, a polynomial of degree $<m-p$.
+The sums have disjoint row supports, so all but at most $m-p$
+give independent relations after elimination. This proves the
+saving by the same basis argument, also if some $z_i=0$ since
+the interval inequalities are strict.
+
+Consequently one may replace $22073/114240$ in the theorem by
+\[
+ S_D=\frac{107}{576}+\sum_{q=\pm1}
+ \left(\int_{1/D}^{1/8}(1-K_q)\,dy+
+       \int_{1/(2D)}^{1/D} T_q\,dy\right).
+\]
+For $D=8$ the $T_q$ integrals for the two signs are $23/4284$
+and $1/480$, so $S_8=22073/114240$. For $D\ge10$ even the
+$1-K_q$ integrals on $[1/10,1/8]$ alone add $137/9600$,
+which is larger. All the integrands here are nonnegative.
+At $D=14$ one gets $S_{14}=77213/354816$. The exact integration
+is included in \texttt{check\_progressions.py}. This proves the
+height bound.
+
+\paragraph{Lifting the target inputs.}
+Take $p\equiv s\bmod D$, $q_p(a)=0$, and $37/168<y<13/8$.
+Work in the variable $T=t$, a unit change of coordinates here.
+Let $S$ be the integers strictly between
+$p(1/2-1/D)+\beta m$ and $p/2-\alpha m$. Let $\sigma$ be the sign
+of the second endpoint minus the first and take
+$F(T)=\sigma\sum_{j\in S}1/(T+j)$. Its poles have representatives
+$x=p/2-j$ with $x/m$ between $y-\beta$ and $\alpha$.
+At unmarked nodes $g(t)=F(t)-C_i$ modulo $p$, where
+$C_i=H_p(i/D)-H_p((i-1)/D)$. This is the same index translation
+as in Section~\ref{sec:seven-large}, now adding the displacements
+to the upper endpoints. The initial endpoints $(i-1)/D,i/D$ are
+in the same period. Each displacement including $t$ is smaller
+than $p$ in absolute value, so a pole at a sample requires a crossing
+and hence a mark. All the intervals of representatives used here
+fit together inside an interval shorter than $p$.
+
+In this range the only possible marks are
+\[
+\begin{array}{c|c|c|l}
+ \text{endpoint}& i& t-x & \text{interval for }x/m\\\hline
+ b&2,4&-ip/D&[-1/2+iy,\alpha]\\
+ c&2&-2p/D&[-1/2+2y,y-\beta]\\
+ c&D-2&2p/D&[y-\beta,1/2-2y].
+\end{array}
+\]
+Empty intervals are discarded. This follows by requiring
+$|j|y<11/12$ for negative $b$ marks, $|j|y<7/24$ for negative
+$c$ marks, and $jy<17/24$ for positive $c$ marks.
+For $y\ge5/8$ all are absent. Otherwise the poles have sign
+$\sigma=-1$. Marked nonpoles are confined to grid $2$ and number
+at most $m(7/24-y)_++O(1)$, since $-1/2+4y>y-\beta$.
+At poles each mark comes from just one endpoint on that node.
+The number of poles marked at both endpoints across different grids
+is at most $m(17/24-3y)_++O(1)$ by the last row.
+
+Take a polynomial $Q$ of degree $<m$ vanishing at all $-j$, $j\in S$,
+and at one lift of each marked nonpole residue. Require double roots
+at poles marked at both endpoints. If the resulting dimension is
+positive, we can prescribe a polynomial $V$ of degree $<m$ modulo
+$p$ on the marked residues. At each marked nonpole require
+$Q(t)+pV(t)=0\bmod p^2$, possible by uniqueness of its marked node.
+At a marked pole $t+j=p\rho$, set $V(-j)=-d'Q'(-j)$, with
+$d'=1/2$ at $b$ and $d'=1/2-1/D$ at $c$. The double roots ensure
+consistency. The signed singular term at either type of marked pole
+satisfies $p g(t)\equiv-1/(\rho-d')\bmod p$.
+Hence $g(t)(Q(t)+pV(t))$ is integral and agrees modulo $p$ with
+$(FQ)(t)-C_iQ(t)$ at every node, including the poles.
+The weight identities imply $B_m^*(Q+pV)=0\bmod p$.
+Thus after paying $mA+O(1)$ negative exponents the minor satisfies
+\[
+ v_p(\Delta_m^*)\ge m\,Q_*(y)-O(1+e),\qquad
+ Q_*=\big(1-|y-5/8|-(7/24-y)_+-(17/24-3y)_+-A\big)_+ .
+\]
+Here the expression inside the outer positive part is positive on
+the specified interval. In particular the possible extra $b$ mark
+on grid $4$ needs no separate loss. This uses the common lift
+at all $b$ poles, even if the same residue occurs twice.
+
+\paragraph{Transfer.}
+The function $Q_*$ has support $[37/168,13/8]$, maximum one and
+integral $577/756$. Its positive valuations count toward the
+reduced numerator. Subtracting them from the sum over all primes
+in class $s$ gives, when $\epsilon>0$,
+\[
+ \sum_{\substack{p\equiv s\bmod D\\q_p(a)\ne0}}
+          Q_*(p/(Dm))\log p\ \ge\ (\epsilon-o(1))m .
+\]
+Take $m$ the largest multiple of $24$ up to $8X/(13D)$ for the
+natural bound. For the weighted bound integrate against $dm/m^2$
+up to the same cutoff. Rounding $m$ costs $O_{a,D}(1)$ in the sum
+by the bounded slopes and the prime number theorem. Each prime
+contributes a factor at most $DG/p$ by substitution. Finally the
+primes of class $s$ belong to the prescribed progression, whose
+two denominators are asymptotic to $X/(\varphi(d)\log X)$ and
+$\log X/\varphi(d)$, respectively.
+\end{proof}

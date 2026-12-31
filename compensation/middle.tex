@@ -1,0 +1,207 @@
+\section{Cancellation in the range \texorpdfstring{$m/2<p<m$}{m/2 < p < m}}\label{sec:middle}
+Here the grids have repeated residues. We use both the values and
+the first derivatives of a polynomial identity. Take $m$ even and
+$p>23$. By reflection assume $v>0$. For $v=1,5$ put
+\[
+ r=m-p,\quad h=v/14,\quad a_i=\{vi/14\},\quad \delta_i=-a_i,
+ \qquad c_*=\sum_i\lambda_i\delta_i .
+\]
+The numerators $14a_i$ in grid order are $2,10,8$ or $10,8,12$.
+Use the $p$ half-integers $x\in(0,p)$ to label the residues
+and put $S=\{x:x<ph\}$. The central and translated samples are
+$t_i=x+p\delta_i$ and $t_i+p$. A sample is present if it lies
+in $(-m/2,m/2)$, since its fractional part is $z_i$. The only
+other possibility is $t_i-p$.
+\begin{itemize}
+\item Outside $S$, let $J$ record the presence of all three central
+samples and $I_0$ the absence of every $t_i\pm p$.
+\item In $S$, let $B_0$ record the simultaneous presence of both
+complete triples and $E$ the absence of a complete triple of either type.
+\end{itemize}
+
+\begin{proposition}\label{prop:mid}
+Set
+\[
+ n=\max(|I_0|,|J|+|B_0|-r),\qquad
+ d=\max(0,|J|-r-|E|,|J|-r+|I_0|-n).
+\]
+Then for the three-grid minor of Section~\ref{sec:seven-large}
+\[
+ v_p(\Delta_m)\ \ge\
+ -m+n+\mathbf1_{\{q_p(7)=0\}}d-O(e).
+\]
+In the lattice below at most $m-n$ Smith exponents of $B_m$
+are negative. At least $(|J|-r-|E|)_+$ are positive at a Wieferich
+prime, allowing infinite exponents.
+\end{proposition}
+
+\begin{proof}
+Use the basis $T^j$ for $0\le j<p$ and $W(T)T^j$ for $0\le j<r$, with
+$W(T)=(T-T^p)/p$.
+It evaluates integrally. On each grid its determinant has valuation
+zero since exactly $r$ node pairs have difference divisible by $p$,
+each to order one, and the leading coefficients cost $r$ powers.
+The two basis changes to and from monomials have entries of valuation
+at least $-1$. For minors of codimension $e$ their determinants
+cancel and the complementary minors cost at most $2e$.
+
+In this basis form the square system with rows
+\[
+ P_i(t)+p g(t)R(t),\qquad \sum_i\lambda_i P_i=0 .
+\]
+The variables are two freely chosen $P_i$ and $R$.
+Applying the inverse evaluation maps, then eliminating the two
+free polynomial blocks, gives $2m$ unit entries and the block
+$pB_m$ up to a unit. All these operations are unimodular.
+Write
+\[
+ P_i=A_i+W B_i,\qquad R=U+W V,\qquad
+ \deg A_i,\deg U<p,\quad \deg B_i,\deg V<r .
+\]
+Here $B_i$ are auxiliary polynomials. Define
+\[
+ L=\sum_i\lambda_i\delta_i B_i,\qquad
+ D_0=\sum_i\lambda_i(\delta_i A_i+\delta_i^2 B_i).
+\]
+At a fixed $x$, write $Y_i=A_i(x)+(W(x)+\delta_i) B_i(x)$
+and $Z=U(x)+W(x)V(x)$. Modulo $p$ the central evaluations are
+$Y_i,Z+\delta_i V(x)$, since $W(x+p\delta)\equiv W(x)+\delta$.
+In particular $\sum_i\lambda_iY_i=L(x)$.
+
+\paragraph{Relations modulo $p$.}
+For $x\notin S$ the central samples are unmarked, since
+$x/p-a_i$ lies between $h-a_i$ and $1-a_i$. On $J$ their
+weighted sum is therefore $L(x)$ modulo $p$.
+At $x\in S$ the central samples cross just the negative $c$ threshold
+and the translated ones just the positive $b$ threshold.
+The respective values of $p g$ modulo $p$ are
+$1/(\delta_i+h)$ and $1/(1+\delta_i)$.
+For a vector satisfying these rows modulo $p$, we consequently have
+\begin{align*}
+ Y_i&=-V(x)-(Z-h V(x))/(\delta_i+h) &&\text{if $t_i$ is present},\\
+ Y_i+B_i(x)&=-V(x)-Z/(1+\delta_i) &&\text{if $t_i+p$ is present}.
+\end{align*}
+When both triples are complete, the $\lambda$-weighted sum of either
+left side is $L(x)$. Multiplying by $\delta_i$ before summing gives
+$-c_*V(x)-hL(x)$ and $-c_*V(x)-L(x)$ respectively.
+Their difference (second minus first) is $L(x)$ by definition,
+so $(2-h)L(x)=0$. Thus at each $x\in B_0$, evaluation of $L(x)$
+is a linear combination of the local rows modulo $p$, by linear
+algebra over $\Fp$. It is a nonzero functional since $r>0$ and
+the $\delta_i$ are distinct.
+These combinations and those on $J$ have disjoint supports.
+Their images have dimension at most $r$, proving nullity at least
+$|J|+|B_0|-r$. Also, at $I_0$ one can use arbitrary $U$ supported
+there as a function on $\Fp$, with all other inputs zero. This
+gives the bound $n$ on nullity. As all negative exponents of $B_m$
+are $-1$, this proves the first saving.
+
+\paragraph{A constraint on every kernel vector.}
+Assume $|J|>r$ and take any vector in the kernel modulo $p$.
+Then $L=0$ as a polynomial modulo $p$. We claim
+\begin{equation}\label{eq:interpolated}
+ D_0(x)=-c_*V(x)\mathbf1_{x\in S}\quad (x\notin E)
+ \qquad\text{in }\Fp .
+\end{equation}
+In fact $D_0(x)=\sum_i\lambda_i\delta_i Y_i$ when $L=0$.
+Outside $S$ at least two central samples are present.
+For $v=1$ the middle offset $8/14$ is within $1/2$ of every
+$x/p$ here, and the intervals of radius $1/2$ about $2/14,10/14$
+cover the range. For $v=5$ all three offsets are within $1/2$.
+Thus at least two $Y_i$ are zero, and the weighted sum makes the
+third zero as well. Inside $S$ either complete triple gives the
+claim by the preceding weighted formulas, because adding $B_i(x)$
+does not change the weighted first moment when $L=0$.
+
+\paragraph{The second divisibility.}
+Suppose now $q_p(7)=0$. For arbitrary integral lifts of the kernel
+vector satisfying the constraint, sum the three original rows
+at $x\in J$ with weights $\lambda_i$. The result modulo $p^2$ is
+\begin{equation}\label{eq:lift-middle}
+ L(x)+p\left[D_0'(x)+c_*F(x)V(x)
+       -V(x)\sum_i\lambda_i\delta_i C_i\right],
+ \qquad F(T)=\sum_{z\in S}\frac1{T-z}.
+\end{equation}
+Indeed $S$ consists of $p/2-j$ for the integers $pC<j<pB$ of
+Section~\ref{sec:seven-large}. Hence $g(t_i)=F(x)-C_i$ modulo $p$
+at the central samples on $J$. Use $\sum\lambda_i C_i=0$ modulo $p$
+and
+\[
+ W(x+p\delta)=W(x)+\delta-p\delta x^{p-1}\pmod {p^2}.
+\]
+The two extra terms in the expansion of the $P_i$ are
+$p W(x)L'(x)-p x^{p-1}L(x)$, both zero modulo $p^2$.
+
+The polynomial $D_0$ has degree $<p$. The indicator of a single
+residue $z$ is $1-(T-z)^{p-1}$, whose derivative at $x\ne z$
+equals $1/(x-z)$ in $\Fp$. Interpolating \eqref{eq:interpolated}
+and differentiating therefore gives on $J$
+\[
+ D_0'(x)+c_* F(x)V(x)
+ =c_*\sum_{z\in S}\frac{V(x)-V(z)}{x-z}
+     +\sum_{z\in E}\frac{\epsilon_z}{x-z}
+ \pmod p
+\]
+for some scalars $\epsilon_z$. The first sum is a polynomial of
+degree $<r$. This cancellation is the reason to retain the
+derivative in \eqref{eq:lift-middle}.
+
+Take linear combinations over $J$ annihilating the evaluations
+of all degree-$<r$ polynomials and the $|E|$ displayed reciprocal
+vectors. They give at least $|J|-r-|E|$ independent left null vectors modulo
+$p$, since the row triples are disjoint. On every right kernel vector
+their pairings with the lifted matrix vanish modulo $p^2$, by
+\eqref{eq:lift-middle} and $\deg(L/p)<r$. Here $L/p$ is integral
+for the chosen lift because $L=0$ modulo $p$.
+
+To see the Smith implication, put an integral square matrix in Smith
+form. On its left and right kernels modulo $p$, the pairing obtained
+by dividing by $p$ and reducing modulo $p$ is well defined
+independently of the lifts. Its left radical has dimension exactly
+the number of exponents at least two, including infinite ones.
+Applying this to the enlarged system shows that $B_m$ has at least
+$|J|-r-|E|$ positive exponents.
+
+\paragraph{Using a subspace on each side.}
+Let $k$ be the actual nullity of the enlarged system modulo $p$.
+If the conditions from $E$ are dropped, the resulting $|J|-r$
+left vectors still pair to zero with the $|I_0|$ right vectors
+supported on $I_0$. Indeed on these inputs we may take all $P_i$
+and $V$ identically zero in \eqref{eq:lift-middle}. Thus the
+left radical has dimension at least $|J|-r-(k-|I_0|)$.
+There are $m-k$ negative exponents of $B_m$. Since $k\ge n$,
+combining the bounds yields the stated estimate, with at most
+$e$ of the positive exponents lost in a minor.
+\end{proof}
+
+\paragraph{Areas.}
+Write $X=p/m$, $\tau=1/X$, $\ell=\min a_i$, $u=\max a_i$.
+Dividing the four counts by $p$ gives the following lengths
+up to $O(1/p)$. We use $[z]_0^h=\min(h,\max(0,z))$.
+\begin{align*}
+ j&=\big(\min(1,\ell+\tau/2)-\max(h,u-\tau/2)\big)_+,\\
+ b_0&=(l_0-r_0)_+,\qquad e_0=(r_0-l_0)_+,\qquad
+ l_0=[\ell+\tau/2-1]_0^h,\quad r_0=[u-\tau/2]_0^h,\\
+ i_0&=\big(\min(1,1+\ell-\tau/2)-\max(h,u-1+\tau/2)\big)_+ .
+\end{align*}
+Indeed the complete central triple requires $u-\tau/2<x/p<\ell+\tau/2$,
+and translating by $p$ subtracts one from both endpoints.
+For $v=1,5$ define
+\begin{align*}
+ N_v(X)&=\max(X i_0,X(1+j+b_0)-1),\\
+ P_v(X)&=\max(0,X(1+j-e_0)-1,X(1+j+i_0)-1-N_v(X)).
+\end{align*}
+Take $N_3=P_3=0$. Integration on $1/2<X<1$ gives
+\[
+\begin{array}{c|ccc}
+ &1&5&\text{mean over }1,3,5\\\hline
+ \int N_v &443/3276&23339/140448&1650917/16432416\\
+ \int P_v &361/3024&81/644&17051/208656
+\end{array}
+\]
+One may integrate by trapezoids at $X=14/k$, $14\le k\le28$.
+The formulas in $\tau$ before the final maxima change only
+at these division points. On each piece first $N_v$ and then
+$P_v$ are maxima of affine functions of $X$. Equality with the
+chord at the midpoint certifies linearity by convexity, first
+for $N_v$, then for $P_v$. See \texttt{check\_middle.py}.
