@@ -1,0 +1,175 @@
+\section{The rational matrix and its reduction}\label{operator}
+Use $E_z,G_z$ from the end of Section~\ref{sec:rank} and put
+\[
+ B_m=\sum_{z\in Z}\lambda_z E_z^{-1}G_zE_z .
+\]
+Thus $B_m$ acts on the coefficients of a single polynomial in
+$Y=t^2$. The kernel of $T$ maps bijectively to that of $B_m$ by
+taking the $R$ component, since necessarily
+$X_z=-E_z^{-1}G_zE_zR$. The real identity following \eqref{harm}
+and Theorem~\ref{thm:rank} give the asserted rank over $\QQ$.
+
+To see the absolute value estimate also for maximal minors, set
+$n=|Z|$ and fix $w$ with $\lambda w=1$. Delete the $e$ columns of
+the window block omitted in the chosen minor of $B_m$ and replace
+them with $e$ columns of the form $(w_z E_z Y^j)_z$, one per
+omitted row index $j$ (degrees start at zero). The exact identity
+of the previous section now has $|\Delta_m|$ in place of the
+last determinant in absolute value, since the replacement columns
+in the final block are coordinate vectors. Expand the modified
+determinant along these columns. Their entries are at most
+$\exp(O_a(m\log m))$ and their number is $O_a(\log m)$.
+The minors left over are covered by Theorem~\ref{thm:rank}.
+Dividing by the Vandermonde factors proves
+$\log|\Delta_m|\le o_a(m^2)$.
+
+\subsection*{A range without poles}
+Put $r=1/2-1/D$, $S=\ZZ\cap(rp,p/2)$ and
+\[
+ F(Y)=\sum_{v\in S}\frac{2v}{v^2-Y}.
+\]
+For $p>Dm/2$, all window denominators are units at $p$ because the
+distances in the windows are $h/D$ with $0<h<Dm/2$.
+Within a group, distinct squares stay distinct. Indeed
+$D(t\pm u)$ are even integers of absolute value less than $2p$.
+Also $Dt\le Dm/2<p$, so the derivative normalization is integral.
+The inverses of the evaluation matrices are therefore integral.
+The weights have only fixed denominators.
+
+Assume also $p\equiv\pm1\bmod D$. For a node $t$ in group $z$
+choose $\sigma\in[0,1)$ with $t-p\sigma$ integral.
+Then $\sigma\equiv\pm z\bmod1$. A pole at $t^2$ would require
+$v/p\equiv\pm(t/p-\sigma)\bmod1$. This is impossible since
+$0<t/p<1/D$ and the grid point $\sigma$ is neither endpoint of
+$(r,1/2)$ nor their negatives. There is no other grid point inside.
+We claim
+\[
+ g_1(t)=F(t^2)-C_z,\qquad
+ -g_2(t)/(2t)=F'(t^2)\quad\text{at double nodes}
+ \quad\text{in }\Fp .
+\]
+For clarity, in $(v\pm t)^{-1}$ shift the integer index by
+$\pm(t-p\sigma)$. Compare the resulting two intervals with
+$(rp,p/2)\mp p\sigma$. In the latter intervals the sum of
+reciprocals is $C_z$ by periodicity and evenness of $H$.
+Multiples of $p$ are assigned reciprocal zero throughout.
+At an upper endpoint $bp$, the first shift adds a window of
+length $t$ above $bp-p\sigma$, the second removes one below
+$bp+p\sigma$. Distances $h$ from those endpoints satisfy
+$0<h<t$ and $h\equiv t-bp,t+bp\bmod1$, respectively.
+The reciprocals reduce to $1/h,-1/h$, respectively.
+Since $bp\equiv\pm b\bmod1$, these give exactly the two window
+sums. A lower endpoint reverses the signs. All endpoints are
+nonintegral by the excluded classes and the choice of $b$.
+For the difference of inverse squares the interior sums cancel
+at a double node because $2\sigma$ is integral. The same windows
+give $g_2(t)$, with factor $-1/(2t)$ on differentiating.
+This proves the claims.
+
+Put $A_p(Y)=\prod_{v\in S}(Y-v^2)$. On every input $R=A_p Z$
+of degree $<m$, interpolation now gives
+$E_z^{-1}G_zE_zR=FR-C_z R$ modulo $p$.
+Indeed $FR$ is a polynomial of degree $<m$ and the value and
+derivative conditions both hold. Summing and using \eqref{harm}
+gives $B_mR=-q_p(a)R$. This subspace has codimension at most
+$|S|=p/D+O(1)$, as required.
+
+\section{A first height bound}\label{height}
+We give details to distinguish a finite height constant from a
+sufficiently small one. In this section one may work with
+$u=Dt$, $Y=u^2$, taking derivatives with respect to $u$ in the
+evaluation data. This is diagonal conjugation of $B_m$ by powers
+of $D^2$, and a maximal minor changes by $D^{O(em)}$ since
+only the omitted indices matter. The change is negligible.
+In the new coordinates the window multiplier has diagonal $g_1$
+and derivative entry $-g_2/D$.
+
+For a group take the signed nodes $\pm u$ with the same
+multiplicities. Even polynomials in $u$ of degree $<2m$ are
+reconstructed by ordinary Hermite interpolation at these $2m$
+samples, after copying the positive data with values even and
+derivatives odd. This gives bounds for the inverse matrices
+without dividing by small differences of squares twice.
+For a node $v$ of multiplicity $d_v=1$ or $2$ put
+\[
+ L_v(X)=\prod_{w\ne v}\left(\frac{X-w}{v-w}\right)^{d_w}.
+\]
+The simple cardinal polynomial is $L_v$, and the two double ones
+are $(1-(X-v)L'_v(v))L_v$ and $(X-v)L_v$.
+We use $L'_v(v)=\sum_{w\ne v}d_w/(v-w)$.
+
+\paragraph{Primes dividing $D$.}
+The signed list consists of two progressions of step $D$ and
+length $m$ with multiplicity counted, allowing coincident
+progressions and, at $z=0$, replacing zero by an endpoint in
+each copy. At level $p^j$ the number of other samples congruent
+to $v$ is at most $2m$ if $j\le h=v_p(D)$ and otherwise
+$2m/p^{j-h}+O(1)$. Differences are bounded by $Dm$.
+Thus the inverse entries have valuation at least
+$-2m(h+1/(p-1))-O_a(\log m)$ by the cardinal formulas.
+The multiplier costs $O_a(\log m)$ more per entry.
+The total loss in the logarithm of a minor, divided by $m^2$,
+is at most $2\log D+2\sum_{p\mid D}\log p/(p-1)+o_a(1)$.
+
+\paragraph{Primes $m<p\le Dm/2$.}
+Assume $m$ large. In a simple group there are at most two signed
+nodes per residue, so the inverse costs at most one power of $p$,
+and $g_1$ at most one more. In the double group $z=0$, distinct
+signed nodes do not collide, so the inverse is integral and the
+multiplier costs at most two powers. These are all the groups
+since $z=1/2$ is excluded. Thus the loss is at most
+$(D-2+o_a(1))m^2$ by the prime number theorem.
+
+\paragraph{Primes $p\le m$ prime to $D$.}
+Use a common evaluation basis $E_*$ at the simple reference
+class $1/D$, with $u$ coordinates. We estimate
+\[
+ E_*B_m E_*^{-1}=
+ \sum_z\lambda_z (E_* E_z^{-1})G_z(E_z E_*^{-1}).
+\]
+In this formula $E_z$ and $G_z$ use the new coordinates.
+At any level $p^j$ each signed list has
+$2m/p^j+O(1)$ samples per residue. Hence entries of both
+transition matrices cost $O_a(1+\log_p(Dm))$ powers of $p$.
+Indeed in $L_v(x)$ the counts for the denominator and numerator
+at each level differ by $O(1)$ after omitting $v$. Differentiating
+a product removes at most one factor, also costing at most one
+per level. Zero factors may be retained using the same divisibility
+lower bound. The other cardinal factors have the same estimate.
+This suffices for $p\le\sqrt{Dm}$, with total loss
+$O_a(m^{3/2}\log m)$, including the window multipliers and
+fixed rational coefficients.
+
+For $\sqrt{Dm}<p\le m$, use $p$ times the derivative as derivative
+data. In a simple source list, with $q=\lfloor m/p\rfloor$,
+the counts per residue are between $2q$ and $2q+2$.
+The denominator of $L_v$ costs at most $2q+1$, while the
+numerator recovers at least $2q-1$, also for the scaled derivative.
+Thus $E_zE_*^{-1}$ costs at most two powers per entry.
+The same holds for the reverse map with simple source.
+For source $z=0$ the upper count is still $2q+2$,
+and the lower count is $2q$ except possibly at residue zero
+where it is at least $2q-2$. This follows by counting on
+$[-m/2,m/2]$ and removing zero, then doubling.
+The denominator costs at most $2q$, as both copies of $v$
+are omitted. At a target $x$ in a nonzero residue the numerator
+recovers at least $2q-2$ powers. If $x\equiv v$, both
+$1-(x-v)L'_v(v)$ and $(x-v)/p$ are integral.
+Otherwise they cost at most one power but the numerator
+recovers all $2q$. At residue zero allow two more powers of loss.
+Thus the reverse map costs at most two except in $O(1+m/p)$
+reference rows where four suffice. The scaled multiplier costs
+one power. The total loss for a minor in reference coordinates is
+at most $(5+o_a(1))m^2$ by the prime number theorem, since
+$\sum_{p\le m}(1+m/p)\log p=O(m\log m)$.
+
+Finally returning from reference coordinates costs $o_a(m^2)$
+in total. By Cauchy--Binet and complementary minors, the
+determinants of $E_*$ and $E_*^{-1}$ cancel and only order-$e$
+minors of these matrices need bounding. The first is integral
+and the second has entries costing at most
+$2m/(p-1)+O_a(1+\log_p(Dm))$ powers by the same counts.
+Summing the extra costs gives $O_a(em\log m)$.
+There are no remaining denominator primes for large $m$.
+Combining the bounds with the ordinary absolute value gives the
+claimed height estimate.

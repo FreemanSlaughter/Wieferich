@@ -1,0 +1,255 @@
+\section{A rank criterion for an arbitrary number of classes}
+\label{sec:rank}
+
+Let $(d_r)_{r\in\mathbb Q/\mathbb Z}$ be finitely supported rational
+weights with $d_{-r}=d_r$ and $\sum_r d_r=0$. Use the windows
+\[
+ g_j(t)=\sum_r d_r
+ \sum_{\substack{k\in\mathbb Z\\0<t+k+r<t}}(t+k+r)^{-j},
+ \qquad j=1,2 .
+\]
+A pair of distinct offsets $\pm r$ thus contributes once for each sign
+when $d_r=d_{-r}=1$. At a self-opposite offset use weight $2$ to
+count both signs. Let $Z\subset[0,1/2]\cap\mathbb Q$ be finite and
+nonempty, $n=|Z|$, and assume $z+r\ne0\bmod 1$ for all $z\in Z$ and
+all $r$ in the support. For even $m=2N$, take in group $z$ all nodes
+\[
+ 0<t\le N,\qquad t\equiv\pm z\bmod 1,\qquad Y=t^2 .
+\]
+Each node at $z=0,1/2$ is double, and all others are simple, giving
+$m$ samples per group. Fix a nonzero vector $\lambda\in\mathbb Q^Z$.
+Use polynomials $R,X_z$ of degrees $<m$ subject to
+$\sum_z\lambda_z X_z=0$. For each coefficient of the $X_z$ use any
+one fixed rational basis of $\ker\lambda$.
+Define the square matrix $T$ of order $nm$ by the value rows
+and the extra rows at double nodes, respectively,
+\[
+ X_z(Y)+g_1(t)R(Y),\qquad
+ X'_z(Y)+g_1(t)R'(Y)-\frac{g_2(t)}{2t}R(Y).
+\]
+Here $g'_1(t)=-g_2(t)$ locally, since the window boundaries do not
+change which summands are present. Let $V_z$ be the product of
+$|t^2-u^2|$ over unordered pairs of samples in group $z$ at distinct
+nodes.
+
+Write $\psi=\Gamma'/\Gamma$, and use the periodic even function
+\[
+ h(0)=0,\qquad
+ h(x)=-\gamma-\tfrac12\bigl(\psi(\{x\})+\psi(1-\{x\})\bigr)
+ \quad(x\notin\mathbb Z).
+\]
+Define
+\[
+ \mu_z=\sum_r d_r h(z+r),\qquad \Lambda=\sum_z\lambda_z\mu_z .
+\]
+
+\begin{theorem}\label{thm:rank}
+If $\Lambda/\pi$ is transcendental, then $T$ has nullity
+$O(\log m)$ over $\mathbb Q$. Every nonzero minor $M$ of order
+$nm-O(\log m)$ satisfies
+\[
+ \log |M|\le nm^2(\log m-3/2)+o(m^2),
+ \qquad \log\frac{|M|}{\prod_z V_z}\le o(m^2).
+\]
+All fixed data may enter the implicit constants.
+\end{theorem}
+
+In particular the criterion applies whenever the formal harmonic
+calculation expresses the same linear combination as $c q_p(a)$
+with $c\in\mathbb Q\setminus\{0\}$ and an integer $a>1$, using
+periodicity, evenness, the value at zero, distribution, the sum over
+a full grid and additivity of Fermat quotients on products. Indeed,
+for every positive integer $D$ the corresponding real identities are
+\[
+ \sum_{k=0}^{D-1}h(k/D)=D\log D,\qquad
+ \sum_{k=0}^{D-1}\bigl(h(x+k/D)-h(k/D)\bigr)=D h(Dx).
+\]
+They follow from the digamma multiplication formula, using
+$\psi(1)=-\gamma$ for the first identity and periodicity for
+$Dx\in\mathbb Z$. Thus $q_p(D)$ is replaced by $-\log D$ and
+$\Lambda=-c\log a$. If $\log a/\pi$ were algebraic, the
+Gelfond--Schneider theorem applied to
+$(-1)^{-i\log a/\pi}$ with $\log(-1)=i\pi$ would contradict the
+algebraicity of $a$. A congruence valid only at selected primes
+does not by itself establish this formal identity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Choose a rational $0<b<1/2$ outside $Z$ and take the auxiliary
+set $B$ of all $0<v\le N$ with $v\equiv\pm b\bmod 1$. Write
+$W(Y)=\prod_{v\in B}(Y-v^2)$. For each independent polynomial $P$
+use the coordinates
+\[
+ \frac{P(t^2)}{W(t^2)}
+   =\sum_{v\in B}p_v H_v(t),\qquad
+ H_v(t)=\frac{1}{t-v}-\frac{1}{t+v}.
+\]
+These form a basis by partial fractions. Divide value rows by
+$W(t^2)$. At a double node take the $t$ derivative of this
+normalized row as the second row. This is an invertible row
+operation by the product and chain rules. In the resulting matrix
+the kernel on each constant polynomial block is $H_v(t)$ times a
+fixed basis coefficient, and on the $R$ block it is $g_1(t)H_v(t)$.
+The corresponding derivative entries use $H'_v(t)$ and
+$g_1(t)H'_v(t)-g_2(t)H_v(t)$.
+
+\paragraph{Limiting coefficients.}
+For $\alpha\in(0,1]$ representing either sign of a class put
+\[
+ c(\alpha)=-\sum_r d_r\psi(\{\alpha+r\}).
+\]
+Then $g_1(k+\alpha)=c(\alpha)+O((1+k)^{-1})$ and
+$-g_2(k+\alpha)=c'(\alpha)+O((1+k)^{-1})$ for $k\ge0$.
+For each offset the summands start at $\{\alpha+r\}$ with unit
+spacing and there are $k+O(1)$ terms. The first estimate follows
+from the digamma series since $\sum d_r=0$, and the second from
+the tail of the inverse squares. By reflection,
+\[
+ \tfrac12(c(z)+c(-z))=\mu_z,\qquad
+ \delta(z):=\tfrac12(c(z)-c(-z))
+       =\frac{\pi}{2}\sum_r d_r\cot\bigl(\pi(z+r)\bigr).
+\]
+In particular $\delta(z)/\pi$ is algebraic. At a double class
+$c(z)=\mu_z$ and $c'(z)=\delta'(z)$ is $\pi^2$ times an algebraic
+number, since the even mean has derivative zero there.
+
+\paragraph{The bilateral operator.}
+Write $t=k+\alpha$, $v=l+s$ with $0\le k,l<N$ and
+$s=b,1-b$. Replace the window coefficients by their limits and
+drop the reflected terms involving $t+v$. The change has squared
+Frobenius norm $O(\log m)$. Indeed the squared row sums of
+$(t-v)^{-1}$ and $(t-v)^{-2}$ are bounded uniformly by separation
+of the progressions, the errors in the windows are square summable,
+and the reflected terms cost
+$O(\sum_{k,l<N}(1+k+l)^{-2})=O(\log m)$.
+
+Extend the remaining matrix, whose blocks depend on $k-l$, to
+a bilateral operator on $\ell^2(\mathbb Z;\mathbb C^{2n})$.
+With the convention of Fourier series in $e^{ij\theta}$, the
+multiplier with coefficients $1/(j+x)$ is
+\[
+ \pi\csc(\pi x)e^{i(\pi-\theta)x},\qquad 0<\theta<2\pi ,
+\]
+by direct integration. Differentiation in $x$ gives the multiplier
+for $-1/(j+x)^2$. At a double class subtract $i(\pi-\theta)$
+times the value row from its derivative row, then remove the phases
+by unitary row and column factors. The resulting equations in
+two-component inputs $x_z,\rho$ with $\sum_z\lambda_z x_z=0$ are
+\[
+ K_z x_z+D_z K_z\rho=0 .
+\]
+Here $K_z$ has entries $\pi\csc(\pi(\alpha-s))$ on value rows
+and their $\alpha$ derivatives on derivative rows. In order
+$\alpha=z,1-z$ at a simple pair, and in value, derivative order
+at a double class, respectively, the matrices $D_z$ are
+\[
+ \begin{pmatrix}c(z)&0\\0&c(-z)\end{pmatrix},
+ \qquad
+ \begin{pmatrix}c(z)&0\\c'(z)&c(z)\end{pmatrix}.
+\]
+The positive sign of $c'(z)$ in this display comes from the
+limit of $-g_2(t)$.
+
+Each $K_z$ is invertible. More generally for any equal number
+of distinct column residues and row residues with multiplicities
+one or two, disjoint modulo one, this follows by writing
+\[
+ \csc(\pi(\alpha-s))=
+ \frac{2i e^{i\pi\alpha} e^{i\pi s}}
+ {e^{2\pi i\alpha}-e^{2\pi i s}}.
+\]
+A kernel vector would give a rational function with those simple
+poles and numerator of degree less than their number, vanishing
+to the prescribed multiplicities at the row residues. Its numerator
+must vanish identically, forcing every residue to be zero.
+
+Divide value and derivative rows of $K_z$ by $\pi$ and $\pi^2$,
+respectively, and conjugate $D_z$ by the same row scaling.
+The scaled $K_z$ has algebraic entries and the conjugated $D_z$
+is $\mu_z I$ plus $\pi$ times an algebraic matrix. Consequently
+\[
+ \sum_z\lambda_z K_z^{-1}D_zK_z=\Lambda I+\pi A
+\]
+for an algebraic matrix $A$. This is invertible by the hypothesis.
+Indeed a zero determinant would make $-\Lambda/\pi$ an algebraic
+eigenvalue of $A$. Solving the equations for $x_z$ and summing with
+weights $\lambda_z$ now forces $\rho=0$, then all $x_z=0$.
+The operations depending on $\theta$ and their inverses are
+uniformly bounded, so Parseval gives a uniform positive lower bound
+on the norm of the bilateral operator on unit vectors.
+
+For inputs supported on the first $N$ blocks, discarding output
+outside these blocks costs squared Frobenius norm at most
+$O(\sum_{j\ge1}\min(j,N)/j^2)=O(\log m)$. Thus the normalized
+finite matrix padded with zero output differs from a bounded-below
+map by squared Frobenius norm $O(\log m)$. On each vector of an
+orthonormal basis of its kernel this difference has norm bounded
+below. Summation proves the nullity estimate.
+
+\paragraph{Ordinary absolute value.}
+Let $U$ denote the block diagonal change from partial fractions to
+monomial coordinates and $V_B$ the Vandermonde product on the
+squares in $B$. Evaluation at $B$ gives
+$|\det U|=(V_B\prod_{v\in B}2v)^n$, since each component column
+is $2vW(Y)/(Y-v^2)$. Its entries are $\exp(O(m\log m))$ in
+absolute value or smaller. Divide each row of $TU$, including a
+derivative row, just by $W(t^2)$. The entries of this matrix are
+polynomially bounded in $m$ by separation of the rational grids
+and $W'(t^2)/W(t^2)=\sum_{v\in B}(t^2-v^2)^{-1}$. Hence every
+minor is bounded by $\exp(O(m\log m))$ by Hadamard's inequality.
+The complementary minor identity bounds minors of $U^{-1}$ of
+codimension $e=O(\log m)$ by
+$\exp(O(em\log m))/|\det U|$. Each omitted row factor has
+$|\log|W(t^2)||=O(m\log m)$ by the same separation. Cauchy--Binet
+therefore gives, with samples counted with multiplicity,
+\[
+ \log|M|\le
+ \sum_{z\in Z}\sum_{t\ {\rm in}\ z}\log|W(t^2)|
+ -n\log V_B+O(m\log^2 m).
+\]
+For each group the inner sum is
+$2m^2(\log m-3/2)+o(m^2)$ and both $\log V_z$ and $\log V_B$
+are $m^2(\log m-3/2)+o(m^2)$. Indeed, scaling by $N$ gives
+uniform distribution on $[0,1]$ with logarithmic integral
+$\int_0^1\int_0^1\log|x^2-y^2|\,dx\,dy=2\log 2-3$.
+For each fixed node, distinct nodes at distances at most $\epsilon N$
+contribute $O(m\epsilon\log(2/\epsilon)+\log m)$ to the sum of
+absolute logarithms of scaled distances, by the fixed grid spacing
+and bounded multiplicities. The sum factor near zero satisfies
+the same bound. Omitting equal pairs affects only $O(m)$ pairs.
+This justifies the integral estimates and proves both bounds.
+\end{proof}
+
+\paragraph{Periodic selections.}
+The same theorem holds if each group selects a fixed periodic
+subset of its original nodes, with the same number $l$ of samples
+per common integral period $L$ in every group, keeping double nodes
+intact. Take $m$ a multiple of $l$, use $0<t\le Lm/l$, and replace
+$\log m$ in the first bound by $\log(2Lm/l)$. To see this, use
+$l$ auxiliary rational residues in $(0,L]$ disjoint from the nodes,
+and replace $k+\alpha$ by $Lk+\alpha$ with $0<\alpha\le L$.
+The Fourier kernel after removing phases is
+$(\pi/L)\csc(\pi(\alpha-s)/L)$ and its derivative on double rows.
+The same Cauchy argument applies after dividing residues by $L$.
+All simple diagonal entries of $D_z$ are $\mu_z\pm\delta(z)$,
+so the algebraicity argument holds in dimension $l$. The norm
+estimates are unchanged and the integrals now use scale $Lm/l$.
+
+\paragraph{An exact identity for the full determinant.}
+Let $E_z$ be evaluation in group $z$, including the indicated
+$Y$ derivatives, on polynomials of degree $<m$ in the monomial
+basis. Let $G_z$ multiply values by $g_1(t)$ and act on a double
+pair by the lower triangular matrix with both diagonal entries
+$g_1(t)$ and lower left entry $-g_2(t)/(2t)$. If $B_0$ is the
+chosen basis matrix of $\ker\lambda$ and $w$ satisfies
+$\lambda w=1$, then
+\[
+ \frac{|\det T|}{\prod_z V_z}
+ =|\det[B_0\ \ w]|^m
+ \left|\det\left(\sum_z\lambda_z E_z^{-1}G_z E_z\right)\right|.
+\]
+In fact $|\det E_z|=V_z$ by confluent Vandermonde evaluation.
+Apply $E_z^{-1}$ to each group and change the group coordinates
+by $[B_0\ \ w]^{-1}$, whose final row is $\lambda$.
+The first $n-1$ blocks then give an identity block and the
+remaining block is the sum displayed. This identity alone does
+not imply that the full determinant is nonzero.

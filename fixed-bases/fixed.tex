@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{174762}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\begin{document}
+\begin{center}
+{\small\color{navy} RESEARCH DRAFT FOR VERIFICATION}\\[8pt]
+{\LARGE\bfseries A determinant for every fixed Wieferich base}\\[6pt]
+{\large Harmonic identities, rank and the remaining height estimate}
+\end{center}
+\begin{abstract}
+We extend the interpolation step of Slaughter's base-five argument
+to every fixed integer $|a|>1$. A discrete second difference gives
+rational weights independent of $p$. Two missing shift classes
+keep the harmonic windows away from their endpoints. A Fourier
+argument proves almost full rank in characteristic zero without
+base-specific numerical enclosures. We obtain an explicit interval
+of divisibility at Wieferich primes and a sufficient height estimate
+for positive lower density. The height bound proved here is too
+large to establish that density. A second construction generalizes
+the original pair of shifts at a fifth and a sixth. In
+Section~\ref{compare} a quantitative test works at five and falls
+short at seven. Section~\ref{sec:obstruction} proves a limitation
+on the number of harmonic values needed.
+\end{abstract}
+
+\section{Result and density threshold}
+Write $q_p(a)=(a^{p-1}-1)/p\bmod p$ at odd primes $p\nmid a$,
+$\W_a=\{p:q_p(a)=0\}$ and $\cN_a=\{p:q_p(a)\ne0\}$ among these primes.
+Put
+\[
+ D=4\rad(|a|),\qquad \mathcal F=\{p:p\equiv\pm1\bmod D\},
+ \qquad K(x)=(1-x/D)\mathbf1_{D/2<x<D}.
+\]
+Here $\rad$ is the product of the distinct prime factors.
+The method follows the polynomial interpolation, harmonic shifts and
+Fourier analysis in F.~Slaughter's
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/base5.tex}{base-five draft},
+especially Sections 1, 2, 5 and 6. We use standard results including
+the prime number theorem for progressions, Dirichlet nonvanishing
+and the Gelfond--Schneider theorem.
+
+\begin{theorem}\label{main}
+For each sufficiently large even $m$ there is a rational matrix $B_m$
+of order $m$, specified in Sections~\ref{grid} and~\ref{operator},
+of rank $m-O_a(\log m)$ over $\QQ$. For $p\in\mathcal F$ and
+$Dm/2<p<Dm$, it is $p$-integral and satisfies
+\[
+ \rank_{\Fp}(B_m+q_p(a)I)\le p/D+O(1).
+\]
+For any choice of nonzero maximal minor $\Delta_m$ of $B_m$,
+\[
+ \log|\Delta_m|\le o_a(m^2),\qquad
+ \sum_{p\in\mathcal F\cap\W_a}K(p/m)\log p
+ \le \frac{\log|\operatorname{num}\Delta_m|}{m}+o_a(m).
+\]
+Here numerator and denominator are in lowest terms. With
+$C=\limsup_{m\to\infty,\ 2\mid m}m^{-2}\log|\operatorname{num}\Delta_m|$
+and $A=D/(4\varphi(D))$ one has
+\begin{align*}
+ \liminf_{X\to\infty}\frac{\#(\cN_a\cap\mathcal F\cap[1,X])}{\pi(X)}
+ &\ge \frac{2(A-C)}D,\\
+ \liminf_{X\to\infty}\frac{1}{\log X}
+ \sum_{\substack{p\le X\\p\in\cN_a\cap\mathcal F}}\frac{\log p}{p}
+ &\ge \frac{8(A-C)}D .
+\end{align*}
+\end{theorem}
+
+The open step for this construction is to prove $C<A$ for a suitable
+choice of minors, or to improve the comparison by extracting other
+known factors from the numerator. Section~\ref{height} proves only
+\[
+ C\le D+3+2\log D+2\sum_{\ell\mid D,\ \ell\ {\rm prime}}
+                    \frac{\log\ell}{\ell-1}.
+\]
+For instance, for $a=7$ the threshold is $7/12$ and even the first
+term of this upper bound is $28$. The comparison gives no positive
+numerical bound in that case.
+
+\paragraph{Derivation of the density statements.}
+Write $e=m-\rank_\QQ B_m$. The rank bound at a Wieferich prime gives
+$v_p(\Delta_m)\ge m-e-p/D-O(1)$ by integral row operations.
+Summing after multiplication by $\log p$ costs $O_a(m\log m)$ in
+the unnormalized inequality. By the prime number theorem in
+progressions the sum with $\mathcal F$ alone is
+$(A+o(1))m$, since $\int K=D/8$. Thus the corresponding sum on
+$\mathcal F\cap\cN_a$ is at least $(A-C-o(1))m$.
+Take $m$ the largest even integer at most $X/D$ and use $K\le1/2$.
+This gives the first density bound. Replacing $m$ by an arbitrary
+real $t$ changes the sum by $O_a(\log t)$ by rounding, including
+at the jump. Integrate against $dt/t^2$ from a fixed large constant
+to $X/D$. Each prime contributes at most $(D/8)(\log p)/p$ by
+the substitution $x=p/t$. This proves the second bound.
+
+\section{An explicit harmonic identity for all bases}\label{grid}
+Use the even periodic function
+$H(x)=\sum_{1\le k<p\{x\}}1/k$ in $\Fp$, so $H(0)=0$.
+All rational arguments used have denominator prime to $p$.
+Evenness follows by reflection of indices about $p/2$. For
+$p\nmid d$ we use
+\begin{equation}\label{dist}
+ \sum_{j=0}^{d-1}H(j/d)=-d q_p(d),\qquad
+ \sum_{j=0}^{d-1}H(x+j/d)=d H(dx)-d q_p(d).
+\end{equation}
+Multiplying $dk-p\lfloor dk/p\rfloor$ for $1\le k<p$ and expanding
+modulo $p^2$ gives $dq_p(d)=\sum_k\lfloor dk/p\rfloor/k$.
+Interchanging sums proves the first identity. For the second reduce
+$x$ modulo $1/d$. In the difference from $x=0$ the integers $dk-jp$
+run through $1\le h<dpx$ exactly once, and $1/k=d/h$ in $\Fp$.
+
+Write $e_j$ for unit masses on $\ZZ/D\ZZ$ and define
+\[
+ U_\ell(h)=e_{hD/4}-\frac1\ell\sum_{k=0}^{\ell-1}
+                         e_{(h+4k)D/(4\ell)},\qquad
+ w=\frac13\sum_{\ell\mid a,\ \ell\ {\rm prime}}v_\ell(a)
+   \big(2U_\ell(1)+2U_\ell(3)-U_\ell(2)\big).
+\]
+The vector $w$ is even, has sum zero and satisfies $w_0=0$.
+For any unit $b$ modulo $D$, put $H_i=H(bi/D)$.
+Each $U_\ell(h)$ paired with $H_i$ gives $q_p(\ell)$ by
+\eqref{dist}, since the grid is permuted after translation.
+Consequently $\sum_i w_iH_i=q_p(a)$ for every such $b$, by
+additivity of Fermat quotients and $q_p(-1)=0$.
+
+\begin{lemma}\label{lap}
+The unique mean-zero solution of
+$\lambda_{i-1}-2\lambda_i+\lambda_{i+1}=w_i$ on the cycle is even,
+rational, and satisfies $\lambda_0=\lambda_1=\lambda_{-1}=0$.
+\end{lemma}
+\begin{proof}
+The second difference has just constants in its kernel and is
+symmetric. To evaluate $\lambda_0$, let $P(x)=\{x\}^2-\{x\}+1/6$.
+The second difference of $P(i/D)$ is $2/D^2-(2/D)\mathbf1_{i=0}$.
+Thus $\sum_i w_iP(i/D)=-2\lambda_0/D$. The multiplication identity
+$\ell^{-1}\sum_{k=0}^{\ell-1}P((x+k)/\ell)=P(x)/\ell^2$
+follows by summing squares. Each prime's contribution vanishes
+because $2P(1/4)+2P(3/4)-P(1/2)=0$.
+The equation at zero gives $\lambda_1=0$ by evenness.
+\end{proof}
+
+Give offsets $r=\pm(1/2-1/D)$ weight $d_r=1$ each, and $r=1/2$
+weight $-2$. Associate to $i$ the shift $z_i=1/2+i/D$ modulo one,
+identifying the two signs by taking the representative in $[0,1/2]$.
+Sum $\lambda_i$ over coincident representatives to obtain weights
+$\lambda_z$ and keep just the nonzero groups $Z$. For $p\nmid D$
+take $b=p^{-1}\bmod D$. Moving the second difference to $H_i$ gives
+\begin{equation}\label{harm}
+ C_z=\sum_r d_r H\big(b(z+r)\big),\qquad
+ \sum_{z\in Z}\lambda_z C_z=q_p(a),\qquad \sum_z\lambda_z=0 .
+\end{equation}
+No retained $z$ meets an offset up to sign, precisely because of
+Lemma~\ref{lap}. The same calculation works with the real function
+$h$ of Section~\ref{sec:rank}, $b=1$ and $q_p(a)$ replaced by
+$-\log |a|$. This also proves that the weights are not all zero.
+
+\input{rank}
+\input{operator}
+\input{sixth}
+\input{comparison}
+\input{obstruction}
+\end{document}

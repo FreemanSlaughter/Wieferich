@@ -1,0 +1,157 @@
+\section{How many harmonic values are necessary?}
+\label{sec:obstruction}
+
+We give a limitation on the formal harmonic step. It applies even
+when auxiliary denominators are unrestricted. We use $h$ from
+Section~\ref{sec:rank}. Suppose that $a>1$ is an integer and
+\begin{equation}\label{eq:obst-relation}
+ \sum_{j=1}^s c_j h(u r_j/D_j)=\log a
+ \qquad (u\in (\mathbb Z/M\mathbb Z)^\times),
+ \qquad M=\operatorname{lcm}_j D_j ,
+\end{equation}
+where $c_j\in\mathbb Q$, $D_j>1$ and $(r_j,D_j)=1$.
+Any formal expression of $q_p(a)$ in terms of $s$ harmonic values
+by the identities listed after Theorem~\ref{thm:rank} gives
+\eqref{eq:obst-relation}, after a possible change of signs.
+Indeed one may multiply all arguments of $h$ by a common unit
+modulo every denominator occurring in the derivation, since this
+permutes each complete grid. Reduction of the units of a multiple
+of $M$ onto the units modulo $M$ is surjective.
+
+Let $\omega(D)$ count the distinct prime divisors of $D$, and put
+$B(1)=2$ and $B(k)=1+k2^{\pi(B(k-1))}$ for $k\ge2$.
+\begin{theorem}\label{thm:obst}
+Under \eqref{eq:obst-relation}, every prime $\ell\mid a$ satisfies
+\[
+ \ell\le B(2s),\qquad
+ \ell-1\le \max_{e\ge1}
+   \sum_{j:\,v_\ell(D_j)=e}2^{\omega(D_j)} .
+\]
+\end{theorem}
+In particular a bounded number of offsets and a bounded number of
+shift classes cannot suffice for this formal step for all bases.
+The first bound grows very rapidly. The second is more useful
+when denominators involve few primes. For example if every
+$D_j\mid 6\ell$ with $\ell>3$ prime, then $s\ge(\ell-1)/8$.
+This obstruction does not apply to relations specific to actual
+Fermat quotients that have no real counterpart of the indicated form.
+
+\subsection*{A lemma on functions of characters}
+Factor the group of characters modulo $M$ into its local factors,
+and write a character as $\chi=(\chi_q)_{q\mid M}$, indexed by
+primes. Put $f(\chi)=\prod_q f(\chi_q)$, the product of the local
+conductors. We evaluate a character on units of its conductor by
+using its primitive representative. For $q$ with $\chi_q=1$ set
+$\chi^{(q)}(q)=\prod_{r\ne q}\chi_r(q)$. Fix complex numbers
+$|\beta_q|=1$. Consider terms
+\begin{equation}\label{eq:obst-term}
+ b\,\mathbf1_{f(\chi)\mid D}\,\overline{\chi(v)}
+  \prod_{\substack{q\mid D\\ \chi_q=1}}
+     \left(1-\frac{\beta_q\chi^{(q)}(q)}q\right),
+ \qquad D\mid M,\quad (v,D)=1,\quad b\in\mathbb C .
+\end{equation}
+A term is zero if the conductor test fails, so no evaluation on
+a nonunit is needed. The parameters $\beta_q$ are common to all
+terms. Fixing one local character $\chi_q$ to a \emph{nonprincipal}
+value leaves terms of the same form on the other factors. Delete
+terms failing the local conductor test, absorb the local value
+$\overline{\chi_q(v)}$ into $b$, remove the $q$-part of $D$, and
+multiply each remaining $\beta_r$ by $\chi_q(r)$.
+
+\begin{lemma}\label{lem:obst}
+Suppose a sum $F$ of at most $k$ terms \eqref{eq:obst-term} has
+$p\mid D$ in every term, for a prime $p>B(k)$. If $F$ vanishes
+whenever $\chi_p\ne1$, then the sum in each layer
+$v_p(D)=e$ vanishes identically.
+\end{lemma}
+
+\begin{proof}
+First consider a single layer $v_p(D)=e\ge1$ whose sum vanishes
+whenever $f(\chi_p)=p^e$. We will prove it vanishes identically.
+This suffices by removing the highest layer first, since terms of
+lower layers vanish on those characters by the conductor test.
+
+Fix the characters away from $p$. On the characters modulo $p^e$
+omit the factor for $p$ in \eqref{eq:obst-term}. This alters only the
+principal value, by removing a common nonzero factor. Other factors
+for primes dividing every $D$ may also be removed whenever present,
+as they are everywhere nonzero and common to the surviving terms.
+The resulting function of $\chi_p$ is a linear combination of
+$\chi_p(w)$ for $w$ a unit modulo $p^e$. If it has fewer than $p-1$
+distinct frequencies it must vanish identically. Indeed the
+coefficient function on the units is constant on each fiber of
+reduction modulo $p^{e-1}$ by Fourier inversion, since the original
+function vanishes at all characters of conductor $p^e$. Such fibers
+have size $p$ for $e>1$ and $p-1$ for $e=1$.
+
+We prove the single-layer claim by induction on the number of terms.
+For one term there is at most one frequency after common factors
+are removed. Suppose now there are $k\ge2$ terms, and that a prime
+$q\ne p$, $q>B(k-1)$, divides some but not all denominators. Let $J$
+be the nonempty proper set of terms containing $q$. For each fixed
+$\chi_q\ne1$ only $J$ survives, and its sum vanishes for
+$f(\chi_p)=p^e$. The preceding observation about fixing characters
+and the single-layer induction hypothesis make this sum zero for
+\emph{all} $\chi_p$. Thus the sum over $J$ vanishes whenever
+$\chi_q\ne1$. The induction hypothesis of the lemma, now at $q$
+and allowing several $q$-layers, makes it identically zero.
+We may discard $J$ and apply induction again. Here $B$ is increasing,
+as follows directly by induction from its recurrence.
+
+Otherwise each remaining noncommon prime is at most $B(k-1)$.
+Expanding the product after removing the common factors gives
+at most $k2^{\pi(B(k-1))}<p-1$ frequencies. The same Fourier
+argument proves the claim. This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obst}]
+For any nonprincipal even character $\chi$ modulo $M$, the average
+of $\chi(u)h(ur/D)$ over units $u$ is zero unless $f(\chi)\mid D$.
+When $f(\chi)\mid D$ it equals
+\[
+ \frac{D}{\varphi(D)}\,\overline{\chi(r)}\, L(1,\chi^*)
+ \prod_{\substack{q\mid D\\\chi_q=1}}
+       \left(1-\frac{\chi^{(q)}(q)}q\right),
+\]
+where $\chi^*$ is the primitive character inducing $\chi$.
+Indeed, average first over the units modulo $D$. The series for
+the digamma function, evenness and the vanishing character sum
+give $D/\varphi(D)$ times the Dirichlet series at $1$ for the
+induced character modulo $D$, after the change of variable by $r$.
+Removing the missing Euler factors gives the formula. Equivalently
+one can sum the series in complete periods and apply finite
+inclusion-exclusion. By Dirichlet's nonvanishing theorem,
+$L(1,\chi^*)\ne0$.
+
+Form $F$ by taking in \eqref{eq:obst-term} both $v=r_j,-r_j$
+with $D=D_j$, $b=c_j D_j/(2\varphi(D_j))$ and all $\beta_q=1$.
+The displayed formula and \eqref{eq:obst-relation} show that
+$F$ vanishes at every nonprincipal even character. The two signs
+give zero also at odd characters.
+
+For a prime $\ell\mid a$, average \eqref{eq:obst-relation} without
+a character. The mean of $h(ur/D)$ is
+\[
+ \log D+\sum_{q\mid D}\frac{\log q}{q-1}.
+\]
+This follows by inclusion-exclusion from the full grid sum
+$D\log D$. Comparing rational coefficients of $\log\ell$ by
+unique factorization gives
+\[
+ 0<v_\ell(a)=\sum_{e\ge1}\left(e+\frac1{\ell-1}\right)
+             \sum_{j:\,v_\ell(D_j)=e} c_j .
+\]
+In particular $\ell\mid M$. The terms with $\ell\mid D_j$
+alone vanish whenever $\chi_\ell\ne1$. At the principal character
+their layer sums in $F$ are exactly the inner sums above, so
+Lemma~\ref{lem:obst} proves the first bound.
+
+For the second bound take the highest $\ell$-layer of $F$ whose
+sum is not identically zero. It vanishes whenever $f(\chi_\ell)
+=\ell^e$ for its exponent $e$. Fix the other characters so that
+the layer remains nonzero. In the Fourier argument of
+Lemma~\ref{lem:obst}, omitting just the factor at $\ell$ leaves
+at most $2\cdot 2^{\omega(D_j)-1}$ frequencies from the two signs
+of term $j$. There must be at least $\ell-1$ frequencies, proving
+the assertion.
+\end{proof}

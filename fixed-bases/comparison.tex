@@ -1,0 +1,246 @@
+\section{A quantitative comparison at five and seven}\label{compare}
+We give a tighter estimate than the general height bound. It uses
+the local arguments of Sections 3--5 of Slaughter's base-five draft.
+We replace the case-by-case reflection test there by ranks of finite
+rational matrices. This recovers a positive result at five but is
+weaker than the repository's result at five. At seven it quantifies
+how much the estimates still have to improve.
+
+Take $a=n=5$ or $7$ in Section~\ref{sec:sixth} without the extra
+classes. In order of increasing odd residues $1,3,\ldots,n$ modulo
+$2n$, the weights multiplied by $n^2$ are respectively
+$(13,-2,-11)$ and $(4,32,-10,-26)$, by \eqref{eq:sixth-vector}.
+Write $d=(n+1)/2$, $x=p/m$ and $y=x/n$. Define
+\[
+ P(y)=(1-y/6-3(1/2-y/2)_+)_+\,\mathbf1_{y>1/2}.
+\]
+Then
+\begin{equation}\label{eq:cost}
+ \frac1m\sum_{p\in\mathcal F_6\cap\W_n}P(p/(nm))\log p
+ \le B_n+o(1),\qquad B_5=5.520,\quad B_7=7.598 .
+\end{equation}
+The sum over $\mathcal F_6$ alone tends to
+$14n/(3(n-1))$, by $\int P=7/3$. Thus the comparison is
+$5.520<35/6$ at five but $7.598>49/9$ at seven. To obtain positive
+density at seven by this inequality one needs to save more than
+$7.598-49/9$ in the upper bound, or increase the gain.
+
+\paragraph{Setup.}
+Use $u=2nt$ (positive odd $u<nm$), $Y=u^2$ and derivative rows
+in $Y$. As before these changes are negligible for the near-full
+minor. We estimate the determinant with $e$ replacement columns
+from Section~\ref{operator}, divided by the $d$ within-group
+Vandermondes. Fixed nonzero basis factors to the power $m$ have
+logarithmic cost $O_n(m)$. The estimates below count losses in
+$v_p$ with weight $\log p$, divided by $m^2$.
+
+\paragraph{Small primes.}
+For $p\le\sqrt{6nm}$ other than $n$, the transition argument of
+Section~\ref{height} costs $o(1)$ in total. At two the signed
+progressions now have odd entries and step $2n$, so every occupied
+class modulo $2^j$ has $2m/2^{j-1}+O(1)$ samples in every list.
+This gives the same cancellation in the cardinal fractions.
+One may use a simple group as reference.
+
+At $n$ the loss is at most
+\[
+ \frac{3n}{4(n-1)}\log n+o(1).
+\]
+Here are details. In a simple group take $u=|r+2nk|$ with
+$0<r<n$ odd and $-m/2\le k<m/2$. The valuation of a difference
+of squares is $1+v_n(k-l)$ for distinct indices. Thus the
+Vandermonde on $j$ samples has valuation at least
+$nj^2/(2(n-1))-O_n(m\log m)$, by counting pairs at each level
+and using Cauchy--Schwarz. At the double group $n\mid u$, the
+bound doubles. There are two powers per pair, followed by
+both sign counts on $u/n$. For counts $w_i$ modulo $n^h$ their
+sum is $\frac14\sum_i(w_i+w_{-i})^2+O(m)$ at that level.
+Omit equal nodes, which cost $O(m)$ per level. The bounds are
+equalities to the same precision for full groups by uniform
+spacing. It suffices to sum up to $\lceil\log_n(4n^2m^2)\rceil$.
+For monomial minors with derivative rows these lower bounds still
+hold up to the same error, by differentiating the Vandermonde
+factorization in separate row variables before specialization.
+Each differentiation can remove at most one pair factor, with
+coincident pairs necessarily removed in nonzero terms.
+
+Expand first by groups of rows. In the double group and the simple
+group $r\equiv\pm2\bmod n$, split columns into the remaining
+window columns and the others. Within the group the latter are
+ordinary monomials up to fixed scalars. In the former use the
+product rule on derivatives. Scalar factors lose $O_n(\log m)$
+per row. Thus one recovers at least half the full valuation by
+$j^2+(m-j)^2\ge m^2/2$.
+
+In each other group one recovers the full valuation. With
+$X=r+2nk$ the increment of $g_1(|X|/(2n))$ under $k\mapsto k+1$
+is
+\[
+ \frac{2n}{X+2}+\frac{2n}{X+2n-2}
+ -\frac{6n}{3X+n}-\frac{6n}{3X+5n}.
+\]
+For positive $X$ this follows by shifting the windows, for negative
+$X$ by reflection of the four summands under $X\mapsto-2n-X$,
+and at the crossing by pairing the terms on either side of
+$r/(2n)$ with their reflections about $1/2$.
+All constant denominators are units at $n$. The coefficient of
+$k^i$ has valuation at least $i+1$. Summing each power by expanding
+in falling factorials and replacing $(k)_h$ by $(k)_{h+1}/(h+1)$
+gives a convergent series on $\mathbb Z_n$ with nonconstant
+coefficients of degree $i$ of valuation at least
+$i-\lfloor\log_n i\rfloor$. This agrees with the windows on all
+integers after adding a constant. Multiplying by $X^{2j}$
+preserves the bound up to $O_n(1)$.
+Newton divided differences of order $h$ on the group therefore
+have valuation at least $h-O_n(\log m)$, since a monomial gives
+zero below degree $h$ and an integral complete homogeneous
+polynomial otherwise. Restoring the Vandermonde in $k$ proves
+the asserted full recovery.
+
+\paragraph{Intermediate primes.}
+Suppose $\sqrt{6nm}<p<nm/2$. Multiply the window columns by
+$p$ and the derivative rows by $p$. One more $p$ per derivative
+at $p\mid u$ suffices there. Discard all savings at this zero
+square, including its normalization, at cost $O_n((1+m/p)^2)$
+in valuation. This costs $o(1)$ after summation and normalization.
+The nonzero squares have lists
+\[
+ u_j=|t+2jp|<nm,\quad 0<t<p,\ t\text{ odd},\quad
+ -\lfloor K/2\rfloor\le j\le\lfloor(K-1)/2\rfloor,
+\]
+where $K$ is the number of nodes. Let $w_i$ count samples by group
+in a list, including derivatives, put $v=\sum w_i=dq+r$,
+$0\le r<d$, and $R=\sum\binom{w_i}{2}$.
+This list costs $R$ before local divisibility, since the derivative
+scalings cancel the omitted equal pairs. All distinct congruent
+squares have difference of valuation one.
+The window column scalings separately cost at most $m$ per prime.
+
+Expand by square lists. In each list Taylor expansion in $Y-t^2$
+gives $d$ columns per degree $h$, divisible by $p^h$ after scaling,
+so every local minor costs at most $R-\Phi$, with
+$\Phi=d\binom q2+qr$. Removing the $e$ replacement columns by
+Laplace expansion first can delete $b'$ rows in a list, costing
+$O_n(b'(1+m/p))$ extra by applying this formula at $v-b'$.
+We then omit any further savings on that list. This costs $o(1)$
+in total since the further savings used below are bounded for
+$K\le13$ and zero otherwise.
+
+For $K\le13$ the following exact test improves the estimate.
+Write $s=tp^{-1}\bmod 2n$, $z=t/p$, and
+$p^{-1}\equiv\pm b\bmod n$, $1\le b<n/2$. For each $j$ put
+$\epsilon=\operatorname{sgn}(z+2j)$,
+$c=\epsilon(s+2j)\bmod 2n$, $l=|z+2j|$. Form the lists
+\begin{align*}
+ U&=\{2n/h:0<h<l,\ h\equiv c\pm2b\bmod 2n\},\\
+ V&=\{6n/h:0<h<3l,\ h\equiv3c\pm n\bmod 6n\},
+\end{align*}
+with integral $h$. Set $A=\sum U-\sum V$ and
+$B=(\epsilon/n)(\sum_{v'\in V}v'^2-\sum_{u'\in U}u'^2)$.
+These lists come from multiples of $p$ in the windows after
+clearing denominators $2n,6n$. In particular $A$ reduces to
+$pg_1$, and $B$ to $-\epsilon p^2g_2/n$.
+They depend on $z$ only through its third of $(0,1)$.
+
+Let $a_i$ be row $i$ of a fixed basis matrix of the hyperplane,
+where $i$ is the group of $pc$ up to sign. The normalized
+Taylor columns of degree $h$ modulo $p$ have value and derivative
+rows respectively
+\[
+ (a_i j^h,A j^h),\qquad
+ (a_i h j^{h-1},A h j^{h-1}+B j^h)
+\]
+with the derivative used only at double nodes. This follows by
+dividing out $(4tp)^h$, multiplying scaled derivatives by $4t$
+and using $(u_j^2-t^2)/(4tp)\equiv j\bmod p$.
+Let $r_0,r_1$ be the rational ranks through degrees $q-1,q$.
+Save an additional
+\[
+ \delta=\max(dq-r_0,v-r_1)
+\]
+when $R>\Phi$, otherwise use zero. Indeed modular ranks are at
+most the rational ranks for sufficiently large primes. If $k$
+of the $dq$ mandatory columns are absent, the order cost rises
+by at least $k$ and the retained mandatory columns have deficiency
+at least $dq-k-r_0$. If $k$ columns above degree $q$ are used,
+the cost rises by at least $k$ and the other columns have deficiency
+at least $v-k-r_1$. In each case the deficiency gives divisibility
+after division by the degree factors.
+
+For the tail, every full cycle of $n$ consecutive indices adds two
+to every $w_i$. The remaining counts range from zero to two.
+Balancing such counts saves at most $\lfloor d/2\rfloor$ pairs,
+so $R-\Phi\le\lfloor d/2\rfloor$. For $K>13$ one has $x<n/13$,
+giving the tail allowance $\lfloor d/2\rfloor n^2/(4\cdot13^2)$
+since there are at most $p/2$ lists.
+
+For $2\le K\le13$, put $T=x-|n-Kx|$. In the third
+$h/3<z<(h+1)/3$ the corresponding length in $t/m$ is
+$\max(0,\min(x/3,T-gx/3))$, where $g=h$ for odd $K$ and
+$g=2-h$ for even $K$, by the two extreme indices.
+Integrate this length over $0<x<n/2$ and multiply by
+$(R-\Phi-\delta)/(n(n-1))$ for each $s,b$, using density $1/(2n)$
+in $t$ and $2/(n-1)$ among primes. Adding the tail and $n/2$
+for the column scalings gives respectively
+\[
+ 23174621/8900892<2.604,\qquad
+ 61873199/16061760<3.853 .
+\]
+The rational calculation in \texttt{verify\_cost.py} splits at
+$x=3n/(3K+j)$ for $-3\le j\le3$ in range and uses trapezoids.
+
+\paragraph{Large primes.}
+For $y>1/2$ use $L,J$ from Proposition~\ref{gain6} extended by
+their positive-part formulas, and put $U=(1/2-2y/3)_+$.
+For all $b$, normalize the shifts as in that proposition, now
+with the interval between $1/6$ and $b/n$. The only within-group
+pairs have $t+u=p/n$ and signed shifts $1/(2n)$ as before
+(here $t,u$ denote the original rational nodes). Both are regular
+nonpoles: the segment from $1/(2n)$ down to $-1/(2n)$ avoids
+the endpoints and the interval and its negative. Thus these
+pairs give equal rows modulo $p$ and recover the normalization
+unconditionally. Their count is $mJ+O(1)$.
+
+For $b\ne1$, the nearest odd-grid point above each of $\pm1/6$
+gives thresholds $1/(3n)$ and $2/(3n)$, and those above
+$\pm b/n$ give two thresholds $1/(2n)$. Count marks with
+overlap allowed. Scale marked values by $p$ and marked derivatives
+by $p^2$. A marked double node costs at most two powers because
+its scaled rows become dependent. Only $b=(n-1)/2$ can mark a
+double node, from the threshold $1/(2n)$. Thus the cost per prime
+in units of $m$ is at most $L+U+(2+\mathbf1_{b=(n-1)/2})J$
+up to $O_n((1+e)/m)$.
+
+For $b=1$ we have $p\in\mathcal F_6$. The two entrances from
+Proposition~\ref{gain6} are unchanged, with the second exit now
+possible. Hence the scale cost is $m(L+J)+O(1)$, with at most
+$m(J+U)+O(1)$ nonpole marks. The marks entering at $1/(2n)$
+and still at poles give $m(J-U)+O(1)$ additional dependencies:
+their partners on the other side of the same pole have node
+$t'=p/n-t$ because the two starting grid points add to $1/n$
+modulo one. Indeed these are the first odd-grid points above
+the interval and its negative. For $p/(2n)<t<2p/(3n)$,
+$p/(3n)<t'<p/(2n)$, so both rows scale to multiples of the same
+evaluation of the window polynomial. These pairs are disjoint
+from the regular pairs. Thus the unconditional cost is at most
+$L+U$. At a Wieferich prime the kernel construction instead gives
+nullity at least $m(1-y/6-J-U)-O_n(1+e)$ after scalings.
+Comparing with $m(2J-U)$ yields the additional gain $P(y)$.
+
+Averaging the costs and integrating over $y>1/2$ gives
+\[
+ n\int_{1/2}^{\infty}
+  \left(L+U+\frac{2(n-2)}{n-1}J\right)dy
+ = n\left(\frac3{16}+\frac{n-2}{8(n-1)}\right).
+\]
+All local errors need only be counted up to $6nm$.
+Adding the three costs and using the ordinary absolute value
+bound proves \eqref{eq:cost}. For $n=7$, keeping the other estimates
+unchanged, a sufficient upper bound on the intermediate cost would
+be $1.700$, since
+\[
+ 49/9-(7/8)\log 7-49/24=1.700106\ldots.
+\]
+The term $7/2$ for column scalings alone exceeds that target.
+Improving only the excess $R-\Phi$ down to zero would therefore
+still leave a gap.

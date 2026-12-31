@@ -1,0 +1,27 @@
+python3 verify_sixth.py
+Exact rational systems verified for 12 moduli.
+Direct harmonic identities verified for 2967 modulus-prime pairs.
+
+python3 verify_fixed.py
+laplacian 4461 direct harmonic checks
+sixth 4454 direct harmonic checks
+Wieferich case a=20, p=281, m=10, Q rank=10, modular rank=7, pole count=7
+Wieferich case a=20, p=281, m=12, Q rank=12, modular rank=7, pole count=7
+Wieferich case a=-104, p=313, m=4, Q rank=4, modular rank=3, pole count=3
+32 matrix reductions including all prescribed kernel vectors
+
+python3 verify_gain.py
+608 full-grid checks of poles, marks and pairs
+a=163840, p=19, m=4, marks=0, pairs=0, valuation=4, lower bound=4
+a=81920, p=31, m=8, marks=3, pairs=0, valuation=3, lower bound=3
+a=2621440, p=41, m=10, marks=4, pairs=0, valuation=3, lower bound=3
+a=20971520, p=59, m=14, marks=4, pairs=1, valuation=7, lower bound=6
+a=14, p=29, m=4, marks=0, pairs=0, valuation=4, lower bound=4
+a=1835008, p=41, m=6, marks=1, pairs=0, valuation=4, lower bound=4
+a=30064771072, p=43, m=8, marks=3, pairs=0, valuation=3, lower bound=3
+a=46137344, p=61, m=6, marks=2, pairs=0, valuation=3, lower bound=3
+a=26, p=71, m=6, marks=2, pairs=0, valuation=3, lower bound=3
+
+python3 verify_cost.py
+n=5, intermediate cost <= 23174621/8900892, total cost < 138/25, gain 35/6
+n=7, intermediate cost <= 61873199/16061760, total cost < 3799/500, gain 49/9

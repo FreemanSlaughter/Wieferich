@@ -97,6 +97,10 @@ Theorem 2 constructs comparison maps that preserve the average and product ident
 
 Run `python3 verify_uniform.py` with assertions enabled for the [finite checks](output/verification-uniform.txt). The estimates for growing parameters still require independent mathematical review.
 
+## Determinants for arbitrary fixed bases
+
+The [fixed-base research draft](output/pdf/fixed-bases.pdf) extends the harmonic identities and interpolation matrices to every integer base of absolute value greater than one. It gives a sufficient height estimate for positive lower density. At base 7 the cost bound of 7.598 exceeds the available gain of 49/9, so the density question remains open. The draft also gives a limitation on the number of harmonic values needed. See the [source and reproduction instructions](fixed-bases/) and [finite checks](fixed-bases/verification.txt).
+
 ## Larger bases
 
 See the [base-5 and varying-base notes](BASE5.md) for the results, verification scripts and build instructions. The [base-5 draft](output/pdf/base5.pdf) gives the same bounds for 25, 125 and all signed positive powers of 5. The [average over larger bases](output/pdf/varying.pdf) tends to zero when the range of bases grows faster than every fixed power of log(X). This leaves individual bases such as 7 and 11 open.
