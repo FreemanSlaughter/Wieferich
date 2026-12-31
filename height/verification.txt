@@ -1,0 +1,42 @@
+
+check_three.py
+Areas for W_1, W_-1 and P_3 3/8 21/16 39/8
+Direct window and residue checks passed for 688 triples (m,p,sigma).
+
+check_five.py
+Principal-part lists compared for 4368 nodes.
+Base-five transfer verified at 122 primes.
+Shifts, derivatives, target poles, regularized pairs, target Wieferich primes 80438 22332 6126 60384 1
+
+verify_polar.py
+Outer band rank bounds verified in 984 cases.
+Exact ranks for k <= m checked in 621 cases.
+Intersection lower bound stronger in 167 cases.
+Outer band integrals verified at 5/8 and 3/4.
+
+check_fold.py
+Two-sign saving = 53/288. Positive valuation area = 2401/3168.
+Integral W = 115/288. Integral P = 283/288. Supremum P = 7/6.
+Harmonic identities and mark bounds checked at 4048 system-prime pairs.
+Target shift and pole checks: 372
+Matrix rank checks: 421 including 242 reductions of p B.
+Target Wieferich nullity checks: 14 including 1 with marks.
+
+check_amplification.py
+Fourier identities verified for 402 moduli.
+
+../verify_reflection5.py
+Exact reflection cases 860
+Cost beyond the first two tents between 0.00479958109699218 and 0.004799831347179805
+Cutoff 5/2 total cost at most 2.5672998313471798
+Cutoff 15/8 total cost at most 1.8934717063471798
+Cutoff 15/8 improved total cost at most 1.8218571230138465
+Cutoff 5/2 improved total cost at most 2.3589664980138463
+
+../certificate5.py
+R: 5274065100000 to 5274065100001, in units of 10^-12
+A: 5848214285714 to 5848214285715, in units of 10^-12
+half clipped integral: 305134163105 to 305134163106, in units of 10^-12
+scale cost: 276340628972 to 276340628973, in units of 10^-12
+ordinary lower bound: 28793534132 to 28793534133, in units of 10^-12
+weighted lower bound: 49087563969 to 49087563970, in units of 10^-12

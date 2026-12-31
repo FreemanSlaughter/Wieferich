@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Heights and arithmetic progressions for non-Wieferich primes},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Non-Wieferich primes in progressions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Heights and arithmetic progressions\\[4pt] for non-Wieferich primes}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+\begin{abstract}
+For base three we obtain a positive lower density separately in
+each reduced class modulo six. For base five we transfer the
+earlier bound on the pair $\pm1$ modulo five to $\pm2$, doubling
+the resulting lower bound over all primes. For arbitrary fixed
+integer bases and prescribed reduced progressions, we reduce the
+leading coefficient of a determinant height estimate from $2$ to
+$115/288$ by folding the grids and shortening the windows.
+The numerical comparison still falls short in general.
+We also prove limitations on counting singular rows and using
+multiple translated intervals.
+\end{abstract}
+
+For an integer $|a|>1$ and odd primes $p\nmid a$, write
+$q_p(a)=(a^{p-1}-1)/p\bmod p$. We count primes with $q_p(a)\ne0$.
+Each percentage in this table is a strict lower bound on a lower
+density, relative to the primes in the indicated set.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Base & Prime set used as denominator & Natural & Weighted\\
+\midrule
+$3$ & Each of $1,5\bmod 6$ separately & $4.782\%$ & $7.456\%$\\
+$5$ & Each pair $\{\pm1\},\{\pm2\}\bmod 5$ & $5.7587\%$ & $9.8175\%$\\
+$5$ & All primes & $5.7587\%$ & $9.8175\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights are $(\log p)/p$. Theorems~\ref{thm:ap-three}
+and~\ref{thm:ap-five} use all primes as denominator, so
+passing to the first two rows uses the prime number theorem
+in progressions. The base-five conclusion leaves the two
+signs within each pair unresolved.
+
+The approach builds on the harmonic determinants of
+\href{https://arxiv.org/abs/2612.09531v1}{Bachmann} and
+\href{https://arxiv.org/abs/2612.36233v2}{Ogarko}, and on the
+\href{https://github.com/FreemanSlaughter/Wieferich}{earlier drafts in this repository}.
+Sections~\ref{sec:local} and~\ref{sec:fold} treat the general
+problem. In particular Theorem~\ref{thm:fold} specifies the
+height inequality still needed for positivity. The final two
+sections concern restrictions on the method.
+
+\input{three}
+\input{five}
+\input{local}
+\input{fold}
+\input{marking}
+\input{amplification}
+\end{document}

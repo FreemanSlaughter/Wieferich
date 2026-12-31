@@ -1,0 +1,241 @@
+\section{The local cost of the directed windows}\label{sec:local}
+Use the notation of the directed construction in
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/progressions/general.tex}
+{the reduction for any prescribed base and progression}.
+Thus $D=\operatorname{lcm}(d,2\operatorname{rad}(|a|))$,
+$s$ is a unit modulo $D$ lifting the desired residue, and
+\[
+ b=1/2,\qquad c=\{s(1/2-1/D)\},\qquad z_i=\{b-si/D\}.
+\]
+Here braces denote fractional part. For even $m$ grid $i$ consists
+of $t=j+z_i$, $-m/2\le j<m/2$, with $j$ integral.
+The signed sum $G(u,r)$ adds $1/h$ for $0<h<u$ when $u>0$
+and subtracts $1/h$ for $u<h<0$ when $u<0$, in each case
+with $h\equiv u-r\bmod 1$. Write
+\[
+ g(t)=G(t-3m/2,b)-G(t+3m/2,c),\qquad
+ B_m=\sum_i\gamma_i E_i^{-1}\operatorname{diag}(g(t))_{t\in i} E_i,
+\]
+where $E_i$ evaluates the degree-$<m$ polynomials at $X=Dt$.
+Retain just the indices with $\gamma_i\ne0$ from the cited
+construction. Let $L$ be the largest prime factor of $|a|$ and put
+\[
+ \rho=\frac{\#\{1\le i<D:(i,D)=1,\ D/(2L)<i\le D-D/(2L)\}}
+             {\varphi(D)}.
+\]
+In fact these are precisely the retained unit indices. Indeed,
+$\gamma_0=0$ and $\gamma_i-\gamma_{i+1}=w_i$ with
+\[
+ w=\sum_{\ell\mid a,\ \ell\ {\rm prime}}v_\ell(a)
+ \left(e_{D/2}-\frac1\ell\sum_{k=0}^{\ell-1}e_{(1+2k)D/(2\ell)}\right),
+\]
+where $e_i$ is a unit mass. Before $D/2$ all entries of $w$
+are nonpositive, with the first strictly negative one at $D/(2L)$.
+The identity $\gamma_{1-i}=-\gamma_i$ gives the other half.
+
+\begin{proposition}\label{prop:local-height}
+For any nonzero maximal minor $\Delta_m$ of $B_m$,
+\[
+ \limsup_{m\to\infty,\ 2\mid m}
+ \frac{\log|\operatorname{num}\Delta_m|}{m^2}
+ \le D\left(1+\frac34\rho\right)
+     +\frac12\left(\log D+
+        \sum_{p\mid D,\ p\ {\rm prime}}\frac{\log p}{p-1}\right).
+\]
+There is also a limitation on estimates that simply clear
+denominators. Write $S_p$ for the sum of the absolute values of
+the negative exponents in the Smith form of $B_m$ over $\ZZ_p$,
+ignoring zero diagonal entries. Then
+\[
+ \frac{5\rho D}{8}+o(1)\ \le\
+ \frac{1}{m^2}\sum_{Dm<p<2Dm}S_p\log p
+ \ \le\ \frac{3\rho D}{4}+o(1).
+\]
+The lower bound concerns only negative exponents. Positive
+exponents can offset their contribution to the valuation of a
+minor, so this gives no lower bound on the numerator height.
+\end{proposition}
+
+\begin{proof}
+All constants may depend on the fixed data. We use the
+ordinary estimate $\log|\Delta_m|\le o(m^2)$ from the cited
+construction. It suffices to bound the weighted sum of the
+negative parts of $v_p(\Delta_m)$, since the numerator in
+lowest terms has logarithm equal to that sum plus $\log|\Delta_m|$.
+
+\paragraph{Primes dividing the grid denominator.}
+Fix $p\mid D$ and put $h=v_p(D)$ and $\beta=h+1/(p-1)$.
+Split $B_m=B_b-B_c$ according to the two windows. For the
+endpoint $r=b$ or $c$ put $A=Dr$, let $d_r=-3m/2$ or $3m/2$
+respectively, and use the monic basis
+\[
+ W_j(X)=\prod_{u=0}^{j-1}(X-A-Du),\qquad 0\le j<m.
+\]
+Both changes between this basis and monomials are integral.
+We claim that in this basis the entry of $B_r$ at row $i$,
+column $j$ has valuation at least
+\begin{equation}\label{eq:local-entry}
+ -\beta (i-j)_+-O(\log m),
+ \qquad t_+=\max(t,0).
+\end{equation}
+
+Consider one grid with $X=x_0+Dk$ for $0\le k<m$, and put
+$\nu=\min(h,v_p(x_0-A))$, using $v_p(0)=+\infty$.
+First suppose $\nu=h$. Then $\alpha=(x_0-A)/D\in\ZZ_p$ and
+\[
+ W_j(x_0+Dk)=D^j j!\binom{k+\alpha}{j}.
+\]
+The binomial polynomial is integral on $\ZZ_p$ by continuity
+from nonnegative integers. Each window value costs at most
+$O(\log m)$ powers of $p$ since its denominators are nonzero
+multiples of $1/D$ of absolute value at most $2m$.
+Consequently the values to be interpolated have valuation
+at least $hj+v_p(j!)-O(\log m)$. Newton interpolation at
+$0,\ldots,m-1$ retains this bound for all coefficients in the
+basis $\binom{k}{u}$, by finite differences. It also holds
+in the basis $\binom{k+\alpha}{u}$ by the binomial addition
+identity with shift $-\alpha\in\ZZ_p$. On returning to $W_i$
+we lose $hi+v_p(i!)$ powers. Since
+$v_p(j!)=j/(p-1)+O(\log m)$, this proves \eqref{eq:local-entry}
+for this grid.
+
+Suppose now $\nu<h$ and put $w=h-\nu$. The increment in $k$ of
+the window is
+\[
+ \frac{D}{x_0-A+D(k+d_r+1)}.
+\]
+This follows by adding or removing the point $t+d_r+1-r$
+in the oriented sum, including on crossing zero since $z_i\ne r$
+on every retained grid. The constant denominator has valuation
+$\nu$, so its expansion in $k$ has coefficient at degree $l$
+of valuation at least $(l+1)w$. Take a polynomial antidifference
+of each power $k^l$ vanishing at zero. Its degree is $l+1$ and
+its coefficients have valuation at least
+$-\lfloor\log_p(l+1)\rfloor$, by expanding in falling factorials
+and replacing $(k)_u$ by $(k)_{u+1}/(u+1)$, with
+$(k)_u=k(k-1)\cdots(k-u+1)$. The resulting series converges
+uniformly on $\ZZ_p$ and agrees with the window at all
+nonnegative integers after adding the value at zero.
+Its coefficient at degree $l$ has valuation at least
+$wl-O(\log(m+l+2))$, including the constant term.
+
+In $W_j(x_0+Dk)$ the coefficient at degree $l$ has valuation at
+least $\nu j+wl$, directly from the factors. Hence the product
+with the window has coefficient at degree $l$ of valuation at
+least $\nu j+wl-O(\log(m+l+2))$. Reducing the series termwise
+modulo the monic polynomial $\prod_{k'=0}^{m-1}(k-k')$ gives the
+interpolant in $k$. Reduction uses only integral coefficients
+and does not raise degree. Thus its coefficient at degree $l<m$
+has valuation at least $\nu j+wl-O(\log m)$, since the linear
+growth bounds the infinite tail. On writing $k=(X-x_0)/D$,
+the contribution from degree $l\ge i$ to the coefficient of
+$(X-A)^i$ has valuation at least
+\[
+ \nu j+wl-hl+\nu(l-i)-O(\log m)=\nu(j-i)-O(\log m).
+\]
+The coefficient of $W_i$ in $(X-A)^l$ is divisible by $D^{l-i}$
+for $l\ge i$ by the falling factorial expansion. Consequently
+the same bound $\nu(j-i)-O(\log m)$ holds in the $W_i$ basis.
+Summation over the fixed rational weights now proves
+\eqref{eq:local-entry}.
+
+For a minor of order $k$ of one endpoint, in any permutation
+term the sum of $(i-j)_+$ is at most $k(m-k)$ if $k\le m/2$,
+and at most $m^2/4$ in general. Indeed, if $l$ differences are
+positive, their sum is at most the sum of the $l$ largest indices
+minus that of the $l$ smallest, or $l(m-l)$. Thus every such
+minor has valuation at least $-\beta m^2/4-O(m\log m)$.
+This holds also in monomial coordinates by Cauchy--Binet and
+integrality of the changes of basis. Expand a minor of $B_m$
+multilinearly in the two endpoints and then by the columns
+from each endpoint. The two minor bounds give
+\[
+ v_p(\Delta_m)\ge -\beta m^2/2-O(m\log m).
+\]
+
+\paragraph{Primes outside the grid denominator up to $Dm$.}
+Here a common choice of basis gives a short proof of the
+cost $D$ in this range. Use $\binom Xj$ for $0\le j<m$.
+The evaluation matrix on any grid is integral, with determinant
+$D^{\binom m2}$ from the Vandermonde formula, thus invertible
+over $\ZZ_p$ for $p\nmid D$. In these coordinates each entry
+of $B_m$ has valuation at least
+$-\lfloor\log_p(2Dm)\rfloor-c_p$, where $c_p$ accounts for the
+fixed denominators of the $\gamma_i$ and vanishes outside a finite set.
+The change $U$ to monomials has denominators dividing $(m-1)!$
+and $U^{-1}$ is integral. For minors of codimension $e$,
+Cauchy--Binet and complementary minors in the two changes
+cancel their determinants and cost at most $e\,v_p((m-1)!)$
+powers of $p$. Since $e=O(\log^3 m)$, these errors contribute
+$O(em\log m)=o(m^2)$ after summation. The remaining cost
+is at most
+\[
+ m\sum_{p\le Dm}\lfloor\log_p(2Dm)\rfloor\log p+O(m)
+   =(D+o(1))m^2
+\]
+by the prime number theorem. Primes above $2Dm$ do not contribute
+for large $m$, since the window denominators are then units and
+all grid evaluations invertible.
+
+\paragraph{The outer band $Dm<p<2Dm$.}
+The matrix $pB_m$ is integral at $p$ and each $E_i$ is invertible
+there. Thus every negative Smith exponent of $B_m$ equals $-1$,
+and $S_p=\rank_{\Fp}(pB_m\bmod p)$. In particular
+$v_p(\Delta_m)\ge-S_p$ by Cauchy--Binet applied to the Smith form.
+
+Write $x=p/(Dm)$ and let $i$ represent $ps^{-1}$ modulo $D$.
+The first window has negative argument, the second positive.
+The only possible singular denominators are $-p/D$ in the
+first and $p/D$ in the second, since the absolute values are
+less than $2m$. Their residues modulo one put them on grids
+$i$ and $1-i$, respectively. These grids are distinct since
+$D$ is even, and they are retained together or omitted together.
+If omitted, $S_p=0$. Otherwise the first grid is marked at
+$t<(3/2-x)m$ and the second at $t>(x-3/2)m$.
+The two marked counts $k_1,k_2$ therefore satisfy
+\[
+ k_1=(2-x)m+O(1),\qquad k_2=(2-x)m+O(1).
+\]
+On both marked sets the corresponding scalar in $pB_m$ is
+$D\gamma_i$ modulo $p$, a unit for sufficiently large $m$.
+Indeed the first signed sum contributes $+D/p$, the negative
+of the second sum contributes $-D/p$, and
+$\gamma_{1-i}=-\gamma_i$.
+
+All grid points $Dt$ are distinct modulo $p$, as they lie in
+an interval of length $Dm<p$. Put $k=k_1+k_2$.
+Up to the nonzero scalar the reduction of $pB_m$ factors through
+evaluation at the $k$ marked points followed by the map whose
+columns are their cardinal interpolation polynomials in the
+respective grids. The first map has rank $\min(k,m)$.
+To see that the second has the same rank, write $Q_j$ for
+the monic product of linear factors at the unmarked points
+of grid number $j$ of the two. That grid's columns span exactly
+the multiples of $Q_j$ of degree $<m$, a space of dimension
+$k_j$. The two products are coprime, so the intersection is the
+space of multiples of $Q_1 Q_2$ of degree $<m$, of dimension
+$(k-m)_+$. The sum of the spaces thus has dimension $\min(k,m)$.
+The rank inequalities for the composition give
+\[
+ 2\min(k,m)-k\ \le S_p\le\ \min(k,m).
+\]
+The bounds agree for $k\le m$. For $k>m$ there is another
+lower bound. The contribution of each grid, after division by
+$D\gamma_i$, is the projection that keeps its marked evaluations
+and zeros the others before interpolation. On the intersection
+of the two images both projections act as the identity. Their
+sum acts as multiplication by $2$, which is nonzero modulo $p$.
+This gives
+\[
+ \max\{2\min(k,m)-k,\ k-m\}\ \le S_p\le\ \min(k,m).
+\]
+Dividing by $m$, the lower and upper profiles on $1<x<2$ are
+respectively $\max\{1-2|x-3/2|,3-2x\}$ and $\min(1,4-2x)$
+up to $O(1/m)$. The lower profile uses $3-2x$ up to $x=5/4$,
+then $2x-2$ up to $x=3/2$ and finally $4-2x$.
+Their integrals are $5/8$ and $3/4$. The prime number theorem
+in arithmetic progressions, with fraction $\rho$ of retained
+residue classes, gives the asserted estimates on $S_p$.
+Combining the upper estimate with the two preceding ranges
+proves the height bound.
+\end{proof}

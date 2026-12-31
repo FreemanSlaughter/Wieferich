@@ -1,0 +1,151 @@
+\section{Limits of counting scaled rows alone}\label{sec:marking}
+
+We give a limitation that also applies when the number and
+placement of grids are allowed to vary with the denominator.
+Let $b,c$ be rational offsets, let $D>1$ be the denominator of
+$b-c$ in lowest terms, and translate the two windows by $A_bm,A_cm$
+where the $A$'s are bounded independently of $D$.
+Rounding the translations to integers affects no limiting integral.
+Fix a reduced class $r\bmod d$. Consider the following restricted
+method of accounting.
+\begin{itemize}
+\item At $p>m$ pay one power per row containing any singular term,
+capping the total at $m$ if scaling the $m$ window columns instead.
+There are at least $k$ full classes of samples $t=j+z$,
+$-m/2\le j<m/2$, with $z\ne b,c\bmod1$. Here $k\ge2$ is fixed.
+\item Credit only target primes $p\equiv r\bmod d$, with the full
+possible pole polynomial gain $(m-\#\text{poles})_+$. Permit
+the shortest orientation modulo the entire period $p$.
+\end{itemize}
+Average the exponents with weight $\log p$ over primes, divide
+by $m^2$, and first let $m\to\infty$ with all data fixed.
+The prime number theorem for progressions turns the result
+into the corresponding integrals in $x=p/m$, averaged over the
+reduced residues of a common denominator.
+
+\begin{proposition}
+As $D\to\infty$, the cost is at least
+$(1-1/k-o(1))\log D$, while the credit is at most
+$(1/\varphi(d)+o_d(1))\log D$.
+Thus for $\varphi(d)>2$ this accounting cannot succeed at
+unbounded denominator, even with just two full grids.
+For at least three full grids the same holds for $\varphi(d)\ge2$.
+This does not restrict estimates using dependence of marked rows,
+additional divisibility or a saving in ordinary size.
+\end{proposition}
+
+\begin{proof}
+\textbf{Cost for one grid.}
+Allocate a cap $h=1/k$ in units of $m$ to each of $k$ grids.
+Summing these separately capped costs gives a lower bound on
+the full capped cost. Fix one such grid with fractional part $z$.
+Let $n_1,n_2$ be the denominators of $z-b,z-c$ in lowest terms,
+$g=(n_1,n_2)$ and $L=\operatorname{lcm}(n_1,n_2)$. We have $D\mid L$.
+For one endpoint $v$ with corresponding denominator $n$ write
+$\{p^{-1}(z-v)\}=j/n$. Thus $j$ is uniform on the units modulo $n$.
+For positive displacement the marked fraction at this endpoint is
+\[
+ \min(1,(1/2+A_v-jx/n)_+).
+\]
+For negative displacement replace $A_v$ by $-A_v$ and $j$ by
+$n-j$. This follows by testing the closest singular denominators
+$jp/n$ and $-(n-j)p/n$ in the signed window.
+The two signs cannot both give positive lengths when $x>1$,
+since the sample interval has length one in these units.
+
+Put $f_h(u)=\int_0^\infty\min(h,(u-t)_+)\,dt$.
+If we retain just the tests with numerator $j\le T$ in each
+sign's own notation, their mean integrated contribution after
+capping, for $1\le T\le n$, is
+\[
+ [f_h(1/2+A_v)+f_h(1/2-A_v)]\,
+ \frac n{\varphi(n)}\sum_{\substack{1\le j\le T\\(j,n)=1}}\frac1j+O(1).
+\]
+The error removes $x\le1$. The bracket is at least
+$2f_h(1/2)=h-h^2$ by convexity and $h\le1/2$.
+The normalized sum is at least $\log T-o(\log L)$ uniformly.
+Indeed inclusion-exclusion gives
+\[
+ \log T+\gamma+\sum_{q\mid n,\ q\ {\rm prime}}\frac{\log q}{q-1}
+ +O\left(\frac{n\,2^{\omega(n)}}{T\varphi(n)}\right).
+\]
+The harmonic sum estimate used for divisors $l\mid n$ has error
+$O(l/T)$ even if $l>T$. If $T$ is below $n2^{\omega(n)}/\varphi(n)$
+use zero instead, as that cutoff is $L^{o(1)}$.
+
+Use $T=n_1$ at the first endpoint and $T=n_2/g$ at the second.
+The logarithms add to $\log L$. We bound overlaps to justify
+adding these two estimates. For any pair of signs the numerators
+$j_1,j_2$ are uniform on compatible pairs of units. There are
+$\varphi(L)$ such pairs and $j_1\bmod g$ is determined by $j_2$
+by the Chinese remainder theorem. Up to a bounded factor their
+overlap in $x$ is at most
+$\min(n_1/j_1,n_2/j_2)$. Integrate its tail in $t$.
+For $1\le t\le g$ the number of pairs above $t$ is at most
+\[
+ \frac{n_2}g\left(1+\frac{n_1}{gt}\right).
+\]
+For $g<t\le\min(n_1,n_2)$ use
+$(n_2/t)(1+n_1/(gt))$ instead. After division by $L$ the two
+integrals are bounded by
+\[
+ \frac g{n_1}+\frac{\log g}{g}
+ +\frac g{n_1}\log(n_1/g)+\frac1g=O(1).
+\]
+The tail below one contributes at most one to the mean.
+Thus all four overlaps together have mean
+$O(1+L/\varphi(L))=o(\log L)$.
+This proves the single-grid cost $(h-h^2-o(1))\log L$ as a
+lower bound. Since $L\ge D$ and $k$ is fixed, summing proves
+the cost claim.
+
+\textbf{Credit on the progression.}
+For the credit put $\delta=\{p^{-1}(b-c)\}$ and $A=A_b-A_c$.
+With all primes in a fixed residue class, the most favorable
+profile is
+\[
+ \left(1-\min_{j\in\mathbb Z}|(\delta+j)x+A|\right)_+ .
+\]
+For $x\ge1$ only $O(1)$ indices can contribute, and all except
+$j=0,-1$ have bounded integral. The two exceptional integrals
+together are at most
+\[
+ \frac{H(A)}{\delta}+\frac{H(-A)}{1-\delta},\qquad
+ H(a)=\int_a^\infty(1-|y|)_+\,dy.
+\]
+Here $H(A)+H(-A)=1$. The interval $0<x<1$ contributes at most one.
+
+Conditional on $p\equiv r\bmod d$, $\delta=u/D$ is uniform
+among unit numerators $u$ in one reduced class modulo $g=(d,D)$.
+For either sign of this class the conditional mean of $D/u$ is
+$\log D+O_d(1+\log\log(3D))$. To see this, let $R$ be the
+product of primes dividing $D$ but not $g$. Apply inclusion-exclusion
+on divisors $l$ of $R$ to the harmonic sum in the reduced class
+$u\equiv a_0\bmod g$. For $u=lj$ one uses
+\[
+ \sum_{\substack{j<D/l\\j\equiv a_0/l\bmod g}}\frac1j
+ =\frac1g\log(D/l)+\kappa_{a_0/l}+O_d(l/D)
+\]
+with constants indexed by the units modulo $g$.
+After multiplication by $D\varphi(g)/\varphi(D)$ the logarithms give
+$\log D+\sum_{q\mid R}\log q/(q-1)$.
+For the constants expand $\kappa$ in characters modulo $g$.
+The principal character contributes $O_d(1)$.
+For a nonprincipal character the resulting Euler factor
+after normalization is bounded by
+\[
+ \prod_{q\mid R}\frac{|1-\chi(q)/q|}{1-1/q}
+ \ll_d 1+\log\log(3D).
+\]
+Indeed up to $\log(3D)$ the factors are at least one, so the product
+is bounded by that over all such primes, which is $O_d(\log\log(3D))$
+for large $D$ by Mertens' theorem and the prime number theorem for
+fixed progressions with classical error term. Beyond the cutoff,
+$\sum_{q\mid R,\ q>\log(3D)}1/q=O(1)$ by taking logarithms
+of the product of the prime divisors of $R$.
+The same cutoff and $\sum_{q\le X}\log q/q=O(\log X)$
+give $\sum_{q\mid R}\log q/(q-1)=O(1+\log\log(3D))$.
+Finally the errors total $O_d(2^{\omega(R)}/\varphi(D))$.
+This proves the conditional estimate. Multiplying by the prime
+density $1/\varphi(d)$ proves the credit bound.
+\end{proof}

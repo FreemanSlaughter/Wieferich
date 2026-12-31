@@ -1,0 +1,256 @@
+\section{The complementary pair of progressions at base five}
+\label{sec:five}
+This section uses Sections 3--6 of Freeman Slaughter's
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/base5.tex}
+{base-five draft} and the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/fixed-bases/rank.tex}
+{rank criterion for symmetric windows}.
+We give a transfer of the local estimates. In particular we use
+the full reflection saving in Section 4 of the base-five draft.
+The numerical certificate for the final combination of scales is
+unchanged.
+
+\begin{theorem}\label{thm:ap-five}
+Let $\mathcal B$ consist of the primes $p\equiv\pm2\bmod5$ for
+which $5^{p-1}\not\equiv1\bmod p^2$. Then
+\[
+ \liminf_{X\to\infty}\frac{\#(\mathcal B\cap[1,X])}{\pi(X)}
+       >0.0287935,\qquad
+ \liminf_{X\to\infty}\frac1{\log X}
+      \sum_{\substack{p\le X\\p\in\mathcal B}}\frac{\log p}{p}
+       >0.0490875.
+\]
+Together with Theorem 1 of the base-five draft this gives lower
+bounds strictly greater than $0.057587$ and $0.098175$, respectively,
+for all base-five non-Wieferich primes. These conclusions hold for
+every fixed base $\pm5^k$ with $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+The permutation comes from multiplication by $7$ on residue
+labels. It exchanges the two pairs of units modulo ten and fixes
+the offsets $\pm1/6$ modulo one. We keep the actual nodes and
+the actual prime in all distances, sizes and valuations.
+
+\paragraph{The new windows and the rank.}
+Let $m$ be even and use odd $0<u<5m$, $t=u/10$, $Y=u^2$. Put
+\[
+ G_j(t,r)=\sum_{\epsilon=\pm1}\ \sum_{\substack{k\in\ZZ\\
+                   0<t+k+\epsilon r<t}}(t+k+\epsilon r)^{-j},
+ \qquad g_j(u)=G_j(t,2/5)-G_j(t,1/6).
+\]
+Use the groups
+\[
+\begin{array}{c|ccc}
+ &A&B&C\\\hline
+ u\bmod10&5&3,7&1,9\\
+ \kappa_u&0&2&13\\
+ \text{multiplicity}&2&1&1
+\end{array}
+\]
+and polynomials $P,Q,R$ of degree $<m$. The matrix has rows
+\[
+ P(Y)+\kappa_u Q(Y)+g_1(u)R(Y),
+ \qquad
+ P'(Y)+g_1(u)R'(Y)-\frac{g_2(u)}{20u}R(Y)\quad(u\in A)
+\]
+with the value row at every node and the derivative row only in $A$.
+
+We first check the linear identity for the new labels.
+For $p>5$ put $H(y)=\sum_{1\le j<p\{y\}}1/j$ in $\Fp$,
+$H_i=H(i/5)$, and $q_p(5)=(5^{p-1}-1)/p\bmod p$.
+Let $\tau=7^{-1}p\bmod10$, let $s=up^{-1}\bmod10$ and take
+$b=1/5$ if $\tau\equiv\pm1\bmod10$, $b=2/5$ otherwise.
+In particular $b=1/5$ exactly when $p\equiv\pm2\bmod5$.
+With
+\[
+ C_s=\sum_{\epsilon=\pm1}
+       \bigl(H(b+\epsilon s/10)-H(1/6+\epsilon s/10)\bigr)
+\]
+the harmonic table of Section 5 of the base-five draft gives
+\[
+\begin{array}{c|cc}
+ b&C_1-C_5&C_3-C_5\\\hline
+ 1/5&-2H_2&5H_1-8H_2\\
+ 2/5&5H_2-8H_1&-2H_1
+\end{array}
+\]
+and $C_{-s}=C_s$. This table involves $b,s$ alone.
+Our physical group is the old group at residue $7^{-1}u=\tau s$
+modulo ten. Hence the constants for $A,B,C$ are $C_5,C_1,C_3$
+on the first line and $C_5,C_3,C_1$ on the second. Denoting them
+by $C_A,C_B,C_C$ gives
+\[
+ 13(C_B-C_A)-2(C_C-C_A)=-10(H_1+H_2)=25q_p(5).
+\]
+When $q_p(5)=0$ this yields $C_s=C_5+\kappa_u H_{5b}$.
+
+In the rank criterion the vector on $(A,B,C)$ is
+$\lambda=(-11,13,-2)$, whose kernel has basis the constant vector
+and the vector $\kappa$. No node class meets an offset up to sign.
+For the real mean use the second line of the table with
+$h(x)=-\gamma-(\psi(\{x\})+\psi(1-\{x\}))/2$ at the nonintegral
+arguments, where $\psi=\Gamma'/\Gamma$.
+Indeed the physical offsets are $\pm2/5$ and $\pm1/6$, and
+the physical residues of $B,C$ are now $\pm3,\pm1$ respectively.
+The table uses only reflection and distribution and so applies
+to $h$ by the rank criterion. Its weighted sum is
+$-10(h(1/5)+h(2/5))=-25\log5$. Thus the criterion gives nullity
+$e=O(\log m)$ and a nonzero minor $M$ of order $3m-e$ with
+\[
+ \Delta=M/(V(A)V(B)V(C)),\qquad \log|\Delta|\le o(m^2).
+\]
+Here $V$ counts absolute differences of distinct squares over
+unordered pairs of samples with multiplicity. Changing the
+criterion's variable $t^2$ to $100t^2$ multiplies the columns of
+degree $j$ by $100^j$ and derivative rows by $100^{-1}$.
+For the full matrix these factors cancel those in the three
+Vandermondes, and for the minor the discrepancy costs $O(em)$
+in the logarithm. This argument replaces the specific numerical
+Fourier determinant of the base-five draft.
+
+\paragraph{Small primes.}
+The grid counts and the denominator bound $30m$ in Section 3 of
+the base-five draft apply without change. At five the simple groups
+have the same Vandermonde valuations to leading order.
+The full valuation is recovered in the new group $B$.
+In fact for $X=3+10k$ and $f(k)=g_1(|X|)$ one has
+\[
+ f(0)=-15/2,\qquad
+ f(k+1)-f(k)=
+ \frac{10}{X+4}+\frac{10}{X+6}
+ -\frac{30}{3X+5}-\frac{30}{3X+25}.
+\]
+For positive $X$ this follows by shifting the windows, for negative
+$X<-10$ by reflection, and at $X=-7$ by subtracting $g_1(7)$
+from $g_1(3)$. The four constant denominators at $X=3$ are
+$7,9,14,34$, all units at five. Thus the coefficient of $k^i$
+in the increment has valuation at least $i+1$. The antidifference
+and divided difference argument of that section applies, since
+the new initial value is integral at five. The two remaining
+groups each recover half their valuation to leading order.
+Consequently
+\[
+ \sum_{p\le\sqrt{30m}} v_p(\Delta)\log p
+ \ge -\bigl(\tfrac{15}{16}\log5+o(1)\bigr)m^2 .
+\]
+
+\paragraph{The reflection tests.}
+For $\sqrt{30m}<p<5m/2$ use the square lists $u_j=|v+2jp|$
+of Section 4 of the base-five draft, with $0<v<p$ odd. Set
+$s_j=u_jp^{-1}\bmod10$. The normalized principal parts of the
+positive window are $(10/h)^i$ for
+\[
+ 0<h<u_j/p,\qquad
+ h\equiv s_j\pm4p^{-1}\equiv s_j\pm2\tau^{-1}\pmod {10}.
+\]
+Here and below the two signs give a set of residues. The negative
+window still contributes $-(30/h)^i$ for
+$0<h<3u_j/p$, $3\nmid h$, $h\equiv3s_j+5\bmod10$.
+The latter test is independent of the prime label.
+These are exactly the old tests with $\tau$ in place of
+the old residue of $p$. Also $\kappa_{u_j}$ is the old coefficient
+at $\tau s_j$, and the double nodes remain exactly those with
+$s_j=5$. Thus the Taylor columns, including the signed derivative
+term $-\operatorname{sgn}(v+2jp)p^2g_2(u_j)/5$, give the same
+reflection identities, exceptions and excess counts for given
+$v/p$, $vp^{-1}\bmod10$ and list length.
+
+The unscaled saving there also requires congruence of regular
+values. Assign reciprocal zero to singular terms. The increment
+on signed odd indices is the same four-term expression as for
+$f$, evaluated at the signed index, with that convention.
+For the crossing $X=-v$, $0<v<10$, the difference
+$g_1(10-v)-g_1(v)$ keeps the offsets greater than $v$ and
+subtracts the reflections of the others, giving the stated
+increment also with singular terms omitted. For two indices
+in one group make their signs agree modulo ten by negating one
+index if needed. For equal residues modulo $p$ the increments
+sum over whole periods to zero. For opposite residues modulo $p$
+they cancel in reverse order, since the two offset pairs
+$\{4,6\}$ and $\{5/3,25/3\}$ are each symmetric about $5$.
+This proves the required congruence for regular indices with
+equal squares. Hence the unscaled table and saving apply when
+$\tau\equiv\pm1$. The two prime types still have relative density
+$1/2$ each and the counts in $v$ for a specified $vp^{-1}\bmod10$
+still have spacing ten. Section 4 therefore gives the same cost
+$2.358967$ in units of $m^2$ after weighting by $\log p$.
+
+\paragraph{Large primes.}
+For $p>5m/3$ use $S=\ZZ\cap(p/6,bp)$ and
+$F(Y)=\sum_{v\in S}2v/(v^2-Y/100)$.
+Now $bp\equiv\pm2/5\bmod1$ in both cases, as required by the
+new upper window. Thus the interval translations of Section 5
+give $g_1(u)=F(u^2)-C_s$ off marks and poles and
+$-g_2(u)/(20u)=F'(u^2)$ there on double nodes. Indeed the
+integer translations are still $\pm(u-sp)/10$ and the
+endpoints $bp,p/6$ give the required pairs of signed distances.
+For the second powers the interior sums at a double node
+cancel because $s=5$.
+
+The upper singular test just proved becomes $h\equiv s\pm 10b$
+modulo ten. As $u<3p$, only $h=1$ is possible, giving $s=3,9$
+for $b=1/5$ and $s=5,7$ for $b=2/5$. The lower test is unchanged.
+The condition that two physical nodes be in the same group is
+still equality of their residues up to sign modulo ten.
+Consequently the repeated-square pairs, their marks and the extra
+paired marks for $b=1/5$ are exactly those of Section 5.
+The pole test $v/p\equiv\pm(s-u/p)/10\bmod1$ depends only on
+the normalized data. In particular for $b=1/5$ all poles are
+marked. At a Wieferich prime in the target classes the kernel
+triples used there are still
+\[
+ (P,Q,R)=Z\big((C_5-F)A_p,H_1 A_p,A_p\big),
+ \qquad A_p(Y)=\prod_{v\in S}(Y-100v^2),\quad
+ \deg Z<m-|S|.
+\]
+This follows from $C_s=C_5+\kappa_uH_1$. The only marked
+nonpoles in that case are still $s=9$ with $u>p$ and $s=3$
+with $u>4p/3$. Hence the same count of remaining conditions,
+the same scaling costs and the same nullity comparison apply.
+
+\paragraph{Combining the estimates.}
+With $x=p/m$, write
+\[
+ P_5(x)=\bigl(1-x/30-3(5-x)_+/10-(5-2x)_+/10\bigr)_+.
+\]
+The extra gain on target Wieferich primes is $mP_5(x)$ up to
+$O(1+e)$ in valuation. On the overlap $15/7<x<5/2$ both
+unconditional estimates for the target type charge $1-x/5$ in
+units of $m$, so this gain applies on the whole support.
+For $x\ge5/2$ the average cost over the two types is
+\[
+ \big((5-2x/3)_++(5-4x/3)_++\tfrac32(5-x)_+\big)/10
+\]
+with integral $45/32$. Thus the argument of Section 6 gives
+\[
+ \frac1m\sum_{\substack{p\equiv\pm2\bmod5\\q_p(5)=0}}
+ P_5(p/m)\log p
+ \le \tfrac{15}{16}\log5+2.358967+\tfrac{45}{32}+o(1)
+ \le R_0+o(1),\qquad R_0=5.2740651 .
+\]
+Primes below seven can be omitted in the density sums. The remaining
+errors total $o(m^2)$ before division by $m^2$, since primes
+above $30m$ cost nothing.
+
+For clarity the numerical conclusion uses only the unchanged
+profile and the prime number theorem in the new classes. Put
+$A_0=\frac12\int_0^\infty P_5(x)\,dx=655/112$.
+Rounding the scale to the nearest even integer, subtracting
+from the sum over both classes and integrating with $dm/m^2$
+to $X/30$ gives weighted lower density at least
+$(A_0-R_0)/(2A_0)>0.0490875$. For the ordinary density let
+$s_i=28.62204\cdot6.097857^i$, $0\le i<16$, and $w=1.253748$.
+Apply the inequality at $X/s_i$, multiply by $w$ and sum.
+Clipping the combined weight at one on $p\le X$ and taking
+the complement within the two classes gives the lower bound
+\[
+ \frac12\int_0^1\min\left(1,w\sum_{i=0}^{15}P_5(s_i u)\right)du
+ -R_0\sum_{i=0}^{15}\frac{w}{s_i}>0.0287935.
+\]
+Both arithmetic comparisons are those in the base-five draft's
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/certificate5.py}
+{rational certificate}. The old and new pairs are disjoint, so
+the lower bounds add. Finally $q_p(\pm5^k)=kq_p(5)$ outside the
+finitely many excluded primes, proving the theorem.
+\end{proof}

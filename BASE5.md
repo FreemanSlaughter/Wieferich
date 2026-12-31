@@ -13,6 +13,10 @@ These are research drafts for verification. The proposed bounds need independent
 
 The second note does not give an individual upper bound for 7, 10 or 11. Neither note proves relative density zero for any fixed base.
 
+## Complementary progressions
+
+The [height and progressions draft](output/pdf/height.pdf) applies the reflection estimates above to primes congruent to ±2 modulo 5 by changing the upper window to two fifths. Adding the disjoint pairs gives proposed lower bounds of **5.7587%** natural and **9.8175%** weighted for non-Wieferich primes. The corresponding upper bounds for Wieferich primes are 0.942413 and 0.901825. See [the transfer proof](height/five.tex) and [verification instructions](height/).
+
 ## Checking the base-5 calculations
 
 Run these commands from the directory containing this file with Python 3.9 or later and assertions enabled. No external packages are needed.

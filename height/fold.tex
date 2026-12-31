@@ -1,0 +1,373 @@
+\section{A shorter determinant for a prescribed base and progression}
+\label{sec:fold}
+Fix an integer $|a|>1$, a modulus $d$ and a unit $r$ modulo $d$.
+Take $D=\operatorname{lcm}(d,2\operatorname{rad}(|a|))$,
+except that if this gives $4$ we use $D=8$. Thus $D\ge6$.
+Put $N=D/2$ and choose any unit $s$ modulo $D$ reducing to $r$
+modulo $d$. All sums indexed by $p$ are over primes. Define
+\[
+ C_N=\frac12\sum_{\substack{p\mid N\\p>2}}
+   \left(v_p(N)+\frac1{p-1}\right)\log p
+ +\frac{\mathbf1_{2\mid N}}4\,(v_2(N)+1)\log2 .
+\]
+When $N$ is an odd prime the coefficient $1/2$ in the sum
+may be reduced to $1/4$.
+
+\begin{theorem}\label{thm:fold}
+The rational matrices $B_m^\circ$ defined below, for $12\mid m$,
+have order $m$ and rank $m-O_{a,D}(\log^3 m)$. For any sequence
+of nonzero maximal minors $\Delta_m^\circ$ put
+\[
+ H^\circ=\limsup_{12\mid m,\ m\to\infty}
+ m^{-2}\log|\operatorname{num}\Delta_m^\circ|.
+\]
+Then
+\begin{equation}\label{eq:fold-height}
+ H^\circ\le \frac{115}{288}D-\frac{53D}{288\varphi(D)}+C_N.
+\end{equation}
+Let $\mathcal A$ denote the primes $p\nmid 2a$ with
+$p\equiv r\bmod d$ and $q_p(a)\ne0$. Set
+\[
+ G_*=\frac{2401}{3168},\qquad
+ \epsilon=\left(\frac{DG_*}{\varphi(D)}-H^\circ\right)_+.
+\]
+With $\pi(X;d,r)$ counting primes in the indicated progression,
+\[
+ \liminf_{X\to\infty}\frac{\#(\mathcal A\cap[1,X])}{\pi(X;d,r)}
+ \ge\frac{12\varphi(d)}{19D}\epsilon,\qquad
+ \liminf_{X\to\infty}\frac{\varphi(d)}{\log X}
+  \sum_{p\in\mathcal A,\ p\le X}\frac{\log p}p
+ \ge\frac{\varphi(d)}{DG_*}\epsilon .
+\]
+\end{theorem}
+The sufficient condition $H^\circ<DG_*/\varphi(D)$ still has a gap
+for general $D$. The earlier matrix had a leading cost bound
+$2D$ and sufficient threshold $D/\varphi(D)$.
+The new determinant retains more than $75\%$ of that threshold
+for the same $D$, with leading cost bound $(115/288)D<0.4D$.
+
+\subsection*{Folding the grids by parity}
+Retain $b,c,z_i$ from Section~\ref{sec:local}. We first arrange
+that all nonzero entries of $w$ lie in one parity.
+For odd $a$ this already holds since each odd $\ell\mid a$
+divides $D/2$. For $2\mid a$ and $8\mid D$ all indices in
+the construction are even. In the remaining case
+$2\mid a$ and $v_2(D)=2$, there is an odd prime $l\mid D$.
+In the formula for $w$ replace the contribution per factor of
+two by the average over $x=1/l,-1/l$ of
+\[
+ e_{Dx}-\tfrac12(e_{Dx/2}+e_{D(x+1)/2}),
+\]
+with indices read modulo $D$. These indices are even, and none
+is zero. In each case $w$ is even under reflection, has total
+mass zero, and vanishes at zero.
+
+For $p\nmid D$ let $H_p(x)=\sum_{1\le j<p\{x\}}1/j$ in $\Fp$.
+For every unit $v$ modulo $D$ the identities used in the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/progressions/general.tex}{prescribed-progression construction}
+give
+\[
+ \sum_i w_i H_p(vi/D)=q_p(a),\qquad
+ \sum_i w_i h(vi/D)=-\log |a|,
+\]
+where $h$ is the even periodic digamma function of
+Section~\ref{sec:three}, with $h(0)=0$. Indeed the two
+distribution identities average the values at $(x+k)/\ell$,
+$0\le k<\ell$, to $H_p(x)-q_p(\ell)$ and $h(x)+\log\ell$,
+respectively, for the nonintegral $x$ here. Multiplication by $v$
+permutes the preimages onto those for $vx$. This also verifies
+the modified contribution at two.
+
+Solve $\gamma_i-\gamma_{i+1}=w_i$ with $\sum_i\gamma_i=0$ on
+$\ZZ/D\ZZ$. By reflection and uniqueness
+$\gamma_{1-i}=-\gamma_i$, whence $\gamma_0=\gamma_1=0$.
+We also have $2\sum_i(-1)^i\gamma_i=\sum_i(-1)^i w_i=0$
+by the parity condition. Keep just the even indices with
+$\gamma_i\ne0$, assigning them $\lambda_i=2\gamma_i$.
+Their weights sum to zero. For any even periodic function $f$
+of period one,
+\begin{equation}\label{eq:fold}
+ \sum_{i\ \mathrm{kept}}\lambda_i
+  \big(f(vi/D)-f(v(i-1)/D)\big)=\sum_i w_i f(vi/D).
+\end{equation}
+Indeed the two members of a pair $i,1-i$ in the original
+unfolded sum make equal contributions. In particular at least
+one weight is nonzero by the identity for $h$.
+
+Use the same grids $t=j+z_i$ as before but take
+\[
+ X=N(t-b),\qquad g(t)=G(t-m/3,b)-G(t+m/4,c),\qquad
+ B_m^\circ=\sum_{i\ \mathrm{kept}}
+   \lambda_i E_i^{-1}\operatorname{diag}(g(t))_{t\in i} E_i,
+\]
+where $E_i$ now evaluates in $X$. Every $X$ is an integer by
+parity. Both windows are shorter than $m$.
+
+\subsection*{Rank and ordinary size}
+We specify the changes to the argument in the prescribed-progression
+construction. Use polynomial unknowns $X_i$ subject to
+$\sum_i\lambda_i X_i=0$ and a common polynomial $R$, all of
+degree $<m$, with equations $X_i(X)+g(t)R(X)=0$.
+The kernel projects bijectively to $\ker B_m^\circ$ by retaining
+$R$. Use partial fractions with poles at the corresponding
+$N(k+z_*-b)$ on a fixed rational auxiliary grid distinct from all
+the others. Dividing by their common denominator polynomial
+gives kernels $1/(N(j-k+z_i-z_*))$.
+
+Cut the grids at $m/3,-m/4$ as in Section~\ref{sec:three}. On
+each diagonal block the asymptotic for $g(t)$ has constant
+\[
+ c_i=-\psi(\{\epsilon_b(z_i-b)\})+
+        \psi(\{\epsilon_c(z_i-c)\}),
+\]
+where the signs are fixed on that block.
+The remaining common logarithm is
+$L(t)=\log(1+|t-m/3|)-\log(1+|t+m/4|)$, apart from
+errors with summable squares. Replace the partial fraction
+coordinates $x_{i,k}$ by $x_{i,k}-L(k+z_*)r_k$,
+preserving the constraint because $\sum_i\lambda_i=0$.
+The resulting divided differences of $L$ and the off-diagonal
+blocks have total squared Frobenius norm $O_{a,D}(\log^3 m)$
+by the estimates in Section~\ref{sec:three}.
+By reflection and \eqref{eq:fold},
+$\sum_i\lambda_i c_i=-\log|a|+\pi\eta$ with $\eta$ algebraic,
+which is nonzero by Gelfond--Schneider. Thus the map
+$(x_i,r)\mapsto (x_i+c_i r)_i$ is invertible on the constrained
+inputs on each block. The remaining convolutions are bounded
+below by the same Fourier calculation as in Section~\ref{sec:three},
+with fixed nonintegral shifts $z_i-z_*$. Truncation loses
+$O_{a,D}(\log m)$ in squared Frobenius norm on each block.
+This proves the rank assertion.
+
+The ordinary bound $\log|\Delta_m^\circ|\le o(m^2)$ follows by
+the replacement-column argument in the prescribed-progression
+construction. To recall why it applies, replace each omitted $R$
+column by a column evaluating $v_i X^j$ with
+$\sum_i\lambda_i v_i=1$, using each omitted output index $j$
+once. Applying $E_i^{-1}$ to each group and changing to a fixed
+basis of the hyperplane completed by $v$ shows that the enlarged
+determinant divided by the product of within-grid Vandermondes
+is $\Delta_m^\circ$ up to sign and a fixed factor to power $m$.
+The partial fraction estimate there uses only the common step,
+the fixed rational shifts, the polynomial bound on $g$ and
+$O(\log^3 m)$ omitted indices. In particular the sum of log
+absolute cross differences between any grid and the auxiliary
+one equals twice the log of a grid Vandermonde up to $O(m\log m)$
+by comparison with the unshifted differences. This cancels the
+main terms in the basis changes and the normalizations.
+
+\subsection*{The primes dividing $N$}
+For $p\mid N$, $p$ odd, the endpoint proof of
+\eqref{eq:local-entry} works over $\ZZ_p$ with $D$ replaced by
+$N$, centers $A=N(r'-b)$ for $r'=b,c$, and the new translations.
+Both centers are $p$-integral. This gives the stated cost in
+$C_N$. When $N$ itself is an odd prime, the first endpoint has
+$\nu=0$ on every grid, since $X\equiv-si/2\not\equiv0\bmod N$
+for the kept indices. Its entries therefore cost only $O(\log m)$
+powers each, proving the improvement.
+
+If $2\mid N$, put $h_2=v_2(N)$. The same argument applies to
+the first endpoint. At the second endpoint $A=N(c-b)$ is
+a half-integer with odd numerator. On $X=x_0+Nk$ the increment
+$N/(x_0-A+N(k+m/4+1))$ has coefficients at degree $l$ of
+valuation at least $(h_2+1)(l+1)$. Use the antidifference and
+monic reduction of Section~\ref{sec:local} directly in $k$.
+After multiplication by $X^j$, the coefficient at degree $l$
+still has valuation at least $h_2 l-O(\log(m+l+2))$.
+After reduction modulo $\prod_{u=0}^{m-1}(k-u)$ this bound
+is $h_2 l-O(\log m)$ for $l<m$. Returning to $X$ loses at most
+$h_2 l$ at that degree, so the second endpoint costs only
+$O(m\log m)$ in a minor. This proves the full bound $C_N$.
+
+\subsection*{Counting distinct marked residues}
+Put $y=p/(Dm)$ and
+\[
+ W(y)=\min\left(1,(5/6-2y)_++(1/6-2y)_+
+                    +(1/4-y)_++(3/4-y)_+\right).
+\]
+At primes $p\le m$ outside $N$ the binomial basis argument
+of Section~\ref{sec:local} costs at most $(1+o(1))m^2$ in the
+weighted sum. Here $W(y)=1$ as $D\ge6$. For $p>m$, a node
+is marked when either window contains a denominator in
+$p\ZZ_{(p)}$. All grid evaluations are individually invertible
+modulo $p$. The matrix $pB_m^\circ$ is integral for large $m$,
+since all denominators have the form $j/D$ with
+$0<|j|<Dm<p^2$. Modulo $p$ it factors through evaluations at
+the distinct marked residues of $X$. Hence their number, capped
+at $m$, bounds the number of negative Smith exponents, all $-1$.
+
+For an endpoint $r'$ with displacement $d_{r'}$, a singular
+denominator $h=jp/D$ has $v=t-r'-h\in\ZZ$.
+Its evaluation coordinate reduces to $N(v+r'-b)$ modulo $p$.
+For negative $h$ the inequalities $t+d_{r'}<h<0$ and
+$t\ge-m/2$ give
+\[
+ -m/2-r'-h\le v<-d_{r'}-r'.
+\]
+For positive $h$ one has $-d_{r'}-r'<v<m/2-r'-h$.
+Within each sign these intervals nest. For $b$, $j$ is even
+since $D(t-b)$ is even, and for $c$ it is odd since $D(b-c)$
+is odd. Using $|j|\ge2$ and $|j|\ge1$, respectively, gives
+at most $mW(y)+O(1)$ distinct residues after the cap.
+Taking the union by residues here avoids paying a separate
+cost for every grid.
+
+\subsection*{The target class}
+Now let $p\equiv s\bmod D$ and $1/6<y<19/12$, so $p>m$.
+Use the oriented interval from
+$p(1/2-1/D)+m/4$ to $p/2-m/3$ and let $S$ be its interior
+integers. Its length is $m|y-7/12|$.
+With $F(X)$ the oriented sum of $1/(v+b+X/N)$ over $v\in S$,
+the shift calculation of Section~\ref{sec:three} gives at
+unmarked nodes off poles
+\[
+ g(t)=F(X)-C_i\pmod p,\qquad
+ C_i=H_p(i/D)-H_p((i-1)/D).
+\]
+Indeed use $Z=\{p^{-1}z_i\}$ and add the integer $t-pZ$ to
+the summation index. The original endpoints before the two
+displacements are, modulo $p$, at the fractions $(i-1)/D,i/D$
+of the period. They lie in the same open period since
+$2\le i\le D-2$. Each can cross at most one multiple of $p$
+because both displacements including $t$ have magnitude $<m$.
+Each crossing corresponds to a mark at that endpoint.
+Thus an unmarked node cannot be a pole, and a marked nonpole
+requires two crossings. The interval length is less than $p$.
+
+Let $M$ count marked nodes and $M'$ marked nonpoles, with
+multiplicity across the grids. Then
+\[
+ M+M'\le mE(y)+O_{a,D}(1),\qquad
+ E(y)=(5/6-2y)_++(5/6-4y)_++(1/4-y)_++(3/4-3y)_+.
+\]
+In fact the four possible crossing lengths on grid $i$ are
+$(5/6-iy)_+$, $(1/6-(D-i)y)_+$, $(1/4-(i-1)y)_+$,
+$(3/4-(D-i+1)y)_+$. Summing over even $2\le i\le D-2$
+leaves only the displayed terms as upper bounds.
+
+If $q_p(a)=0$, then $\sum_i\lambda_i C_i=0$ by \eqref{eq:fold}.
+Multiply the marked rows of the enlarged polynomial system
+by $p$. For $A_p=\prod_{v\in S}(X+N(v+b))$ take
+$R=A_p Q$ and $X_i=(C_i-F)R$ for $\deg Q<m-|S|$.
+These satisfy the constraint and annihilate the unmarked
+rows and the scaled rows at poles. Imposing at most $M'$ further
+conditions kills the remaining marked rows.
+The replacements lose at most $O_{a,D}(\log^3 m)$ dimensions.
+Since the grid Vandermondes are units, subtracting the cost
+$M$ gives
+\[
+ v_p(\Delta_m^\circ)\ge
+ m\big(1-|y-7/12|-E(y)\big)-O_{a,D}(1+\log^3 m).
+\]
+At arbitrary target primes the same scaling alone costs at
+most $mE(y)+O_{a,D}(1)$.
+
+\subsection*{An additional saving on both signs}
+The relative positions of the marks improve the height estimate
+in both classes $p\equiv\pm s\bmod D$. For $y>1/6$ write
+\[
+ A(y)=(5/6-2y)_+,\qquad R(y)=(3/4-y)_+,\qquad U(y)=(1-4y)_+.
+\]
+The number of distinct marked residues is at most $mW_\pm(y)+O(1)$
+in the respective classes, where
+\[
+ W_+=A,\qquad W_-=A+R-U.
+\]
+This calculation uses just two intervals of possible residues.
+Write $q=1$ or $-1$ for the sign. For a mark $h=jp/D$ use
+the representative $t-h$ at $b$ and $t-h+qp/D$ at $c$.
+Both lie in $b+\ZZ$ and are congruent to $t$ modulo $p$
+in $\ZZ_{(p)}$. Indeed $qp\equiv s\bmod D$.
+Divide these representatives by $m$ when measuring lengths.
+At $b$ only negative marks are possible and all their representatives
+lie in $[-1/2+2y,1/3]$, interpreted as empty for reversed limits.
+
+At $c$ one has $j\equiv q(1-i)\bmod D$ with $i$ even and nonzero.
+If $q=1$, the negative marks have $j\le-1$ and the positive
+ones have $j\ge3$. Their respective intervals are contained in
+\[
+ [-1/2+2y,-1/4+y],\qquad [-1/4+y,1/2-2y].
+\]
+Both fit inside the interval from $b$ when nonempty. If $q=-1$,
+negative marks would have $j\le-3$ and cannot occur.
+The positive ones have $j\ge1$ and give the interval
+$[-1/4-y,1/2-2y]$. Its intersection with the interval from $b$
+has length $U$. This proves the two bounds, since all the
+representatives have the same fractional part before scaling.
+Neither bound requires every potential grid to be present.
+
+\subsection*{Height and density}
+On $1/6<y<19/12$ one has $E\le W$. The graph of
+$P=1-|y-7/12|+W-E$ and the costs can be read from the affine
+pieces between these points, using one-sided limits.
+\[
+\begin{array}{c|rrrrrrr}
+ y&1/6&5/24&1/4&5/12&7/12&3/4&19/12\\\hline
+ W&1&1&5/6&1/3&1/6&0&0\\
+ E&1&7/12&1/3&0&0&0&0\\
+ P&7/12&25/24&7/6&7/6&7/6&5/6&0
+\end{array}
+\]
+The area of $W$ from zero to infinity is $115/288$, and
+over the indicated interval the integrals of $W,E,P$ are
+$67/288,23/288,283/288$. The integrals of $W_+,W_-$ on the
+same interval are $18/288,63/288$ respectively, by integrating
+$A,R,U$ separately. Thus the saving from both signs together
+is $(2\cdot67-18-63)/288=53/288$ before the prime class factor.
+The prime number theorem for progressions gives a saving
+$53D/(288\varphi(D))$ in the weighted denominator cost divided
+by $m^2$. The ordinary size estimate gives \eqref{eq:fold-height}.
+
+For positive valuations at target Wieferich primes use instead
+$Q_*(y)=(P(y)-W(y))_+$ on the indicated interval and zero
+elsewhere. Its maximum is one. Its integral is $G_*$ since
+$P-W$ has integral $3/4$ there and its negative part is
+a triangle of height $5/12$ ending at $9/44$, of area $25/3168$.
+These valuations count toward the numerator in lowest terms.
+Subtracting from the sum over all target primes gives, when
+$\epsilon>0$,
+\[
+ \sum_{p\in\mathcal A}Q_*(p/(Dm))\log p
+          \ge (\epsilon-o(1))m.
+\]
+Choosing $m$ the largest multiple of $12$ up to $12X/(19D)$
+proves the ordinary bound. Rounding a real scale to a multiple
+of $12$ costs $O_{a,D}(1)$ in the sum by the bounded slopes
+and the prime number theorem. Integrate against $dm/m^2$ up
+to $12X/(19D)$. Each weight contributes at most $DG_*/p$
+and all contributing primes are at most $X$. This proves the weighted bound.
+\unskip\nobreak\hfill$\square$
+
+\paragraph{Numerical comparison.}
+At $D=6$ the bound simplifies to
+$59/32+(3/8)\log3<2.256<2.273<3G_*$.
+This gives a second proof of positivity in both reduced
+classes modulo six for powers of three. The separate estimates
+in Section~\ref{sec:three} give stronger percentages.
+For $D\ge8$ we have $\varphi(D)\ge4$, so the stated bound
+exceeds $DG_*/\varphi(D)$ by at least
+\[
+ \left(\frac{115}{288}-\frac{53/288+G_*}{4}\right)D+C_N
+ >0.16D+C_N.
+\]
+This comparison is with the upper bound only. For example at
+base seven with $D=14$ we get an upper bound below $5.73$,
+whereas the sufficient threshold lies between $1.76$ and $1.77$.
+
+\subsection*{What the shorter windows still cost}
+For $D=2L$ with $L$ an odd prime and $|a|$ a positive power of
+$L$, all nonzero even indices are retained. If $5/12<y<3/4$,
+the only possible mark comes from $h=p/D$ at $c$, on grid
+$i=1-ps^{-1}\bmod D$. This is absent only when $p\equiv s\bmod D$.
+Otherwise $pB_m^\circ$ modulo $p$ is a nonzero scalar times
+one interpolation projection of rank $(3/4-y)m+O(1)$.
+Consequently the negative Smith exponents in this range
+alone cost
+\[
+ \left(\frac{D}{18}\left(1-\frac1{\varphi(D)}\right)+o(1)\right)m^2
+\]
+after weighting by $\log p$. Even for this new matrix,
+bounding the height solely by clearing those exponents leaves
+a linear cost as $L$ grows. Proving the required numerator
+bound may involve cancellation by positive exponents or a
+different construction.

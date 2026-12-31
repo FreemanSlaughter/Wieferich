@@ -2,7 +2,7 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-The [base-3 draft](output/pdf/base3.pdf) **more than doubles both of Koide’s lower bounds** for the density of non-Wieferich primes. The [base-5 draft](output/pdf/base5.pdf) **raises Ogarko’s lower bound by about 40.5%**. The drafts use no conjectural assumptions. The numerical certificates use exact arithmetic, and the proofs await independent review. Density zero for Wieferich primes at any fixed integer base greater than one remains open here.
+The [base-3 draft](output/pdf/base3.pdf) **more than doubles both of Koide’s lower bounds** for the density of non-Wieferich primes. The [height and progressions draft](output/pdf/height.pdf) extends the [base-5 argument](output/pdf/base5.pdf) to the complementary pair of classes, **doubling the proposed overall lower bound to 5.7587%**. The drafts use no conjectural assumptions. The numerical certificates use exact arithmetic, and the proofs await independent review. Density zero for Wieferich primes at any fixed integer base greater than one remains open here.
 
 ## Lower bounds for non-Wieferich primes
 
@@ -10,13 +10,15 @@ The [base-3 draft](output/pdf/base3.pdf) **more than doubles both of Koide’s l
 | --- | ---: | ---: | --- |
 | 3, natural | 3.0467% | **6.53491%** | [Akihiro Koide, Theorem 1.1](https://doi.org/10.6084/m9.figshare.35491330.v1) |
 | 3, weighted | 5.0390% | **10.317538%** | [Akihiro Koide, Theorem 1.1](https://doi.org/10.6084/m9.figshare.35491330.v1) |
-| 5, natural | 2.05% | **2.87935%** | [Vitaliy Ogarko, Theorem 1.1](https://doi.org/10.5281/zenodo.25727924) |
+| 5, natural | 2.05% | **5.7587%** | [Vitaliy Ogarko, Theorem 1.1](https://doi.org/10.5281/zenodo.25727924) |
 
-Natural lower density uses all primes in the denominator. For base 5, even the subset of non-Wieferich primes congruent to $1$ or $-1$ modulo $5$ gives the stated bound. Its weighted lower bound is **4.90875%**. Weighted density uses the sum of $(\log p)/p$ over the indicated primes up to $X$, divided by $\log X$. The comparisons are between lower bounds. They do not assume that the densities exist.
+Natural lower density uses all primes in the denominator. For base 5 the disjoint pairs of residue classes each contribute more than 2.87935% of all primes, and the combined weighted lower bound is **9.8175%**. Weighted density uses the sum of $(\log p)/p$ over the indicated primes up to $X$, divided by $\log X$. The comparisons are between lower bounds. They do not assume that the densities exist.
 
 ## Non-Wieferich primes in arithmetic progressions
 
 For base 2 the [progressions draft](output/pdf/progressions.pdf) proposes a natural lower density greater than **1.466% within each individual reduced class modulo 12**. The lower bound within each of the two classes modulo 4 is **5.286%**. Here the denominator counts primes in that same progression. The proof uses a signed interpolation grid and moving interval endpoints. See the [source, weighted bounds and reproduction instructions](progressions/) and [verification log](progressions/verification.txt). The results await independent review.
+
+For base 3 the [height and progressions draft](output/pdf/height.pdf) gives more than **4.782% within each reduced class modulo 6**. For base 5 the new argument covers the pair $\{2,3\}$ modulo 5, complementing the earlier pair $\{1,4\}$. The proposed natural lower bound within each pair is **5.7587%**. This leaves the individual classes modulo 5 unresolved. See the [source and verification instructions](height/) and [log](height/verification.txt).
 
 ## Upper bounds for Wieferich primes
 
@@ -29,7 +31,8 @@ Taking complements gives the bounds below. For base 2 the [reflected determinant
 | 2 | 0.663232301874 | [Short note](output/pdf/base2.pdf) |
 | 2 | 0.663232301768 | [Short note and supplement](output/pdf/base2-with-supplement.pdf) |
 | 3 | **0.9346509** | [Base-3 note](output/pdf/base3.pdf) |
-| 5 | **0.9712065** | [Base-5 note](output/pdf/base5.pdf) · [Verification](BASE5.md) |
+| 5 | **0.942413** | [Height and progressions](output/pdf/height.pdf) · [Checks](height/verification.txt) |
+| 5 | 0.9712065 | [Base-5 note](output/pdf/base5.pdf) · [Verification](BASE5.md) |
 
 ## Weighted moments of Fermat quotient characters
 
@@ -102,6 +105,8 @@ Theorem 2 constructs comparison maps that preserve the average and product ident
 Run `python3 verify_uniform.py` with assertions enabled for the [finite checks](output/verification-uniform.txt). The estimates for growing parameters still require independent mathematical review.
 
 ## Determinants for arbitrary fixed bases
+
+The [height draft](output/pdf/height.pdf) treats every fixed integer base of absolute value greater than one and every prescribed reduced progression. Section 4 uses half the original grids and shorter windows. The leading coefficient of the height bound drops from 2 to 115/288. The comparison works at grid denominator 6 and falls short for every larger admissible denominator. Sections 5 and 6 give limitations on counting singular rows and on using many translated intervals simultaneously. [Details and the remaining gap](height/).
 
 The [fixed-base research draft](output/pdf/fixed-bases.pdf) extends the harmonic identities and interpolation matrices to every integer base of absolute value greater than one. It gives a sufficient height estimate for positive lower density. At base 7 the cost bound of 7.598 exceeds the available gain of 49/9, so the density question remains open. The draft also gives a limitation on the number of harmonic values needed. See the [source and reproduction instructions](fixed-bases/) and [finite checks](fixed-bases/verification.txt).
 

@@ -1,0 +1,93 @@
+\section{A constraint on simultaneous translated intervals}
+
+A natural way to seek a larger gain at a prime is to use many
+translates of one short interval in parallel. The following bound
+limits one version of this proposal. It concerns formal harmonic
+identities, and does not rule out other improvements to the density argument.
+
+In this section $q$ ranges over primes. For $D\mid L$ take formal even functions $h_D$ on $\mathbb Z/D$
+with $h_D(0)=0$ and parameters $b_q$ at primes $q\mid L$.
+Write $b_d=\sum_{q\mid d}v_q(d)b_q$ for $d\mid L$. Impose the relations
+\[
+ h_D(dt)=h_{D/d}(t),\qquad
+ \frac1d\sum_{j=0}^{d-1}h_D(t+jD/d)=h_{D/d}(t)+b_d
+ \qquad(d\mid D).
+\]
+The real harmonic model takes $b_q=\log q$, and the finite harmonic
+model at $p\nmid L$ uses $b_q=-q_p(q)$. Fix a base $a$ supported on primes of $L$,
+and a prime $\ell\mid a$. Put $L=\ell^e M$ with $(M,\ell)=1$.
+
+\begin{proposition}
+For any complex model there is a complex model with
+$\sum_{q\mid a}v_q(a)b_q=0$ in which all parameters except
+$b_\ell$ remain unchanged, and the matrix
+$(h_L(i-j))_{i,j\bmod L}$ changes by rank at most
+\[
+ 1+\min\{\ell^e-1,\ 2e\cdot 2^{\omega(M)}M\}=O(L^{1/2+o(1)}).
+\]
+The same estimate holds after arbitrary fixed linear maps on the
+left and right and addition of a fixed matrix. In particular if a
+matrix obtained in this way is nonsingular in the real model and
+has nullity at least $k$ in every complex model with the extra
+relation, then $k$ cannot exceed the displayed bound.
+\end{proposition}
+
+\begin{proof}
+By linearity it suffices to construct a perturbation with
+$b_q=\mathbf 1_{q=\ell}$. Write $U$ for the subgroup of
+$\mathbb Q/\mathbb Z$ of order $L$ and take even weights $A(x)$
+on its nonzero elements. They should satisfy, for every $qD\mid L$
+with $q$ prime and $0\ne x$ of order dividing $D$,
+\[
+ \sum_{qy=x} A(y)=A(x),\qquad
+ \sum_{y\ne0,\ qy=0}A(y)=\mathbf1_{q=\ell}.
+\]
+All preimages in the first sum have order dividing $qD$.
+For $D\mid L$ use
+\[
+ h_D(t)=\sum_{0\ne x,\ Dx=0}A(x)(1-\exp(2\pi i tx)).
+\]
+Grouping by $qx$ gives the compatibility for $d=q$.
+Averaging the exponential over translates by $D/q$ leaves precisely
+the frequencies killed by $D/q$. The excess constant is
+$\sum_{qx=0,x\ne0}A(x)$ by the preimage identity.
+This gives the second relation at primes, hence both at all divisors.
+The displayed circulant has rank at most one plus the number of
+nonzero weights by the outer-product decomposition of each frequency.
+
+One choice is weight $1/\varphi(\ell^j)$ at every point of order
+$\ell^j$, $1\le j\le e$, and zero otherwise. Multiplication by
+$\ell$ pushes uniform masses down to the preceding levels, and
+other prime multiplications permute these masses.
+
+For a second choice write a point of order $\ell^j n$ for
+$j\ge1$, $n\mid M$, uniquely as $u/\ell^j+v/n$ in its primary
+and complementary components, with unit numerators and $v=0$ at
+$n=1$. On the units modulo $\ell^j$ let $a_j$ be the probability
+measure assigning half the mass to each sign of $1$ (adding the
+masses when they coincide). For $q\mid M$ put
+$T_q f(u)=f(q^{-1}u)$ with inverse modulo $\ell^j$. Set
+\[
+ A(u/\ell^j+v/n)=
+ \frac{1}{\varphi(n)}\left[\prod_{q\mid n}(I-T_q)a_j\right](u n)
+\]
+and take zero on orders not divisible by $\ell$.
+Under multiplication by $\ell$ the measures $a_j$ are compatible
+on reduction, which commutes with every $T_q$. Dropping the last
+$\ell$-factor gives zero if $n>1$ since every difference has
+total mass zero, and total mass one if $n=1$.
+For $q\mid M$ and a target of order $\ell^j n$ with $q\mid n$,
+the preimages have order $\ell^j qn$ and the first component of each is $q^{-1}u$.
+The factor $n$ therefore ensures identical
+arguments in the square brackets for preimages and target.
+There are $q$ preimages, exactly the ratio of the totients.
+If $q\nmid n$, one preimage retains order $\ell^j n$,
+contributing $T_q$ applied to the target weight, while the other
+$q-1$ preimages have order $\ell^j qn$, contributing in total
+$(I-T_q)$ applied to that weight. Here $q^{-1}u\cdot qn=un$ modulo $\ell^j$ on the latter preimages. Targets with no $\ell$ component
+have zero weights throughout for such $q$. This proves the identities.
+For each $j,n$ there are at most $2\cdot2^{\omega(n)}\varphi(n)$
+nonzero weights. Summing uses $\sum_{n\mid M}\varphi(n)=M$.
+Finally the minimum is bounded by the geometric mean, with
+$e=O(\log L)$ and $2^{\omega(M)}=L^{o(1)}$.
+\end{proof}

@@ -1,0 +1,359 @@
+\section{A positive density in each reduced class modulo six at base three}
+\label{sec:three}
+The signed grids used for the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/progressions/progressions.tex}
+{base-two progressions} also separate classes at base three.
+This requires a different spacing between the grids and different
+translations of the two windows.
+
+\begin{theorem}\label{thm:ap-three}
+Fix $\sigma\in\{1,-1\}$ and set
+\[
+ \mathcal A_\sigma=\{p>3:\ p\equiv\sigma\bmod 6,\
+                     3^{p-1}\not\equiv1\bmod p^2\},\qquad
+ \delta_3=\frac{19}{32}-\frac38\log 3 .
+\]
+All sets in the theorem count primes. We have
+\[
+ \liminf_{X\to\infty}\frac{\#(\mathcal A_\sigma\cap[1,X])}{\pi(X)}
+ \ \ge\ \frac{5\delta_3}{38}>0.02391,\qquad
+ \liminf_{X\to\infty}\frac1{\log X}
+     \sum_{\substack{p\le X\\p\in\mathcal A_\sigma}}\frac{\log p}{p}
+ \ \ge\ \frac{8\delta_3}{39}>0.03728 .
+\]
+Both statements hold for every fixed base $\pm3^k$, $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+Let $m$ tend to infinity through multiples of $12$. Take
+\[
+ b=\{\sigma/3\},\qquad c=\{\sigma/6\},\qquad z=\{2\sigma/3\}.
+\]
+For $w=0,z$ let $T_w$ be the $m$ nodes $t=j+w$ with
+$-m/2\le j<m/2$, $j\in\ZZ$. Use the oriented sum $G(u,r)$
+of $1/h$ at $h\equiv u-r\bmod 1$, with positive sign for
+$0<h<u$ and negative sign for $u<h<0$. Define
+\[
+ d_b=-m/3,\qquad d_c=m/4,\qquad
+ g(t)=G(t+d_b,b)-G(t+d_c,c).
+\]
+Let $T$ have rows $P(3t)+g(t)R(3t)$ on the two grids, using
+the monomial coefficients of polynomials $P,R$ of degree $<m$.
+Write $V_w$ for the product of $|3t-3t'|$ over unordered distinct
+pairs in $T_w$.
+
+\paragraph{Rank and ordinary absolute value.}
+We give the details for this spacing. Put
+$W(Y)=\prod_{s\in T_z}(Y-3s)$ and take partial fractions
+$P(Y)/W(Y)=\sum_{s\in T_z}p_s/(Y-3s)$, and similarly for $R$
+with coefficients $r_s$. The equations on $T_z$ give
+$p_s=-g(s)r_s$. On multiplying the other rows by $3/W(3t)$,
+the remaining matrix is
+\[
+ K_{t,s}=\frac{g(t)-g(s)}{t-s}\qquad(t\in T_0,\ s\in T_z).
+\]
+For $u=t+d_r$ of sign $\epsilon$ (positive at zero) on grid $w$,
+\[
+ G(u,r)=\log(1+|u|)-\psi(\{\epsilon(w-r)\})+O((1+|u|)^{-1}),
+ \qquad\psi=\Gamma'/\Gamma .
+\]
+Indeed the absolute distances start at $\{\epsilon(w-r)\}$
+with step one. No grid meets an endpoint modulo one.
+
+Cut both grids at $-d_b,-d_c$. On each resulting block put
+$c_w=-\psi(\{\epsilon_b(w-b)\})+\psi(\{\epsilon_c(w-c)\})$
+using the two fixed signs there. Then $c_0-c_z\ne0$.
+In fact, with $h(x)=-\gamma-(\psi(x)+\psi(1-x))/2$ for $0<x<1$,
+the reflection formula for $\psi$ gives
+\[
+ c_0-c_z=h(1/2)-h(1/6)+\pi\eta
+        =-\tfrac32\log 3+\pi\eta
+\]
+for some algebraic $\eta$ depending on the signs. Here $\gamma$
+is Euler's constant. Duplication and triplication give
+$h(1/6)=h(1/2)+h(1/3)$ and $h(1/3)=\tfrac32\log3$.
+The Gelfond--Schneider theorem excludes an algebraic value of
+$\log3/\pi$, by applying it to $(-1)^{-i\log3/\pi}$ with
+$\log(-1)=i\pi$.
+
+Replace $K$ by its diagonal blocks with $g(t)$ replaced by $c_w$
+on each grid. The squared Frobenius norm of the change is
+$O(\log^3 m)$. Across a cut, use $g=O(\log m)$ and
+$\sum_{j,k=0}^{m-1}(1+j+k)^{-2}=O(\log m)$.
+Within a block the digamma errors have summable squares and
+the sum of $|t-s|^{-2}$ is bounded on each row and column.
+For the difference quotient of $\log(1+|t+d_r|)$, fix the point
+closer to $-d_r$ at distance $l$. For $|t-s|\le1+l$ the quotient
+is $O(1/(1+l))$. Otherwise it is $O(\log m/|t-s|)$.
+Summing squares first over separations and then over $l$ proves
+the bound.
+
+Every block is now a fixed nonzero multiple of a finite section
+of the bilateral convolution with entries $1/(j-k-z)$. Its
+Fourier multiplier has constant modulus $\pi/|\sin\pi z|$,
+as seen by integrating the Fourier coefficients of
+$-\pi e^{-i(\pi-\theta)z}/\sin\pi z$ for $0<\theta<2\pi$.
+On each block's finite input set the omitted outputs have total
+squared Frobenius norm $O(\sum_{k\ge1}\min(k,m)/k^2)=O(\log m)$.
+By Parseval the direct sum of the full maps is bounded below
+uniformly on these inputs. Extending the rows of $K$ by zero and
+summing the squared norm of the error on an orthonormal basis
+of its kernel therefore gives nullity $e=O(\log^3 m)$.
+
+Choose a nonzero minor $M$ of $T$ of order $2m-e$, and set
+$\Delta=M/(V_0 V_z)$. The change $U$ to monomials from the
+partial fractions has $|\det U|=V_z^2$ by evaluation at $3s$.
+Divide the rows of $TU$ on $T_0$ by $W(3t)$, those on $T_z$
+by $W'(3s)$. Entries are polynomially bounded, so every minor
+of the resulting matrix is bounded by $\exp(O(m\log m))$.
+All row divisors are nonzero integers and their absolute product
+on $T_z$ is $V_z^2$. Entries of $U$ are bounded by
+$\exp(O(m\log m))$ from its product formulas. The complementary
+minor identity bounds each minor of $U^{-1}$ of codimension $e$
+by $\exp(O(em\log m))/V_z^2$. Cauchy--Binet now gives
+\[
+ \log |\Delta|\le
+ \sum_{t\in T_0,\ s\in T_z}\log |3t-3s|-\log(V_0V_z)
+                  +O(m\log^4 m)=o(m^2).
+\]
+In the last comparison shifting a nonzero integer gap $j$ by
+$z$ changes its logarithm in absolute value by $O(1/|j|)$,
+and the $m$ matching indices contribute $O(m)$.
+
+\paragraph{Primes at most $m$.}
+For $p\ne3$ multiply each retained $R$ column by
+$p^{\lfloor\log_p(6m)\rfloor}$ to make the window entries integral,
+since each denominator is a nonzero multiple of $1/6$ of
+absolute value at most $m$. Expand along polynomial blocks.
+Each monomial minor is divisible by its Vandermonde. At any
+level $p^j$ the counts of $3t$ in each residue on the original
+two grids differ by at most one, since the grids have step three.
+Thus by convexity the original grids minimize the sum of counts
+of congruent pairs among partitions into two parts. Restoring
+the $e$ omitted samples costs $O(e(1+m/p^j))$ pairs per level.
+Only $p^j\le3m$ matter, so these errors after weighting by
+$\log p$ total $O(em\log m)$ by partial summation.
+The prime number theorem gives
+\[
+ \sum_{\substack{p\le m\\p\ne3}}v_p(\Delta)\log p
+ \ge -m\sum_{p\le m}\lfloor\log_p(6m)\rfloor\log p-o(m^2)
+ =-(1+o(1))m^2.
+\]
+
+At three, both $V_w$ have valuation
+$\binom m2+\sum_{j=1}^{m-1}v_3(j!)=3m^2/4+O(m\log m)$.
+Expand first by the two grids of rows.
+On $T_z$ expand further by polynomial blocks, losing $O(m\log m)$
+for window scalars. At each power of three the sum of the two
+part counts of congruent pairs is at least half the original
+count up to $O(m)$, by convexity. Omitted rows cost at most
+$O(em\log m)$ in valuation. Thus at least half of $v_3(V_z)$
+is recovered up to $O(m\log^4 m)$.
+
+On $T_0$ the entire valuation is recovered to this precision.
+For $r=b,c$ the increment of $G(t+d_r,r)$ under $t\mapsto t+1$
+is $1/(t+d_r+1-r)$ by adding or removing that term. Its series
+at zero has coefficient of degree $i$ of valuation at least
+$i+1$ since $v_3(d_r+1-r)=-1$. The polynomial antidifference of
+$t^i$ vanishing at zero has degree $i+1$ and coefficients of
+valuation at least $-\lfloor\log_3(i+1)\rfloor$, by expanding
+in falling factorials and replacing $(t)_j$ by $(t)_{j+1}/(j+1)$.
+Termwise summation converges uniformly on $\ZZ_3$ and gives
+$g(t)$ on all integers by recurrence after adding the $3$-integral
+constant $g(0)$. Its coefficients of degree $i\ge1$ have valuation
+at least $i-\lfloor\log_3 i\rfloor$. Multiplication by $(3t)^j$
+preserves this estimate. At Newton divided difference order $l$
+on the retained nodes, monomials below degree $l$ vanish and
+higher ones give complete homogeneous polynomials with integral
+values. The resulting row has valuation at least $l-O(\log m)$.
+Restoring the Vandermonde in $t$ thus recovers the one in $3t$
+on those nodes up to $O(m\log m)$, proving
+\[
+ v_3(\Delta)\ge -3m^2/8-O(m\log^4 m).
+\]
+
+\paragraph{The interval and the kernel at large primes.}
+For $p>m$ put $x=p/m$ and let $q\in\{1,-1\}$ satisfy
+$q\equiv p\sigma\bmod6$. Write $B=\{q/3\}$, $C=\{q/6\}$
+and $Z=\{p^{-1}w\}$ on grid $T_w$, with the inverse taken
+modulo six. Then $pB\equiv b$, $pC\equiv c$ and $pZ\equiv w$
+modulo one. Call a node marked if either window contains a
+denominator divisible by $p$ in $\ZZ_{(p)}$. Both Vandermondes
+are units at $p$. Multiplying each marked row by $p$ makes the
+matrix integral since $6m<p^2$ for large $m$. Each scaled marked
+row reduces to a multiple of evaluation of $R$ at $3t$,
+possibly zero. Every disjoint pair of marks at equal residues
+therefore saves one power by dependence.
+
+For $q=1$ put
+\[
+ H=p/3-m/3,\quad L=p/6+m/4,\quad
+ S=\ZZ\cap(\min(H,L),\max(H,L)),
+\]
+\[
+ F(Y)=\operatorname{sgn}(H-L)\sum_{v\in S}\frac1{v+Y/3}.
+\]
+Then $|S|=m|x/6-7/12|+O(1)$. At unmarked nodes off the poles
+we have in $\Fp$
+\[
+ g(t)=F(3t)-C_Z,\qquad C_Z=H_p(1/3-Z)-H_p(1/6-Z),
+ \quad H_p(u)=\sum_{1\le j<p\{u\}}1/j.
+\]
+Indeed adding the integer $t-pZ$ to the interval index changes
+the unshifted endpoints $p(1/6-Z),p(1/3-Z)$ by $t+m/4,t-m/3$,
+respectively. The unshifted sum gives $C_Z$ by periodicity
+with reciprocal zero at multiples of $p$. At the second
+endpoint the added or removed distances are congruent to
+$t-p/3\equiv t-b$ modulo one. Their reciprocals modulo $p$
+give the first oriented window. The first endpoint gives the
+negative of the other window. Taking differences of partial
+sums covers either ordering of the shifted endpoints.
+
+Here $Z=0,2/3$. By reflection $H_p(-u)=H_p(u)$ and by
+$H_p(1/6)+H_p(2/3)=2H_p(1/3)+H_p(1/2)$,
+\[
+ C_0-C_{2/3}=-H_p(1/3)=\tfrac32 q_p(3).
+\]
+For the distribution identity double the indices below $p/6$
+and double those in $(p/2,2p/3)$ before subtracting $p$ from
+the latter, obtaining the even and odd indices below $p/3$.
+For the last equality, multiplying the residues
+$3k-p\lfloor3k/p\rfloor$ for $1\le k<p$ and expanding modulo
+$p^2$ gives $3q_p(3)=\sum_k\lfloor3k/p\rfloor/k=-2H_p(1/3)$.
+
+At a target Wieferich prime, set $D_p(Y)=\prod_{v\in S}(Y+3v)$.
+For every polynomial $Q$ of degree $<m-|S|$ use
+\[
+ (P,R)=\big((C_0-F)D_pQ,D_pQ\big).
+\]
+All unmarked rows vanish since every pole on the grids is
+marked, as verified below. So do the scaled marked rows at
+poles. The remaining marks impose at most one condition each.
+The choices are injective via $R$, giving a nullity bound
+to compare with that from paired marks.
+
+\paragraph{Counting marks and repeated residues.}
+In units $u=t/m$, the two grids have spacing $1/m$ on
+$[-1/2,1/2)$. For $(Y,\xi)=(B,-1/3)$ or $(C,1/4)$
+write $y=\{Y-Z\}$. The test for a mark at this endpoint is
+\[
+ u<-\xi-yx \quad\text{or}\quad u>-\xi+(1-y)x.
+\]
+Indeed $-yp$ and $(1-y)p$ are the nearest possible singular
+denominators, since both are congruent to $w-pY$ modulo one.
+Only these two can occur as $|u+\xi|<x$. Define
+\begin{align*}
+ A&=(5/6-x/3)_+, & J&=(5/6-2x/3)_+, & V&=(3/4-x/2)_+,\\
+ R_0&=(3/4-x/6)_+, & N&=(1/4-x/6)_+, & U&=(1-2x/3)_+ .
+\end{align*}
+The table gives marked lengths at the left and right ends of
+each grid, the length $D'$ of duplicate pairs, and the length
+$W_q$ of distinct marked residues. Multiplying by $m$ gives
+the counts up to $O(1)$.
+\[
+\begin{array}{c|cc|cc|c|c}
+ &\multicolumn{2}{c|}{T_0}&\multicolumn{2}{c|}{T_z}&&\\
+ q&\text{left}&\text{right}&\text{left}&\text{right}&D'&W_q\\\hline
+ 1&A&0&J&V&J+V&A\\
+ -1&J&R_0&A&V&J+V+U&A+R_0-U
+\end{array}
+\]
+For the first four columns take the larger of the two lengths
+from the endpoint tests on each side. In particular on $T_0$
+at $q=1$ the two left lengths are $A,N$ with $A\ge N$.
+There is no overlap of the left and right intervals in any grid.
+
+To check the other columns let $u_0,u_1$ be the positions on
+$T_0,T_z$. Every pair of equal residues has
+$u_1-u_0\in x(Z+\ZZ)$ with $Z=\{p^{-1}z\}$, and each such
+translation maps one lattice exactly to the other before
+restriction to the interval. No grid has an internal repetition.
+For $q=1$, $Z=2/3$. Translating the left interval of length
+$J$ by $x/3$ puts it inside the left interval of length $A$.
+Translating the right interval of length $V$ by $-2x/3$
+does the same. Thus all marked points of $T_z$ have partners.
+
+For $q=-1$, $Z=1/3$. A marked point $u_1$ has
+$u_0=u_1-x/3$ or $u_1+2x/3$. The first translation takes
+the right interval of length $V$ inside the interval of length
+$R_0$. It takes the left interval of length $A$ onto the left
+interval of length $J$ after clipping at $-1/2$.
+The second translation misses the grid from the right interval.
+From the left interval its image after clipping is
+$[-1/2+2x/3,1/2]$ when nonempty, of length $U$ inside
+the right interval of length $R_0$. This proves the table.
+
+For $q=1$ the unshifted interval between $p(1/6-Z)$ and
+$p(1/3-Z)$ contains no multiple of $p$ at either $Z=0,2/3$.
+A pole occurs precisely if the interval after displacing these
+endpoints by $t+m/4,t-m/3$ contains a multiple of $p$, since
+the displacement includes the integral shift $t-pZ$ of the
+summation indices. Its length is less than $p$. Each endpoint
+crosses a multiple exactly when its window is marked, and each
+can cross at most one. On $T_0$ both possible crossings are
+to the left across zero. On $T_z$ the two possible crossings
+correspond to the disjoint left and right intervals. Thus a pole
+occurs exactly when one endpoint crosses and the other does not.
+All poles are marked and the only marked nonpoles lie in the
+overlap of length $N$ on $T_0$.
+
+\paragraph{The profiles.}
+The additional nullity in units of $m$ after subtracting
+the paired dependencies is bounded below, up to $O(1/m)$,
+by the following function for $x>1$:
+\[
+ P_3(x)=(1-|x/6-7/12|-J-V-N)_+
+ =\begin{cases}
+ 3x/2-17/12&1<x\le5/4,\\
+ 5x/6-7/12&5/4<x\le3/2,\\
+ 5/12+x/6&3/2<x\le7/2,\\
+ 19/12-x/6&7/2<x\le19/2,\\
+ 0&x>19/2.
+ \end{cases}
+\]
+Set $P_3(x)=0$ for $x\le1$. An integral square matrix of nullity
+$k$ modulo $p$ has determinant divisible by $p^k$. Passing to
+a minor of codimension $e$ loses at most $e$ in the nullity and
+cannot increase the row scaling cost. Thus for $m<p\le19m/2$
+\[
+ v_p(\Delta)\ge m\left(-W_q(x)+
+ \mathbf 1_{\{q=1,\ q_p(3)=0\}} P_3(x)\right)-O(1+e).
+\]
+Larger primes cost nothing. Direct integration gives
+\[
+ \int_1^\infty W_1(x)\,dx=\frac38,\qquad
+ \int_1^\infty W_{-1}(x)\,dx=\frac{21}{16},\qquad
+ \int_1^\infty P_3(x)\,dx=\frac{39}{8}.
+\]
+In fact $A,R_0,U$ have respective areas $3/8,49/48,1/12$.
+
+\paragraph{Passing to density.}
+Combine the prime number theorem for progressions with
+$\sum_p v_p(\Delta)\log p=\log|\Delta|\le o(m^2)$.
+The target Wieferich sum with weights $P_3(p/m)\log p$ is at
+most $(1+\tfrac38\log3+\tfrac{27}{32}+o(1))m$.
+Subtracting from the sum on all target primes yields
+\[
+ \sum_{p\in\mathcal A_\sigma} P_3(p/y)\log p
+ \ \ge\ (\delta_3-o(1))y\qquad(y\to\infty),
+\]
+where $m$ may be replaced by real $y$ by rounding to the
+nearest multiple of $12$. This affects $O(1)$ primes across
+the jump, and the other terms change by $O(1)$ in total by
+piecewise linearity and the prime number theorem. Integrating
+with $dy/y^2$ up to $2X/19$, a prime contributes at most
+$39(\log p)/(8p)$ and only primes up to $X$ occur. This proves
+the weighted assertion.
+
+For the ordinary assertion use the scales $y=2X/(19\cdot5^j)$
+for $0\le j<K$ with $K$ fixed. At each $u>0$ we have
+$\sum_{j\ge0}P_3(5^ju)\le1$. Indeed at most two consecutive
+terms can be positive. On $1<x<19/10$ the sum $P_3(x)+P_3(5x)$
+increases to one at $5/4$, stays there until $3/2$, then decreases.
+Bounding each $\log p$ by $\log X$, taking the lower limit
+and letting $K\to\infty$ gives $5\delta_3/38$ by the geometric
+series. For the decimals one may use $\log3<1.098613$ from
+the series for $2\operatorname{arctanh}(1/2)$. Finally
+$q_p(\pm3^k)=kq_p(3)$ for odd primes $p>3$ so only finitely
+many primes can change.
+\end{proof}
