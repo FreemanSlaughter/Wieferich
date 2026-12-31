@@ -14,6 +14,10 @@ The first row also yields at least 1.466% natural lower density within each redu
 
 The proof uses the interpolation and rank ideas in the [fixed-base draft](../fixed-bases/). The directed sum in Section 2 uses signed nodes and one polynomial variable of degree one in the node. In Section 3, moving both endpoints in opposite directions distinguishes the two signs. Section 4 uses a different symmetric matrix for modulo 4.
 
+## Other bases and progressions
+
+Section 5 constructs a separate matrix for any fixed integer base of absolute value greater than one and any prescribed reduced progression. Its rank drops at Wieferich primes in a specified interval and a subprogression. Proving positive lower density in general would require a sharper estimate than the draft obtains.
+
 ## Verification
 
 From this directory use Python 3.9 or later, standard library, assertions enabled.
@@ -22,6 +26,7 @@ From this directory use Python 3.9 or later, standard library, assertions enable
 python3 verify_signed.py
 python3 verify_single.py
 python3 verify_moving.py
+python3 verify_general.py
 latexmk -pdf -outdir=build progressions.tex
 ```
 

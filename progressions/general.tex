@@ -1,0 +1,208 @@
+\section{A reduction for any prescribed base and progression}
+\label{sec:generalAP}
+Here we separate what generalizes from the numerical success at
+base two. Fix $|a|>1$, a modulus $d\ge1$ and a reduced residue $r$
+modulo $d$. Set
+\[
+ D=\operatorname{lcm}(d,2\operatorname{rad}(|a|)).
+\]
+Here $\operatorname{rad}$ denotes the product of the distinct prime
+factors. Choose a unit $s$ modulo $D$ with $s\equiv r\bmod d$,
+possible by the Chinese remainder theorem. The prime class
+$s\bmod D$ is contained in the prescribed progression.
+
+\begin{proposition}\label{prop:any}
+There are explicit rational matrices $B_m$ of order $m$ for
+even $m$, with rational rank $m-O_{a,D}(\log^3 m)$, such that
+for every sufficiently large $m$ and every prime
+$p\equiv s\bmod D$ in $(2Dm,4Dm)$ the matrix is $p$-integral and
+\[
+ \rank_{\Fp}(B_m+q_p(a)I)\le |p/D-3m|+O(1).
+\]
+In particular, for any fixed $0<\epsilon<1/2$ and
+$|p/D-3m|<(1/2-\epsilon)m$, the rank of $B_m$ modulo $p$
+is below $m/2$ exactly at Wieferich primes for large $m$.
+For a nonzero maximal minor $\Delta_m$ put
+\[
+ H_*=\limsup_{\substack{m\to\infty\\ 2\mid m}}
+       \frac{\log|\operatorname{num}\Delta_m|}{m^2}
+\]
+using the numerator in lowest terms. Then
+\[
+ \liminf_{X\to\infty}
+ \frac{\#\{p\le X:p\equiv r\bmod d,\ q_p(a)\ne0\}}{\pi(X;d,r)}
+ \ \ge\ \frac{\varphi(d)}{4D}\left(\frac{D}{\varphi(D)}-H_*\right).
+\]
+The unconditional estimate obtained below is only
+\[
+ H_*\le 2D+\log D+\sum_{\ell\mid D,\ \ell\ {\rm prime}}
+                   \frac{\log\ell}{\ell-1}.
+\]
+Thus this last density inequality by itself gives no positive bound.
+\end{proposition}
+
+\subsection*{From a second difference to a directed sum}
+A first difference suffices here and halves the basic grid
+relative to the construction of Section 2 of the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/fixed-bases.pdf}{fixed-base draft}.
+On $\ZZ/D\ZZ$ write $e_i$ for a unit mass and form
+\[
+ w=\sum_{\ell\mid a,\ \ell\ {\rm prime}}v_\ell(a)
+ \left(e_{D/2}-\ell^{-1}\sum_{k=0}^{\ell-1}e_{(1+2k)D/(2\ell)}\right).
+\]
+For $H(y)=\sum_{1\le k<p\{y\}}1/k$ modulo $p$ and any unit $v$
+modulo $D$, we have $\sum_i w_i H(vi/D)=q_p(a)$.
+Indeed the distribution identity
+$\ell^{-1}\sum_{k=0}^{\ell-1}H((x+k)/\ell)=H(x)-q_p(\ell)$
+applies at $x=1/2$ after permutation of the grid.
+For $h$ of Section~\ref{sec:signed}, extended evenly and periodically
+with $h(0)=0$, the corresponding right side is $-\log |a|$ by
+digamma multiplication. These are the finite and real identities
+of the fixed-base draft.
+
+Use the mean-zero solution $\gamma_i$ defined by
+$\gamma_i-\gamma_{i+1}=w_i$. It exists over $\QQ$ since
+$\sum w_i=0$. In fact $\gamma_0=\gamma_1=0$: $w_0=0$ and
+$w_i=w_{-i}$ imply $\gamma_{1-i}=-\gamma_i$ by uniqueness.
+Thus for the directed window one could use any even mean-zero
+$w$ vanishing at zero with the required harmonic identity.
+No second-difference condition is needed.
+
+Put $b=1/2$, $c=\{s(1/2-1/D)\}$, $z_i=\{b-si/D\}$.
+Retain indices with $\gamma_i\ne0$, so $z_i$ differs from
+both endpoints. Use
+\[
+ t=j+z_i,\quad -m/2\le j<m/2,\quad j\in\ZZ,\qquad
+ g(t)=G(t-3m/2,b)-G(t+3m/2,c).
+\]
+Here $G$ is the same oriented sum as in Section~\ref{sec:signed},
+now for general fractional parts. At every $p\nmid D$, taking
+the inverse modulo $D$, we have
+\[
+ C_i=H(p^{-1}(b-z_i))-H(p^{-1}(c-z_i)),\qquad
+ \sum_i\gamma_i C_i=q_p(a),
+\]
+by moving the difference to the harmonic values and using $v=p^{-1}s$.
+The matrix is
+\[
+ B_m=\sum_i\gamma_i E_i^{-1}\operatorname{diag}(g(t))_{t\in i}E_i ,
+\]
+where $E_i$ evaluates monomial coefficients of degree $<m$ at $Dt$
+in class $i$.
+
+\subsection*{Rational rank and size}
+Let $n$ denote the number of retained indices. Use $n$ independent
+polynomial blocks of degree $<m$, written as $R$ and the $X_i$
+subject to $\sum_i\gamma_iX_i=0$. Evaluate
+$X_i(Dt)+g(t)R(Dt)$ in class $i$. The kernel of this square matrix
+projects bijectively onto $\ker B_m$ by retaining $R$ and solving
+for every $X_i$. For clarity we supply the changes to the rank
+argument in Section~\ref{sec:signed}.
+
+Choose a rational $z_*$ in $(0,1)$ outside all the classes and
+use partial fractions for every independent polynomial with common
+denominator $W(Y)=\prod_j(Y-D(j+z_*))$. After division of each
+row by $W(Dt)$ the kernel on each block is
+$1/(D(j-k+z_i-z_*))$, with coefficients from the chosen constant
+basis and, on the last block, the window value.
+There are no sign changes along the translated grids. The digamma
+estimate now reads
+\[
+ g(t)=c_i+\log\frac{1+3m/2-t}{1+3m/2+t}+O_D(1/m),\qquad
+ c_i=-\psi(\{b-z_i\})+\psi(\{z_i-c\}).
+\]
+This follows by listing the distances for the negative and positive
+windows, respectively. By reflection,
+$\sum_i\gamma_i c_i=-\log|a|+\pi\eta$ for algebraic $\eta$,
+using the real identity above at $v=s$. This is nonzero by
+Gelfond--Schneider. Subtract the logarithm evaluated at $k+z_*$
+times the last input coordinate at $k$ from the appropriate
+constant columns by a change of input variables. More explicitly,
+replace each partial fraction coordinate $x_{i,k}$ of $X_i$ by
+$x_{i,k}-r_k\log((1+3m/2-k-z_*)/(1+3m/2+k+z_*))$, with $r_k$
+that of $R$. This preserves the constraint since $\sum\gamma_i=0$.
+The logarithm has derivative $O(1/m)$ on these grids. The error
+after division by $D(j-k+z_i-z_*)$ has squared Frobenius norm
+$O_{a,D}(1)$.
+
+The remaining operator is the constant map
+$(x_i,r)\mapsto(x_i+c_i r)_i$ on the constrained inputs,
+followed by a separate convolution on each row class. The map is
+invertible by the nonzero weighted sum. Each convolution has Fourier
+multiplier of constant modulus
+$\pi/(D|\sin\pi(z_i-z_*)|)$, by integration. Restriction to the
+finite interval loses squared Frobenius norm $O_{a,D}(\log m)$
+as before. This proves the required rational rank, even with
+codimension $e=O_{a,D}(\log m)$.
+
+For a maximal minor, replace the omitted $R$ columns of the square
+matrix by columns evaluating $v_iY^j$ on group $i$, with
+$\sum\gamma_i v_i=1$, one per omitted row $j$ of $B_m$ (indexed from
+degree zero). Apply $E_i^{-1}$ to each class and change coordinates
+on classes using a fixed rational basis of $\ker\gamma$ followed
+by $v$. The determinant is then $\pm\Delta_m$ times a fixed
+nonzero rational to power $m$, since the replacement columns
+give coordinate vectors in the last block.
+Thus the original determinant divided by the product of the
+within-class Vandermondes has this same value up to sign.
+
+Its ordinary logarithm is at most $o(m^2)$. Indeed expand first
+along the $e$ replacements, at cost $\exp(O_{a,D}(em\log m))$.
+Apply the partial fraction size argument of
+Lemma~\ref{lem:signed-rank} to the remaining minors. Each block
+change has determinant in absolute value $V$, the common
+Vandermonde on a grid of step $D$, including the auxiliary grid.
+For each class $\sum_{t\in i}\log |W(Dt)|=2\log V+O_D(m\log m)$
+by comparing each nonzero index difference with its fixed shift.
+An omitted row costs $O_D(m\log m)$ in logarithm. The $n$ block
+changes and the $n$ normalizations thus cancel the main terms.
+
+\subsection*{Reduction and the remaining cost}
+For $p>2Dm$ the window denominators are units and each $E_i$
+is invertible modulo $p$. On $p\equiv s\bmod D$ use the interval
+oriented from $p(1/2-1/D)+3m/2$ to $p/2-3m/2$.
+Both endpoints lie inside the same open grid cell
+$(p(1/2-1/D),p/2)$. None of the points $-t\bmod p$ lies inside
+this cell: its representative divided by $p$ is
+$\{p^{-1}z_i-t/p\}$, where $p^{-1}z_i$ is a grid point distinct
+from either endpoint and $|t|/p<1/(4D)$.
+Hence for the signed sum $F(Y)$ of $(v+Y/D)^{-1}$ over the
+interval integers $v$, the shift argument of
+Section~\ref{sec:individual} gives $g(t)=F(Dt)-C_i$.
+On multiples $R$ of the pole polynomial $\prod_v(Y+Dv)$ we get
+$B_m R=-q_p(a)R$, since $FR$ is polynomial of degree below $m$
+and $\sum\gamma_i=0$. The codimension is at most the number of
+poles. In the central range where the number is strictly less than
+$m/2$, rank is below $m/2$ if $q_p(a)=0$ and above it otherwise.
+
+For the height, primes not dividing $D$ cost at most
+$(2D+o(1))m^2$ in the weighted valuation loss. Indeed take
+the enlarged matrix with replacements above. Scale each retained
+window column at $p\le2Dm$ by $p^{\lfloor\log_p(2Dm)\rfloor}$.
+The coefficients of the fixed basis and the replacement vectors
+cost at most $O_{a,D}(m)$ in total. Expand by polynomial blocks,
+taking each replacement as a column of the last block.
+For that block expand further along the replacements, losing
+at most $O_{a,D}(em\log m)$ in total: each removed sample
+deletes at most $nm$ pair differences, each of size $O_D(m)$.
+More explicitly, at level $p^j$ the omitted pairs cost at most
+$O_D(e(1+m/p^j))$ by spacing. All other blocks have their
+monomial Vandermonde factors. The original grids have counts
+differing by at most one in every residue modulo $p^j$, so
+convexity gives the claim as in \eqref{eq:signed-mid}.
+The prime number theorem sums the column scalings.
+For $p\mid D$ use $B_m$ directly. A Lagrange denominator in
+$E_i^{-1}$ has valuation at most
+$(m-1)v_p(D)+m/(p-1)$ by the two factorials on either side of
+the node. All remaining entries cost at most $O_{a,D}(\log m)$
+powers each. This proves the stated bound for $H_*$.
+
+Finally on $2D<x<4D$ the gain at Wieferich primes in the selected
+class is $1-|x/D-3|$ in units of $m$, up to $O_{a,D}((1+e)/m)$.
+This triangle has integral $D$ and maximum one. Summing only
+the positive valuations there bounds the weighted sum on
+Wieferich primes by the log numerator, up to the rank and rounding
+errors. Subtract from the all-prime sum in that class and take
+$m$ the largest even integer at most $X/(4D)$.
+The prime number theorem for progressions gives the proposition.
+\hfill$\square$

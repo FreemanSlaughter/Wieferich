@@ -12,3 +12,8 @@ python3 verify_moving.py
 Gram identity at p=1093, m=80 on 15 sampled nodes
 Gram identity at p=3511, m=200 on 32 sampled nodes
 Cost before 2-adic saving 37/8, gain 69/16
+python3 verify_general.py
+33 prescribed-progression matrix tests with nine base/modulus pairs
+a=2, progression 13 mod 20, p=1093, m=18, rank=1, poles=1
+a=2, progression 31 mod 40, p=3511, m=30, rank=2, poles=2
+a=20, progression 1 mod 4, p=281, m=4, rank=2, poles=2
