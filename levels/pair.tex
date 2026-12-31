@@ -1,0 +1,98 @@
+\section{A further positive contribution below the matrix size}
+\label{sec:pair}
+
+For $m/2<p<m$, reflect to $v=1,3,5$. Put $X=p/m$, $\tau=1/X$,
+$r=m-p$, and retain $h,a_i$ from Section~\ref{sec:obstruction}.
+Take $v=1,5$ here and set $\delta_i=-a_i$. The central samples
+are $t_i=x+p\delta_i$, when present, and a translated triple
+uses the three $t_i+p$. Outside $S=\{x:x<ph\}$ let $J$ record
+a complete central triple and $I$ the absence of any $t_i\pm p$.
+Inside $S$ let $B$ record two complete triples and $E$ the absence
+of either complete triple, meaning neither is complete.
+
+For reference, let $\ell=\min a_i$, $u=\max a_i$ and write
+$[x]_0^h=\min(h,\max(0,x))$. Up to $O(1/p)$, the sizes of
+$J,I,B,E$ divided by $p$ are
+\begin{align*}
+ j&=(\min(1,\ell+\tau/2)-\max(h,u-\tau/2))_+,\\
+ i_0&=(\min(1,1+\ell-\tau/2)-\max(h,u-1+\tau/2))_+,\\
+ b_0&=(l_0-r_0)_+,\quad e_0=(r_0-l_0)_+,\quad
+ l_0=[\ell+\tau/2-1]_0^h,\quad r_0=[u-\tau/2]_0^h .
+\end{align*}
+Define
+\begin{align*}
+ N_v(X)&=\max(X i_0,X(1+j+b_0)-1),\\
+ P_v(X)&=\max(0,X(1+j-e_0)-1,X(1+j+i_0)-1-N_v(X)),\\
+ P_v^+(X)&=\max(P_v(X),X(1+j+b_0+i_0)-1-N_v(X)).
+\end{align*}
+Set all three functions to zero for $v=3$.
+
+\begin{proposition}\label{prop:pair}
+For $q_p(7)=0$ there are at least $mP_v^+(X)-O(1)$ positive
+exponents in the binomial lattice.
+\end{proposition}
+
+\begin{proof}
+The
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/compensation/middle.tex}
+{earlier intermediate-prime argument} gives the signed estimate
+$-m+mN_v+mP_v-O(1)$ when counting each positive exponent once.
+Together with Proposition~\ref{prop:obstruction} this gives the
+$P_v$ bound. We strengthen the pairing in that argument.
+
+Write $P_i=A_i+W B_i$ in the enlarged system, with degrees
+$<p,<r$ respectively in the two layers. The weighted sums of the
+$A_i$ and of the $B_i$ vanish. Put
+$L=\sum\lambda_i\delta_i B_i$ and let $\mathcal R_i(t)$ denote
+the row $P_i(t)+p g(t)R(t)$. Modulo $p$ form the rows
+\[
+ \begin{cases}
+ \sum_i\lambda_i\mathcal R_i(t_i),&x\in J,\\
+ \displaystyle\frac1{2-h}\sum_i\lambda_i
+  \big((\delta_i+1)\mathcal R_i(t_i+p)
+               -(\delta_i+h)\mathcal R_i(t_i)\big),&x\in B .
+ \end{cases}
+\]
+Both give $L(x)$. For the second row this follows because the
+central and translated principal parts are $1/(\delta_i+h)$
+and $1/(\delta_i+1)$. The two $R$ terms differ by the same
+top-layer evaluation on every grid, which cancels. In the $P_i$
+terms the central weighted sum contributes $(1-h)L(x)$ and the
+translated increment contributes $L(x)$.
+
+Taking combinations annihilating polynomials of degree $<r$ gives
+at least $|J|+|B|-r$ independent left kernel vectors by disjoint
+supports. On the right set $P_i=0$ and $R=U$ of degree $<p$,
+with values supported on $I$ modulo $p$. This gives $|I|$
+independent right kernel vectors since their only samples on $I$
+are unmarked. Lift $U$ arbitrarily in degree $<p$.
+At $J$ the weighted row vanishes modulo $p^2$ on these inputs
+by $\sum\lambda_i=\sum\lambda_i C_i=0$ modulo $p$.
+At $B$ we have $U(x)=0\bmod p$. Thus the regular parts disappear
+and the second row reduces modulo $p^2$ to
+\[
+ \frac{1}{2-h}\sum_i\lambda_i\big(U(t_i+p)-U(t_i)\big)
+ \equiv \frac{pU'(x)}{2-h}\sum_i\lambda_i=0.
+\]
+This step allows the use of both triples on $B$.
+
+The pairing of left and right kernels, dividing the lifted matrix
+product by $p$ before reduction, has left radical of dimension
+equal to the number of exponents at least two in the integral
+system, by Smith form. These are exactly the positive exponents
+of $B_m$. The left subspace just found pairs to zero with the
+right subspace, so the dimension is at least
+$|J|+|B|-r+|I|-\nu_p$. Applying Proposition~\ref{prop:obstruction}
+proves the claim.
+\end{proof}
+
+For $v=1$ this leaves the area unchanged. For $v=5$ the increase
+is supported on $7/12<X<7/9$. In fact
+\[
+ P_5^+-P_5=\big(\min(12X/7-1,\ X/14,\ 1-9X/7)\big)_+.
+\]
+The breakpoints of the two ramps are $14/23,14/19$.
+Direct integration, or the trapezoids in \texttt{check\_balance.py},
+gives an average improvement of $245/94392$ over the three pairs.
+As in Section~\ref{sec:obstruction}, one checks the maxima on each
+piece first at the endpoints and then at the midpoint by convexity.

@@ -1,0 +1,335 @@
+\section{Exact valuation at orders with relative gaps tending to zero}
+\label{sec:mesh}
+
+We strengthen the exact valuation in Section~\ref{sec:seven-exact}.
+Write $v=v_7$, with $v(0)=+\infty$. For a matrix $B$ let
+$v(B)$ denote the minimum of its entry valuations. Let
+\[
+ H_n=\left(\frac1{i+j+1}\right)_{0\le i,j<n},
+ \qquad
+ M_n=\left(\frac{1-2(-1)^{i+j}}{i+j+1}\right)_{0\le i,j<n}.
+\]
+
+\begin{theorem}\label{thm:mesh}
+Take $m=2n$, $h=v(n)$ and $L=\lfloor\log_7(m-1)\rfloor$.
+Suppose $4h>3L$. In the notation of
+Section~\ref{sec:seven-exact}, with $D_j$ from the exceptional
+term, the determinant of the three signed grids satisfies
+\begin{equation}\label{eq:mesh}
+ v(\det B_m)=2v(\det H_n)-
+     \sum_{j=0}^{n-1} v(D_{n+j}/D_j)
+       =-\frac7{24}m^2+O(m\log m).
+\end{equation}
+The matrix is nonsingular and all Smith exponents are at most $L-2h$.
+For every sufficiently large real $R$ such an order $m$ occurs in
+$[R-O(R^{3/4}),R]$.
+\end{theorem}
+
+For the last assertion take the largest multiple of
+$2\cdot7^{1+\lfloor(3/4)\log_7 R\rfloor}$ at most $R$.
+In particular every sufficiently large scale can be approximated
+by orders where seven incurs its full cost and all exponents there
+are strictly negative. The theorem does not bound the possible
+positive contribution at orders outside its hypothesis.
+
+\subsection*{A moment calculation}
+
+\begin{lemma}\label{lem:mesh-moment}
+For every $n\ge1$, $M_n$ is nonsingular,
+$v(M_n^{-1})\ge v(n)$, and $v(\det M_n)=v(\det H_n)$.
+\end{lemma}
+\begin{proof}
+For either moment sequence write $G_n$ for its $n$ by $n$ matrix
+and $R_n$ for its $n$ by $n+1$ matrix, both indexed from zero.
+We compare the valuations of $\det G_n$ and the minima of the
+valuations of the maximal minors of $R_n$, taking both numbers
+to be zero for $n=0$.
+
+We describe an induction for $M$. At size $q$ we will have
+$G_q^{-1}$ integral and a primitive polynomial $P_q$ of degree $q$
+whose coefficient vector spans the right kernel of $R_q$.
+Here primitive means integral at seven with at least one unit
+coefficient. We require that $P_q(1)$ and $P_q(-1)$ are units with
+\[
+ t=P_q(1)^2/P_q(-1)^2\bmod7\quad\text{in }\{1,4\}.
+\]
+Use $P_0=1$ at the start.
+
+Write $n=7q+r$, $0\le r<7$. For either matrix at size $n$
+group the rows and columns by the index modulo seven. A row
+class $a$ and column class $b$ have an integral block unless
+$a+b=6$, in which case their block is $1/7$ times a moment
+matrix of the same type, since $7$ is odd.
+There are $q+1$ rows in classes $a<r$ and $q$ in the others.
+The same rule holds for the columns of $G_n$. For $R_n$ use
+$b\le r$ instead. Hence the blocks with $a+b=6$, after
+removing $1/7$, are square matrices $G_q,G_{q+1}$ or
+rectangular matrices $R_q,R_q^{\mathsf T}$.
+
+In a rectangular block make a unimodular change on its longer
+side with last vector the coefficients of $P_q$. This leaves
+a square block and one zero column or row. The square block
+has determinant valuation the minimum for the maximal minors
+of $R_q$, by invariance under the change. Its inverse is integral since before the change an integral right inverse of $R_q$ is obtained
+by appending a zero row to $G_q^{-1}$, and one can transpose this
+argument. The resulting square blocks for $a+b=6$, including
+their factors $1/7$, have inverses of valuation at least one.
+All needed smaller sizes are available by induction. When $n=1$
+there is no $G_{q+1}$ block.
+
+Gather these square blocks along a diagonal by permutations.
+The submatrix they occupy differs from their direct sum by
+an integral matrix. Thus it has the same determinant valuation
+and inverse of valuation at least one. Eliminate it by integral
+row and column operations. The remaining block modulo seven
+is unchanged by elimination. For $G_n$ its row and column classes
+are $0,\ldots,u-1$, $u=\min(r,7-r)$.
+For $R_n$ the residual classes are $0,\ldots,d-1$ on the rows
+and $0,\ldots,d$ on the columns, $d=\min(r,6-r)$.
+These lists follow by matching each class with its complement
+in six and keeping the extra index on each longer side.
+
+The remaining vectors before elimination are $X^aP_q(X^7)$
+and $X^bP_q(X^7)$. For these pairs $a+b<6$. Thus their
+entries modulo seven after division by $P_q(-1)^2$ are
+\[
+ U_{ab}=\frac{t-2(-1)^{a+b}}{a+b+1}.
+\]
+The table gives the leading square determinants for
+$u=1,2,3$ and the monic right kernel polynomials $Q_d(X)$
+in the rectangular cases $d=1,2,3$. Take $Q_0=1$.
+\[
+\begin{array}{c|ccc|lll}
+ t&1&2&3 & Q_1& Q_2& Q_3\\ \hline
+ 1&6&1&5& X+5&X^2+2X+5&X^3+6X+1\\
+ 4&2&4&2& X+2&X^2+5X+5&X^3+6X+6
+\end{array}
+\]
+In particular the square residual block has integral inverse and
+the rectangular one has a unit maximal minor. In the latter case
+a primitive kernel polynomial satisfies
+$P_n(X)\equiv P_q(X^7)Q_d(X)$ up to a nonzero scalar modulo seven,
+since the eliminated coordinates of a primitive lift are divisible
+by seven. It has degree $n$ over $\QQ_7$ since $G_n$ is nonsingular.
+The table shows that its endpoint values are units and that
+$t(Q_d(1)/Q_d(-1))^2$ again lies in $\{1,4\}$. This proves the
+induction. When $7\mid n$ all square blocks in $G_n$ are
+$G_{n/7}/7$ with no extra indices, so the inverse bound improves
+by one at each successive factor of seven.
+
+For $H$ the same elimination applies. Its inverse is integral by
+the Cauchy inverse formula, or the induction above with residual
+entries $1/(a+b+1)$. Indeed the primitive kernel polynomial
+at size $q$ can be taken as
+\[
+ \frac1{q!}\left(\frac{d}{dX}\right)^q(X^q(X-1)^q).
+\]
+It has integral coefficients, equals one at $X=1$ and is orthogonal
+to the lower powers on $[0,1]$ by integration by parts.
+The residual square determinants of order at most three are units
+by the Cauchy formula, also giving a unit maximal minor in the
+rectangular case. In both inductions the two valuation statistics
+therefore obey the same recursion. Sum the smaller
+square determinant valuations or rectangular minima over the
+matched blocks and subtract one per matched index because of
+the factor $1/7$. The residual blocks add zero. For a rectangular
+matrix this follows by taking all the matched columns after
+elimination, as any nonzero maximal minor must do. This proves
+the equality of determinant valuations.
+\end{proof}
+
+\subsection*{The upper right block}
+
+In the common basis $W^{(8)}$ of Section~\ref{sec:seven-exact}
+put $Y=X-x_8$. Let $C$ denote the block of $B_m$ with row
+degrees below $n$ and column degrees from $n$ through $2n-1$.
+Permutations of its rows or columns will not matter.
+
+\begin{lemma}\label{lem:mesh-upper}
+Under the hypothesis of Theorem~\ref{thm:mesh},
+\[
+ v(\det C)=v(\det H_n),\qquad v(C^{-1})\ge 2h-L.
+\]
+\end{lemma}
+\begin{proof}
+We first give a controlled replacement of the arithmetic grids
+by Taylor expansions. For any integer $l\ge1$ we have
+\begin{equation}\label{eq:mesh-falling}
+ \prod_{a=0}^{l-1}(Z-7a)\equiv Z^l\pmod{7^{1+v(l)}}
+\end{equation}
+coefficientwise. It suffices to prove this for lengths $7^j$,
+since translates by a multiple of $7^{1+j}$ do not affect
+that congruence. For the step from $7^j$ to $7^{j+1}$ split
+the product into seven translates by $b7^{1+j}$,
+$0\le b<7$. Their product equals the seventh power of the
+first polynomial modulo $7^{2+j}$, by expansion and
+$7\mid\sum b$. Raising the inductive congruence to the
+seventh power gives the claim.
+
+The terms on grid 8 have zero upper right block. For $i=2,10$
+put $d=x_i-x_8$ and $A=A_r-x_8$ for the endpoint in question.
+All $d-A$ are units. Write $W_j=W_j^{(i)}$.
+Modulo a matrix divisible by seven, the grid operator is
+multiplication by
+\[
+ L_{d,A}(Y)=\sum_{l=1}^{m-1}
+       \frac{(-1)^{l-1}(Y-d)^l}{l(d-A)^l}
+\]
+followed by remainder modulo $W_m$. In fact
+\[
+ W_{j+l}\equiv (Y-d)^l W_j,\qquad
+ D_{j+l}/D_j\equiv(d-A)^l\pmod{7^{1+v(l)}}
+\]
+by \eqref{eq:mesh-falling}, with the obvious extension of the
+products to larger indices. This proves the assertion from
+\eqref{eq:seven-cauchy}, including when $j+l\ge m$, since then
+$W_{j+l}$ reduces to zero. The diagonal window entries are
+divisible by seven.
+
+We may replace $A_c-x_8$ by zero at a cost divisible by seven,
+since it is divisible by seven and taking an $l$th power of
+two congruent units improves the congruence by $v(l)$.
+Use $A=A_b-x_8$ from now on. Replacing $W_m$ by $(Y-d)^m$
+costs an error of valuation at least $1+h-L$ by
+\eqref{eq:mesh-falling}, as the multiplication has entries of
+valuation at least $-L$ and remaindering by a monic polynomial
+uses only integral polynomial operations in its coefficients.
+The original high input space has basis $W_n^{(8)}$ times
+a monic integral basis of degrees below $n$. Use monomials
+for the latter by a unimodular change. Low output means remainder
+modulo $W_n^{(8)}$, likewise expressed in monomials.
+Replacing $W_n^{(8)}$ by $Y^n$ at both occurrences costs the
+same error. Thus up to unimodular changes and this error we
+can use high inputs divisible by $Y^n$, take the indicated Taylor
+remainders and keep the output modulo $Y^n$.
+
+Make the change $T=Y/(Y-A)$ on polynomials of degree $<m$,
+mapping $P(T)$ to $(Y-A)^{m-1}P(T)$. It is unimodular since
+$A$ is a unit, and preserves the respective high subspaces and
+therefore the corresponding output quotients. At $Y=d$ it
+identifies the Taylor quotient with the one at $T=u_i=d/(d-A)$,
+since $d-A$ and the derivative of the change are units.
+In these coordinates the endpoint difference
+$L_{d,A}-L_{d,0}$ is the formal expansion of $-\log(T/u_i)$
+through order $m-1$ in $T-u_i$. This identity of series follows
+by differentiating and comparing constant terms.
+
+For an input $T^j$, $j\ge n$, its coefficient at degree $a<n$
+after this operation is
+\[
+ -(-1)^{j-a}
+ \frac{j!(m-1-j)!}{a!(m-1-a)!}\frac{u_i^{j-a}}{j-a}.
+\]
+Indeed expand $(T/u_i)^z$ at $T/u_i=1$ through degree $m-1$,
+differentiate in $z$ at $j$, and multiply by $-u_i^j$.
+Before differentiation the coefficient at degree $a$ in $T/u_i$
+is
+$(-1)^{m-1-a}\binom za\binom{z-a-1}{m-1-a}$
+by the alternating binomial sum.
+
+Reverse the rows, so $a=n-1-b$, and put $j=n+c'$.
+After unit row and column factors and the two factorial diagonals,
+the weighted sum for the grids $2,10$ is the matrix with entries
+\[
+ \frac{1+2(u_2/u_{10})^{b+c'+1}}{b+c'+1},
+ \qquad 0\le b,c'<n.
+\]
+Here $u_2\equiv-3$, $u_{10}\equiv1/5$ modulo seven.
+Their ratio is $-1$ modulo seven, so this matrix differs from
+$M_n$ by a matrix divisible by seven. Lemma~\ref{lem:mesh-moment}
+gives the same determinant valuation as $H_n$ and inverse
+valuation at least $h$. The factorial diagonals cancel in the
+determinant, since $a!(m-1-a)!$ is unchanged by reflection.
+In an inverse entry they cost at most $L-h$ powers, since
+$v\binom{m-1}{j}\le L-h$ for all $j$. This follows from the
+factorial formula, whose contributions vanish for powers of
+seven dividing $m$. The inverse thus has valuation at least
+$2h-L$. The previously discarded error of valuation $1+h-L$
+does not affect either conclusion, since $1+3h-2L>0$.
+\end{proof}
+
+\subsection*{Recovering the determinant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mesh}]
+Use the common basis $W^{(8)}$ and reverse the order of the first
+$n$ rows and columns. Use the exceptional products $D_j$ to form
+the two diagonal matrices
+\[
+ S_{uu}=D_{n+u}/D_n,\qquad T_{jj}=D_n/D_{n-1-j},
+ \qquad 0\le u,j<n .
+\]
+Their entry valuations are at least $u$ and $j+1$ respectively.
+Scale the last $n$ rows by $S$ and the first $n$ columns by $T$.
+In block notation the result is
+\[
+ \begin{pmatrix} A&C\\ P+S E T&D\end{pmatrix},\qquad
+ P_{uj}=-6\frac{(-1)^{u+j}}{u+j+1},
+\]
+where $C$ is as in Lemma~\ref{lem:mesh-upper}.
+By \eqref{eq:seven-cauchy} we have
+\[
+ A=T K+E_1 T,\qquad D=K' S+S E_2,
+ \qquad v(E),v(E_1),v(E_2)\ge-L.
+\]
+Here $K_{aj}$ vanishes for $j<a$ and $K'_{ub}$ vanishes for
+$u<b$. Above its diagonal $K_{aj}$ has valuation $-v(j-a)$. Below its diagonal $K'_{ub}$ has valuation $-v(u-b)$.
+Both diagonals have valuation at least $-L$, since the odd
+numerators of twice the exceptional window denominators have
+absolute value at most $m-1$.
+
+Put $J=P^{-1}$. The Cauchy inverse formula gives
+\[
+ v(J_{ju})\ge 2h-v(j+u+1).
+\]
+Indeed up to a unit the entry is $n^2/(j+u+1)$ times
+$\binom{n+j}{j}\binom{n-1}{j}\binom{n+u}{u}\binom{n-1}{u}$.
+To undo the scalings we will use the bounds
+\begin{equation}\label{eq:mesh-products}
+ \begin{split}
+ v(TJS)&\ge 2h,\\
+ v(AJS),\ v(TJD)&\ge 2h-L,\\
+ v(AJD)&\ge 2h-2L .
+ \end{split}
+\end{equation}
+For the first use $j+u+1\ge v(j+u+1)$.
+In $T K J S$ the possible denominator valuations
+$v(j-a)$ and $v(j+u+1)$ are at most $L$ each when $j>a$.
+The smaller is at most $v(a+u+1)$, absorbed by $T_{aa}S_{uu}$.
+When $j=a$ use $L$ on the diagonal and absorb $v(a+u+1)$
+as before. This proves the second bound on the left, and the
+other follows by transposition. For $T K J K' S$, at most
+two of the three denominator costs need to be charged at $L$.
+Indeed
+\[
+ (j+u+1)-(j-a)-(u-b)=a+b+1,
+\]
+so the smallest valuation among the nonzero arguments on the
+left is at most $v(a+b+1)$. This is absorbed by $T_{aa}S_{bb}$.
+For a zero argument charge the corresponding diagonal at $L$.
+All terms involving $E_1,E_2$ now follow from the preceding bounds.
+
+Since $2h>L$, $P+S E T$ has the same determinant valuation as
+$P$ by the first bound and $\det(I+AB)=\det(I+BA)$.
+Its inverse
+\[
+ J_*=J-J S E(I+T J S E)^{-1}T J
+\]
+satisfies all three estimates \eqref{eq:mesh-products} with
+$J_*$ in place of $J$, by substitution. In particular
+$C_*=C-AJ_*D$ has determinant valuation $v(\det H_n)$ and
+$v(C_*^{-1})\ge2h-L$ by Lemma~\ref{lem:mesh-upper}, since
+$(2h-L)+(2h-2L)>0$.
+Block elimination and reversal of the scalings prove
+\eqref{eq:mesh}. For the asymptotic use
+$v(D_j)=(7/6)j+O(\log m)$ and
+$v(\det H_n)=O(m\log m)$ by the Cauchy formula.
+
+Finally for an integral right hand side $(f,g)$, solve the
+scaled system with right hand side $(f,Sg)$ and solution
+$(u,w)$. Then
+\[
+ w=C_*^{-1}(f-AJ_*Sg),\qquad Tu=TJ_*Sg-TJ_*Dw.
+\]
+Thus the original solution $(Tu,w)$ has valuation at least
+$2h-L$. This proves the Smith bound.
+\end{proof}

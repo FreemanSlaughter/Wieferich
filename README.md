@@ -22,7 +22,9 @@ For base 3 the [height and progressions draft](output/pdf/height.pdf) gives more
 
 ## Positive valuations at base seven
 
-The [positive valuations draft](output/pdf/compensation.pdf) counts the Smith exponents of a three-grid determinant in a range of base-7 Wieferich primes. At $p=491531$ and matrix size $140000$, every nonzero minor of codimension $e$ has valuation at least $70001-e$ for the stated choice of grids. The signed valuation estimate for density still has a gap of **0.532472**. The draft also improves the height criterion for any fixed base and prescribed reduced progression with grid denominator at least eight. Both density problems remain open here. See the [proofs and reproduction instructions](compensation/) and [verification log](compensation/verification.txt).
+The [Smith levels and sparse harmonic grids draft](output/pdf/levels.pdf) reduces the gap in the signed base-seven comparison from **0.532472 to 0.529876**. An additional pairing supplies the improvement. The new counts also show why further gains from counting each positive exponent once are limited. At the prime 7 itself, all exponents are strictly negative on a sequence of matrix sizes with relative gaps tending to zero.
+
+For the [earlier three-grid example](output/pdf/compensation.pdf) at $p=491531$, $m=140000$, $s=5$, the new argument gives at least **104881 Smith exponents exactly one**. For arbitrary fixed bases and reduced progressions, fewer grids lower the asymptotic leading coefficient in the height bound from $51/128$ to $2015/6912$. Positive lower density at seven and the general progression problem remain open here. See the [proofs and reproduction instructions](levels/) and [verification log](levels/verification.txt).
 
 ## Upper bounds for Wieferich primes
 

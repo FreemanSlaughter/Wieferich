@@ -1,0 +1,157 @@
+\section{The prime seven on three infinite subsequences}
+\label{sec:seven-exact}
+
+Continue with $B_m$ and the monomial coordinate $X=7(t-1/2)$
+of the introduction. Use the Smith exponents in increasing
+order, with $+\infty$ allowed. Put $S_7(B_m)$ equal to the sum
+of the absolute values of the negative exponents.
+
+\begin{theorem}\label{thm:seven-exact}
+For every even $m$ and every unit $s\bmod14$,
+\[
+ S_7(B_m)=\frac7{24}m^2+O(m\log m).
+\]
+More precisely, for $1\le l\le m/2$ the sum of the negative
+parts among the first $l$ exponents is
+$(7/6)l(m-l)+O(m\log m)$.
+For $k=7^h$, $h\ge0$, and $m=2e k$ with $e=1,2,3$,
+the matrix is nonsingular and
+\begin{equation}\label{eq:seven-exact}
+ v_7(\det B_m)=-mh-e^2 k\left(k+\frac{k-1}{6}\right).
+\end{equation}
+Every Smith exponent on these subsequences is at most $-h$.
+\end{theorem}
+
+In particular, on these subsequences the cost $(7/24)\log 7$
+in the product formula is attained to leading order, without
+any compensation by positive exponents at seven.
+
+\begin{proof}
+For a grid $i$ write $x_i=7(-m/2+z_i-1/2)$ for its first
+node in $X$. Fix an endpoint $r=b,c$ and let $A_r=7(r-1/2)$.
+Use the monic basis
+\[
+ W_j^{(i)}=\prod_{n=0}^{j-1}(X-x_i-7n),\quad
+ \alpha=1+(x_i-A_r)/7,\quad
+ D_j=7^j\prod_{n=0}^{j-1}(\alpha+n),\qquad 0\le j<m.
+\]
+The basis change is unimodular at seven. On this grid the operator
+interpolating multiplication by $G(t,r)$ is lower triangular in
+this basis. Its diagonal entries are the window values at successive
+nodes, and its entry in row $u$, column $j$ for $u>j$ is
+\begin{equation}\label{eq:seven-cauchy}
+ \frac{(-1)^{u-j-1}}{u-j}\frac{D_j}{D_u}.
+\end{equation}
+Indeed, writing $g(n)=G(-m/2+z_i+n,r)$, the signed window gives
+$g(n+1)-g(n)=1/(n+\alpha)$, also across zero. At the nodes,
+$W_j^{(i)}=7^j j!\binom{n}{j}$. With $\Delta$ the forward difference,
+the Newton coefficient at degree $u\ge j$ of
+$\binom nj g(n)$ is $\binom uj\Delta^{u-j}g(j)$.
+For $u>j$ the last difference equals
+$(-1)^{u-j-1}(u-j-1)!/\prod_{n=j}^{u-1}(\alpha+n)$,
+proving \eqref{eq:seven-cauchy}.
+
+Call the term $(i,r)=(8,c)$ exceptional. Here $z_8-c=\pm1/2$.
+At all other pairs, $x_i-A_r$ is a unit at seven, so all $D_j$
+are units and all the entries cost at most $O(\log m)$ powers.
+Use $W^{(8)}$ as common basis and reserve $D_j$ for the exceptional
+term. Then $v_7(D_j)=(7/6)j+O(\log m)$ by counting multiples of
+powers of seven in the odd progression $2(\alpha+n)$.
+
+For the first assertion, the bottom left $l\times l$ block of
+the exceptional term with $l\le m/2$ has determinant valuation
+$-(7/6)l(m-l)+O(m\log m)$. Indeed, removing the row and column
+factors in \eqref{eq:seven-cauchy} leaves the Cauchy matrix
+$1/(u-j)$ up to signs. Its determinant has valuation $O(m\log m)$
+by the Cauchy formula. Each of the two Vandermondes has valuation
+$l^2/12+O(m\log m)$ by the factorial formula, and the denominator
+product has valuation $l^2/6+O(m\log m)$ by counting multiples
+on each row. Conversely, for any $l$ the negative valuation of an
+$l$-minor of the exceptional term is at most
+$(7/6)l(m-l)+O(m\log m)$ by the same row and column factors,
+since the remaining entries cost $O(\log m)$ powers each.
+For any matrix, the largest negative valuation of a minor of
+order at most $l$, allowing the empty minor, is the sum of the
+negative parts among its first $l$ exponents. Adding a matrix
+whose entries cost $O(\log m)$ powers changes this quantity by
+at most $O(m\log m)$, by multilinearity and Laplace expansion in
+both directions. The exceptional weight $-6$ is a unit. This proves
+the first assertion about $S_7$ and gives the same estimate
+$(7/6)l(m-l)+O(m\log m)$ for the sum of the negative parts
+when $l\le m/2$.
+
+\paragraph{The exact subsequences.}
+Set $n=ek=m/2$. In the common basis multiply the entire matrix by
+$k$, then multiply row $u\ge n$ by $D_u/D_n$ and column $j<n$
+by $D_n/D_j$. These last factors are integral at seven, and those
+on the first $n$ columns are divisible by seven. We show that
+the resulting matrix is invertible over $\ZZ_7$.
+
+For the exceptional term the diagonal entries before scaling
+have valuation at least $-h$ since each window denominator is
+a half-integer of absolute value $<ek$ and $2ek<7k$.
+In \eqref{eq:seven-cauchy}, $k/(u-j)$ is integral since
+$0<u-j<7k$. After the row and column scalings the remaining
+$D$-factor is $D_n/D_u$ if $u<n$, $D_j/D_n$ if $j\ge n$,
+and one in the bottom left block. This proves integrality,
+vanishing of the top left block modulo seven and invertibility
+of the bottom left block modulo seven. Indeed
+only $u-j$ divisible by $k$ survives there. Grouping by the
+remainder modulo $k$ gives $k$ copies of
+\[
+ \left(-6\frac{(-1)^{a-b-1}}{a-b}\right)_{
+          e\le a<2e,\ 0\le b<e}.
+\]
+Each is invertible over $\mathbb F_7$ by the Cauchy formula,
+as $2e\le6$. The top right block of the exceptional term is zero.
+
+For each other term the initial multiplication by $k$ already
+gives an integral matrix, by \eqref{eq:seven-cauchy} and the fact
+that the nonexceptional window values are divisible by seven. Thus these terms
+vanish modulo seven in the first $n$ columns. It remains to compute
+their top right block, unaffected by the row and column scalings.
+
+Work modulo seven and write $Y=X-x_8$, $d=x_i-x_8$ and
+$A=A_r-x_8$. The basis $W^{(i)}_j$ reduces to $(Y-d)^j$.
+Put $Z=Y^k$ so $(Y-d)^k=Z-d$.
+In grid $i$ the scaled operator shifts by $qk$ positions with
+coefficient
+\[
+ \frac{(-1)^{q-1}}{q(d-A)^q},\qquad 1\le q<2e,
+\]
+discarding positions $\ge m$. These are all its nonzero entries by \eqref{eq:seven-cauchy}, since $D_j/D_{j+qk}\equiv(d-A)^{-qk}$
+for this grid with $k=7^h$. Equivalently, on
+$Y^j\mathbb F_7[Z]_{<2e}$, $0\le j<k$, it acts by multiplying
+the polynomial in $Z$ by
+\[
+ \sum_{q=1}^{2e-1}\frac{(-1)^{q-1}(Z-d)^q}{q(d-A)^q}
+ \quad\text{modulo }(Z-d)^{2e}.
+\]
+Indeed $Y^j$ is a combination of powers of $Y-d$ of degree
+less than $k$, so truncation is the same in every such position.
+
+The term $(8,b)$ has $d=0$ and contributes nothing to the top
+right block. The two other grids have $d=3s,-s$, respectively,
+and $A_b-x_8=4s$, $A_c-x_8=0$ in the field. Substitution
+$Z=sZ'$ reduces the computation to $s=1$ by invertible diagonal
+changes. At $s=1$ take the coefficients of $1,\ldots,Z^{e-1}$
+on the inputs $Z^e,\ldots,Z^{2e-1}$, with the indicated endpoint
+difference and grid weights $-4,-2$. For $e=1,2,3$ this gives,
+respectively,
+\[
+ (4),\qquad
+ \begin{pmatrix}3&3\\2&4\end{pmatrix},\qquad
+ \begin{pmatrix}0&1&3\\1&2&6\\2&0&2\end{pmatrix}.
+\]
+Their determinants are $4,6,5$ modulo seven.
+Thus both off-diagonal blocks of the scaled matrix are invertible
+modulo seven and its top left block is zero there.
+
+Undoing the scalings yields \eqref{eq:seven-exact}. Indeed each
+$D_{n+j}/D_j$, $0\le j<n$, has valuation
+$e(k+(k-1)/6)$, since the $n$ consecutive odd numerators have
+absolute value $<7k$ and exactly $n/7^a$ are divisible by $7^a$
+for $1\le a\le h$. The inverse of the original matrix is $k$
+times a product of integral matrices, so all exponents are
+at most $-h$.
+\end{proof}

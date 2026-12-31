@@ -1,0 +1,168 @@
+Assume the hypotheses of Proposition~\ref{prop:exact}. Among the
+$m-|S|$ positive or infinite exponents of $B_m$, at most $10$
+are $\ge2$, including infinite ones. The bound does not need
+$q_2=(7^{p-1}-1)/p^2\bmod p$ to be nonzero.
+In particular for $p=491531$, $m=140000$, $s=5$ at least $104881$
+exponents are exactly one. This bounds their count only. A bounded
+number of much larger exponents could still matter.
+
+\paragraph{A shifted pole sum.}
+Use half-integer coordinates $x=t+pa_i$, where
+$a_i=i/14$ and $h=1/14$. As $|t|<p/7$, all $x$ lie in $(0,p)$.
+Write $S_0=\{p/2-r:r\in S\}$, $K_0=\{p/2-r:r\in\mathcal K\}$,
+$D_0=S_0\setminus K_0$. They consist of consecutive half-integers,
+of sizes $a,k,d$ respectively. Put
+\[
+ A(T)=\prod_{z\in S_0}(T-z),\quad D(T)=\prod_{z\in D_0}(T-z),
+ \quad \widetilde A(T)=A(T+ph),\quad
+ \widetilde F=\widetilde A'/\widetilde A .
+\]
+Define $W(b)=\sum_{0<n<pb}1/(n-pb)$ over integers and
+$C_i^*=W(a_i)-W(a_i-h)$. At every sample, even a marked one,
+\[
+ g(t)\equiv\widetilde F(t)-C_i^*+ph\,H(x)\pmod{p^2},
+ \qquad H(x)=\sum_{0<n<x} n^{-2}\pmod p.
+\]
+Indeed the two windows use the summands $1/(n-pa_i)$ and
+$1/(n-p(a_i-h))$, with respective upper endpoints $x,x-ph$
+and lower endpoints $pa_i,p(a_i-h)$. Split the second oriented sum
+at $x$. The difference on $0<n<x$ gives $ph H(x)$, and the
+interval $x-ph<n<x$ contributes $\widetilde F(t)$ exactly
+on putting $n=x-z$. This includes $n=0$ if it occurs.
+Since $W(b)\equiv H_p(b)\bmod p$ we have
+$\sum_i\lambda_i C_i^*\equiv0\bmod p$. Let
+$\beta=\sum_i\lambda_i C_i^*/(ph)\bmod p$.
+
+\paragraph{A rational interpolation problem.}
+The number of exponents $\ge2$ is the dimension of the reductions
+of integral polynomials $R_*$ of degree $<m$ for which
+$B_m R_*\in p^2\ZZ_p[T]$. By Proposition~\ref{prop:exact} the
+analogous space for divisibility by $p$ has dimension $m-a$
+and consists of multiples of $A$ modulo $p$. Indeed the inputs
+$\widetilde A Z$ for $\deg Z<m-a$ give this first divisibility
+directly from the shifted sum. Thus write
+$R_*=\widetilde A Z+pV$ with integral coefficients, $\deg V<m$,
+and set $R=R_*\bmod p$.
+Write $Q_i$ for the grid interpolant of $gR_*$. It is integral,
+as $R_*$ vanishes modulo $p$ on the marked residues.
+The polynomials
+\[
+ N_i=Q_i-\widetilde A'Z+C_i^*R_*
+\]
+are divisible by $p$ on grids $10,8$ by the formula for $g$,
+and hence coefficientwise there by unimodularity.
+Since $\sum\lambda_i N_i=B_mR_*+(\sum\lambda_i C_i^*)R_*$,
+the same holds on grid 2. At its marked samples the congruence
+$N_2(t)\equiv p\widetilde F(t)V(t)\bmod p$ now gives $V(z)=0$
+modulo $p$ on $K_0$, since $p\widetilde F(t)$ is a unit there.
+
+Over $\Fp(T)$ put $Y_i=N_i/(ph)-(A'/A)V/h$ by reducing
+the two terms. These functions have at most simple poles on $D_0$,
+the same principal parts for all $i$, and grow at infinity with
+degree $<m$. They satisfy
+\[
+ \sum_i\lambda_i Y_i=\beta R,\qquad
+ Y_i(x)=H(x)R(x)\quad(x\in X_i),
+\]
+where $X_i$ are the unmarked grid residues represented by $x$.
+These are consecutive, of sizes $m-k,m,m$, and avoid $S_0$.
+Also $X_2$ is disjoint from the other two by Proposition~\ref{prop:exact}.
+It suffices to bound the dimension of the space $\mathcal V$ of
+all such tuples with $A\mid R$, $\deg R<m$.
+
+\paragraph{Determinants and translation.}
+Over $\Fp(T)$ the tuples span a space of rank at most two.
+Indeed take three tuples as rows in the coordinates $R,Y_2,Y_{10}$.
+Their determinant multiplied by $D/A$ is a polynomial
+of degree at most $3m-3+d-a=3m-k-3$.
+The common principal parts give this by subtracting the two
+$Y$ columns and factoring $A$ from the first column.
+It vanishes on the $3m-k$ grid samples with multiplicity.
+At a point of $X_{10}\cap X_8$ the two evaluation constraints
+are independent because $\lambda_2\ne0$, so the determinant
+has order at least two there. Hence it vanishes identically.
+
+Consider the invertible semilinear operation
+\[
+ \mathcal T(R,Y_i)=
+ \left(R(T+1),\ Y_i(T+1)-\frac{R(T+1)}{(T+1/2)^2}\right).
+\]
+It maps a subspace $\mathcal V_0\subset\mathcal V$ of codimension
+at most five back into $\mathcal V$. In fact $1/2$ already
+belongs to $S_0$, so $R(1/2)=0$. The only possible unwanted pole
+after translation is at $-1/2$. There the second term of the
+transformation has at most a simple pole, and the translated
+$Y_i$ have identical principal parts. Cancel their common residue
+in the difference by one linear condition. Indeed $D_0$ is an initial segment of $S_0$, possibly empty. None of the $X_i$ contains $-1/2$ as all their representatives
+are below $6p/7$. Impose one more condition that $R(T+1)$ vanish
+at the last element of $S_0$. The root conditions then hold by
+consecutiveness. At nonterminal samples the identity
+$H(x+1)-H(x)=1/(x+1/2)^2$ preserves the evaluations, and
+$\sum\lambda_i=0$ preserves the weighted equation. The only
+remaining conditions are the three terminal evaluations, one
+per $X_i$. Here $H$ uses the unique half-integer representative
+in $(0,p)$.
+
+Suppose $\dim_{\Fp}\mathcal V>10$. If $\mathcal V_0$ spans
+a rational line, some nonzero vector in it maps back into
+$\mathcal V_0$ since we can impose five more conditions.
+That line is then invariant. Otherwise $\mathcal V_0$ and
+$\mathcal V$ span the same invariant rational plane.
+On iteration $p$ times, $\mathcal T^p$ subtracts
+$R\sum_{j\in\Fp}(T+1/2+j)^{-2}$ from every $Y_i$.
+The sum is a nonzero rational function by its poles.
+Therefore an invariant line must have $R=0$.
+
+In fact there is no invariant line of solutions with $R=0$.
+Ratios of nonzero $Y_i$ would be periodic of period one.
+Their numerators and denominators have degree $<m+d<p$
+after clearing $D$, so these ratios are constant.
+Indeed any finite pole over the algebraic closure would have
+an orbit of size $p$, and a polynomial of degree strictly between
+zero and $p$ cannot be periodic. If the $Y_i$ are not all equal,
+their common principal parts must vanish by proportionality.
+At least two components are nonzero by the weighted equation,
+so one polynomial of degree $<m$ would vanish at $m$ points.
+If all equal, their common numerator vanishes at $2m-k>m+d$
+points, also impossible.
+
+If an invariant plane lay in $R=0$, one could take
+two independent tuples in it. Their two-column determinant in
+$Y_2,Y_{10}$ multiplied by $D$ has degree at most $2m-2+d$
+and vanishes on $3m-k$ samples with multiplicity by the
+same argument as above. Thus the plane contains a tuple with
+$R\ne0$, and hence the vector $(0,1,1,1)$ by $\mathcal T^p$.
+It follows that each $(Y_i-Y_j)/R$ is fixed throughout the
+plane wherever defined and is periodic by invariance.
+These ratios are constants by the same degree argument,
+because the differences are polynomials of degree $<m$.
+For two independent tuples the determinant in $R,Y_2$
+multiplied by $D/A$ is therefore a polynomial of degree at most
+$2m-k-2$ vanishing at all $2m-k$ points of $X_2\cup X_{10}$.
+Its vanishing makes the tuples dependent, a contradiction.
+This proves the claimed bound.
+
+\paragraph{Extension.}
+For $v=1$, $q_p(7)=0$, $p>7m/2+28$ and $a\le m$ the same method gives
+at most $14$ exponents $\ge2$ without the upper cutoff
+$p<7m-28$. The geometry above still applies with possibly empty
+$K_0$. To bypass the exact count, choose lifts $R_*$ of an
+independent family of reductions with $B_m R_*\equiv0\bmod p^2$.
+The projection $pB_m\bmod p$ forces $R$ to vanish on $K_0$.
+Over $\Fp(T)$ form the triples
+\[
+ L_i=Q_i+C_i^*R-(A'/A)R.
+\]
+They have the same pole bounds and common principal parts as the
+$Y_i$, vanish on $X_i$, and have zero weighted sum.
+Their entire solution space has dimension at most four. Indeed the two-column determinant argument above bounds its rational
+rank by one since $2m-2+d<3m-k$. Translation alone maps a
+subspace of codimension at most four back into the space
+(one pole and three terminal evaluations). A larger space
+would yield the invariant line already excluded above.
+The inequalities used there hold also at $a=m$, since
+$2m-k\ge m+d$ and the numerator degree is strictly less than $m+d$.
+By taking linear combinations of the chosen lifts, losing at most
+four independent reductions, we have $L_i=0$, forcing $A\mid R$
+by absence of all residues. Apply the preceding $10$ bound
+to these remaining inputs.

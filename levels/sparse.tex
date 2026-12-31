@@ -1,0 +1,184 @@
+\section{A smaller set of grids for a prescribed progression}\label{sec:ap}
+
+Let $|a|>1$ be an integer and $r$ a unit modulo $d$. Put
+$D=\operatorname{lcm}(d,2\operatorname{rad}(|a|))$, replacing $4$ by $8$.
+We treat $D\ge8$. For $D=6$ see the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/three.tex}
+{base-three result}. Put $N=D/2$ and
+\[
+ C_N=\frac12\sum_{\substack{\ell\mid N\\\ell>2\ \mathrm{prime}}}
+ \left(v_\ell(N)+\frac1{\ell-1}\right)\log\ell
+ +\frac{\mathbf1_{2\mid N}}4(v_2(N)+1)\log2 .
+\]
+When $N$ is an odd prime replace $1/2$ by $1/4$.
+Take a unit $s\bmod D$ lifting $r$ and the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/compensation/progressions.tex}
+{displaced folded matrix} with $24\mid m$. Its grid parameters are
+$b=1/2$, $c=\{b-s/D\}$, $z_i=\{b-si/D\}$, for even
+$2\le i\le D-2$, with the same integer range as before. Use the
+variable $N(t-b)$, and replace $g$ by
+$G(t-5m/12,b)-G(t+5m/24,c)$.
+Let $H^*$ be the limsup of $m^{-2}\log|\operatorname{num}\Delta_m^*|$
+for nonzero maximal minors with the weights chosen below.
+Put $S_0=22073/114240$, the uniform saving for the two classes
+$v=\pm1$ from the displaced folded bound.
+
+\begin{theorem}\label{thm:ap}
+Put $f=\varphi(D)$,
+$w=\omega(D)$ (the number of distinct prime divisors), and set
+\[
+ M=(f/2-w-2)_+,\qquad
+ B=(f/2-(1+\mathbf1_{4\mid D})w-2)_+ .
+\]
+There are rational weights on the same even indices such that the
+rank is $m-O_{a,D}(\log^3m)$ and, with $L=(2M+B-f+2)_+$,
+\[
+ H^*\le C_N+D\left(\frac{51}{128}
+       -\frac{S_0+(466M+242B+31L)/3456}{f}\right).
+\]
+In particular the leading coefficient is at most
+$2015/6912+O((1+w)/f)$ as $D\to\infty$, and $2015/6912<0.292$.
+For $G=577/756$ and $\epsilon=(DG/f-H^*)_+$ the lower relative
+density of non-Wieferich primes in the prescribed progression
+is at least $8\varphi(d)\epsilon/(13D)$, and at least
+$\varphi(d)\epsilon/(DG)$ with weights $(\log p)/p$.
+\end{theorem}
+
+\begin{proof}
+
+\textit{A simultaneous rational model.}
+Consider the even periodic functions $F$ given by $H_p(vx)$ or
+$h(vx)$ at fractions of denominator dividing $D$, with $v$ any unit
+modulo $D$. Here $h$ denotes the even, periodic function given by
+$h(x)=-\gamma-(\psi(x)+\psi(1-x))/2$ for $0<x<1$ and $h(0)=0$,
+with $\psi$ the digamma function and $\gamma$ Euler's constant.
+Write $Q_l=q_p(l)$ or $-\log l$, respectively.
+Distribution gives
+\[
+ \sum_{k=0}^{l-1}F((x+k)/l)=l(F(x)-Q_l)
+\]
+when $l$ is prime and the arguments are in the grid.
+All values $F(j/D)$ can be represented as linear forms in at most
+$f/2+w-1$ formal variables over $\QQ$, with a common representation
+valid for the two cases, outside finitely many primes.
+Indeed first take the $w$ variables $Q_l$ and the $f/2$ primitive
+values $F(j/D)$ with $(j,D)=1$ up to sign. The primitive sum is
+$\sum_{d\mid D}\mu(D/d)(-d Q_d)$ by inclusion-exclusion, writing
+$Q_d=\sum_{l\mid d,\ l\ \mathrm{prime}}v_l(d)Q_l$.
+This eliminates one variable. To descend from $ld$ to $d>1$,
+apply distribution at $x=j/d$, $(j,d)=1$. If $l\mid d$ all numerator
+lifts are units. Otherwise the unique nonunit lift contributes
+$F(l^{-1}j/d)$ on the smaller grid. Thus the equations for the
+smaller grid are invertible, with matrix $lI-P$ for a permutation
+matrix $P$ in the latter case. Its inverse exists since $P$ has
+finite order. The value at zero is zero.
+
+Consider the even-index rows
+\[
+ u_i=(1,\ F(i/D)-F((i-1)/D)),\qquad 2\le i\le D-2,
+\]
+viewed as coefficient vectors including the first coordinate.
+When $4\mid D$, we can arrange that the rows with $4\mid i$
+already have rank at least $f/4$.
+Use the preceding construction at level $N=D/2$, with $f/4+w-1$
+variables. The primitive residues modulo $D$ split into $f/4$
+orbits of size four under negation and translation by $N$.
+For each orbit introduce an independent formal variable $Y$.
+Assign the two primitive values up to sign the forms
+$F(j/N)-Q_2\pm Y$, choosing $j$ a representative. These are
+valid by distribution at two. Descend from $D$ as above for any
+remaining denominators not dividing $N$, keeping the original model
+for those dividing $N$. The even arguments $i/D$ use no $Y$.
+For each orbit choose a primitive $j\equiv-1\bmod4$ by negation.
+Two members of the orbit in $[1,D-1]$ have this property, so we can avoid $D-1$. Then $i=j+1$ gives a row with
+$Y$ coefficient $\pm1$ and all other new coefficients zero.
+This proves the rank assertion.
+
+For all $D$, choose a basis from the rows $u_i$ for all even indices in range,
+starting with the multiples of four when $4\mid D$.
+The
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/height/fold.tex}
+{folded harmonic identity} has original weighted sum with first
+coordinate zero and second coordinate specializing to $q_p(a)$
+and $-\log |a|$ respectively. Express that row sum in this basis
+and use the resulting coefficients as the new weights.
+The first coordinate preserves the zero sum. The representation
+preserves all the finite and real weighted identities simultaneously.
+There are at most $f/2+w$ retained labels, and for $4\mid D$ at
+most $f/4+w$ of them are $2\bmod4$. All previous estimates use only
+the identities and the even-grid restriction, so remain valid.
+
+\paragraph{Savings from missing labels.}
+Set $v=sp^{-1}\bmod D$. A $c$ mark with positive numerator
+$j=1$ is possible only on $i=1-v^{-1}\bmod D$.
+A negative $c$ mark with $j=-1$ similarly requires $i=1+v^{-1}$.
+Each map is injective on the units, so each sign misses at least
+$M$ classes even after discarding $v=\pm1$.
+A negative $b$ mark with $j=-2$ requires $i=2v^{-1}$.
+This map is injective when $N$ is odd and two-to-one onto its image
+when $N$ is even. In the second case only labels $2\bmod4$
+can occur. The number of missing classes outside $\pm1$ is thus
+at least $B$.
+
+Write $y=p/(Dm)$ and
+\[
+ L(y)=(11/12-2y)_++(1/12-2y)_++(7/24-y)_++(17/24-y)_+.
+\]
+The baseline $W=\min(1,L(y))$ in the displaced folded bound
+charges the largest possible marked interval at each sign and
+endpoint. In fact the four terms use respectively the least
+possible absolute numerators $2,2,1,1$ in $jp/D$ at negative $b$,
+positive $b$, negative $c$, positive $c$. For fixed sign and endpoint
+the intervals nest. The previous argument gives cost $C_N$ at
+divisors of $N$, integral $\int W=51/128$ in units of $D$, and
+the additional saving $S_0/f$ in those units on $v=\pm1$.
+When one of the three leading marks is missing, increase the
+slope magnitude in its term by two, using the parity of $j$.
+For a term $(u-jy)_+$ let
+$e(y)=(u-jy)_+-(u-(j+2)y)_+$.
+The saving is at least
+\[
+ s_{u,j}(y)=\min(1,L(y))-\min(1,L(y)-e(y)).
+\]
+For several simultaneous omissions the individual savings add as
+lower bounds, since $s_{u,j}=(e-(L-1)_+)_+$.
+Each individual saving vanishes for $y\le1/8$, so only $p>m$ is used.
+Integration gives, for positive $c$, negative $c$, and negative $b$,
+respectively,
+\[
+ \int s_{17/24,1}=457/3456,\qquad
+ \int s_{7/24,1}=1/384,\qquad
+ \int s_{11/12,2}=121/1728 .
+\]
+There is a further saving when omissions coincide.
+On $y>1/8$ compare $W$ with the clipped sum after increasing
+all indicated slopes by two in absolute value. Subtract from
+the resulting integral saving the corresponding individual
+savings just displayed. For the three pairs and triple the
+remainders are
+\[
+\begin{array}{c|rrrr}
+ &(-b,-c)&(-b,+c)&(-c,+c)&(-b,-c,+c)\\\hline
+ \text{remainder}\ \times3456&31&59&31&98
+\end{array}
+\]
+These exact trapezoids are checked in \texttt{check\_sparse.py}
+by dividing at zeros of each term and crossings of one.
+Thus every omission after the first earns at least $31/3456$
+extra, and at least $L$ omissions follow a first one among
+the $f-2$ classes. Averaging over prime classes proves the bound.
+One can equally retain the larger $D$-dependent saving $S_D$
+of the preceding draft in place of $S_0$.
+
+The transfer and rank arguments of the displaced folded proof
+apply verbatim. In particular its gain uses only $v=1$, retained
+even indices and the weighted identities, so is unaffected by the
+improvement on $v\ne\pm1$. The cost from fixed prime divisors
+of denominators in the rational linear algebra is immaterial
+to these asymptotic constants, since fixed rational weights cost
+at most $O_{a,D}(m)$ in log denominators.
+\end{proof}
+
+The estimate sharpens a sufficient condition. Its leading term
+is still linear in $D$, whereas the required threshold is $DG/f$.
+No conclusion of positive density in general follows from it.

@@ -1,0 +1,136 @@
+\section{How many exponents can improve the small-prime estimate?}
+\label{sec:obstruction}
+
+We use the three grids at seven with no displacements.
+Take the basis of polynomials $\binom{T}{j}$, $0\le j<m$,
+where $T=t$. At $p\nmid14$ its evaluations on each grid are
+unimodular, since the grid is an integer translate of a fixed
+$p$-integral shift of $0,\dots,m-1$. The following counts concern
+this lattice. Let $\nu_p$ denote the nullity of $p B_m$ modulo $p$
+when $p^2>7m$.
+
+\begin{proposition}\label{prop:obstruction}
+Uniformly as $m$ tends to infinity,
+\[
+ \nu_p=
+ \begin{cases}
+ O(1), & m/13<p<m/2,\\
+ mN_{|v|}(p/m)+O(1), & m/2<p<m ,
+ \end{cases}
+ \qquad v\equiv sp^{-1}\pmod {14},\quad |v|\le5 ,
+\]
+with $N_3=0$ and $N_1,N_5$ as in Section~\ref{sec:pair}.
+Thus $m-\nu_p$ is the exact number of negative exponents of $B_m$,
+all equal to $-1$, and at most $\nu_p$ exponents are positive,
+including infinite ones. The assertion is independent of $q_p(7)$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:obstruction}]
+By reflection take $v=1,3,5$. Put
+\[
+ m=kp+r,\quad \tau=m/p,\quad \theta=r/p,\quad
+ h=v/14,\quad a_i=\{vi/14\},\quad
+ W(T)=(T-T^p)/p .
+\]
+Here $1\le k\le12$, and $p$ can be taken sufficiently large.
+Use the basis
+\[
+ W(T)^dT^j,\qquad 0\le j<p,\quad dp+j<m .
+\]
+It is integral on $\ZZ_p$. Its leading coefficients cost
+$\sum_{l<m}\lfloor l/p\rfloor$ powers, exactly the valuation of
+the grid Vandermonde since $m<p^2$. It thus gives the same lattice.
+As in the intermediate-prime estimate the enlarged system
+$P_i(t)+p g(t)R(t)$ with $P_8=(2P_2+P_{10})/3$ has nullity
+$\nu_p$ modulo $p$.
+
+Use the half-integers $0<x<p$ as representatives and put $u=x/p$.
+The samples in this residue on grid $i$ are
+\[
+ T=x+p(n-a_i),\qquad |u+n-a_i|<\tau/2,\quad n\in\ZZ .
+\]
+For $0<a<1$ write $H(n,a)$ for the function on integers determined
+by $H(0,a)=0$ and $H(n,a)-H(n-1,a)=1/(n-a)$.
+Writing $z=\mathbf1_{u<h}$, the principal part $pg(T)$ reduces to
+\[
+ A_{i,n}=H(n,a_i)-
+ H\big(n-z+\mathbf1_{a_i<h},\{a_i-h\}\big).
+\]
+Indeed the singular denominators at $b,c$ are $p(l-a_i)$ and
+$p(l-a_i+h)$, respectively. Before shifting the second index to
+put its offset in $(0,1)$, their upper integer indices are $n$
+and $n-z$. The signed sums give the displayed differences even
+for negative indices.
+
+For powers $W^d$ with $d<k$, the three coefficient polynomials
+in $T$ have degree $<p$, so their values at the $p$ representatives
+are independently prescribable. The coefficient triple $Y$ at
+$W^k$ has degree $<r$. Since $W(T)\equiv W(x)+n-a_i\bmod p$,
+a triangular change at each $x$ removes $W(x)$ without changing
+$Y(x)$. Thus for each residue the matrix has rows
+\begin{equation}\label{eq:obstruction-rows}
+ \left((n-a_i)^d (b_i,A_{i,n})\right)_{0\le d\le k},
+ \quad (b_2,b_{10},b_8)=((1,0),(0,1),(2/3,1/3)).
+\end{equation}
+Write $l_x$ for $3k$ minus the rank of its first $3k$ columns.
+Let $D_x$ be the space of forms on the last three columns obtained
+by row combinations annihilating the first $3k$.
+Eliminating the independently available coefficients gives
+$\sum_x l_x$ free dimensions and the remaining conditions
+$D_xY(x)=0$.
+
+\paragraph{The finite rank calculation.}
+The cuts at $0,1,h,\{a_i\pm\tau/2\}$ give at most eight intervals.
+No representative lies at an interior cut since each $a_i$ has
+denominator seven, $v$ is a unit modulo 14 and $m$ is even.
+On each open interval $j$ the rows in \eqref{eq:obstruction-rows}
+are fixed. Write $L_j$ for its length and $l_j,D_j$ for the
+corresponding data. Counts of $x$ equal $pL_j+O(1)$.
+Only finitely many rational matrices occur, and all ranks used
+below agree with their rational ranks for sufficiently large $p$,
+including the ranks of stacks of rational bases of the $D_j$
+and of their annihilators.
+
+Set
+\[
+ a=\sum_j L_jl_j,\qquad D=\sum_j L_j\dim D_j .
+\]
+Let $U_0$ be the largest total length of a subset of intervals
+whose $D_j$ span a space of dimension at most two. Define $U_1$
+the same way for the annihilators of the $D_j$.
+For a line in coefficient space the restricted rank drops from
+one to zero precisely when all forms annihilate the line.
+For a plane the drop from $\dim D_j$ is one precisely when
+the space $D_j$ contains the annihilator of the plane.
+It follows from \eqref{eq:obstruction-excess} that
+\[
+ \nu_p/p=
+ a+\max(0,\ \theta-1+U_0,\ 2\theta-D+U_1,\ 3\theta-D)
+ +O(1/p).
+\]
+This computation uses at most $2^8$ subsets for each maximum.
+
+The accompanying \texttt{check\_obstruction.py} performs integer
+row reduction after clearing denominators in
+\eqref{eq:obstruction-rows}. It checks $D=3\theta+a$ and evaluates
+the main term at $\tau=k+j/14$, $0\le j\le14$, including the
+right endpoint with $\theta=1$. For $2\le k\le12$ it is always
+zero. For $k=1$ the results multiplied by 28 are
+\[
+\begin{array}{c|rrrrrrrrrrrrrrr}
+ v\backslash j&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
+ 1&12&12&12&12&12&11&10&9&8&7&6&5&4&2&0\\
+ 3&0&0&0&0&0&0&0&0&0&0&0&0&0&0&0\\
+ 5&18&17&16&14&12&10&10&10&10&9&8&6&4&2&0
+\end{array}
+\]
+Between successive division points the order of the cuts is
+fixed, each length is affine in $\tau$, and intervals disappearing
+at an endpoint have length zero there. The computed expression
+is a maximum of affine functions and is bounded above by its
+chord. The chord for $k=1$ is $\tau N_v(1/\tau)$ by the
+intermediate-prime formulas, as also checked by their midpoint
+values in the script. The matching lower bounds for $k=1$
+come from the unconditional intermediate-prime estimate,
+and for larger $k$ from nonnegativity. This proves the proposition.
+\end{proof}

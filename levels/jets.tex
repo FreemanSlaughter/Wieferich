@@ -1,0 +1,185 @@
+\section{Both counts above the matrix size}\label{sec:jets}
+
+Take $p>m$, $X=p/m$ and $y=X/14$. In this section $X$ denotes
+a ratio, and we use $T=t$ for interpolation. Put $H_j=(1/2-jy)_+$.
+The earlier profiles, as functions of $X$, are
+\[
+\begin{array}{c|l|l}
+ v&K_v&G_v\\\hline
+ 1&H_1+H_5&\max(0,1-y-H_2-H_4,1-8y)\\
+ 3&H_1+H_2+H_3+H_4-2H_5&0\\
+ 5&H_2+H_3-2H_5&(1/2+2y-(6y-1/2)_+)_+
+\end{array}
+\]
+Use reflection to take $v>0$. Define
+\[
+ D_1=D_3=0,\qquad D_5(X)=\big(\min(1-9y,y,(X-1)/2)\big)_+ .
+\]
+
+\begin{theorem}\label{thm:jet}
+For all $p>m$ the number of negative exponents is
+$m(K_v-D_v)+O(1)$, all equal to $-1$ for sufficiently large $m$.
+When $q_p(7)=0$ the number of positive exponents, including infinite
+ones, is $m(G_v-D_v)+O(1)$. The errors are uniform.
+\end{theorem}
+
+\begin{proof}
+Use the half-integers and notation of Proposition~\ref{prop:obstruction},
+now with $\tau=m/p<1$ and just one layer. There is at most one sample
+$t=x+p\delta_i$ per grid at each residue, with
+$\delta_i=n-a_i$. Write $A_i=A_{i,n}$ at that sample.
+Let $\mathcal K$ consist of the labels with some $A_i\ne0$,
+$k=|\mathcal K|$, and let $J$ be the labels with all three samples
+present and all $A_i=0$. Put $S=\{x:x<ph\}$, $z=\mathbf1_{x\in S}$.
+The following estimates follow from the finite calculation below.
+Writing $k_0=\rank(p B_m\bmod p)$ we have
+\begin{align}
+ k&=mK_v+O(1)\le m+O(1),\qquad m+|S\setminus\mathcal K|\le p+O(1),
+ \label{eq:cuts}\\
+ m-k_0&=\max(m-k,|J|)+O(1)=m(1-K_v+D_v)+O(1). \label{eq:first}
+\end{align}
+Indeed \eqref{eq:obstruction-rows} with layer index zero and
+Lemma~\ref{lem:local} give the same line and plane calculation as
+before, now with $\theta=\tau$, $a=0$, retaining also $3\tau-D$.
+This proves the first count. If $k>m$, then $K_v=1+O(1/m)$,
+possible only for $v=3$ for large $m$. Here $m-k_0=O(1)$
+already suffices. Take $k\le m$ henceforth.
+
+\paragraph{The lift on inputs vanishing at the marks.}
+Suppose $q_p(7)=0$. The number $b$ of positive exponents is the
+dimension of reductions $R$ of integral polynomial lifts $R_*$
+of degree $<m$ with $B_mR_*\equiv0\bmod p$.
+Let $b_0$ count the dimension with $R|_{\mathcal K}=0$ imposed.
+The latter vanishing cuts out a space of dimension $m-k$ inside
+$\ker(pB_m\bmod p)$, so
+\[
+ 0\le b-b_0\le k-k_0 .
+\]
+Put $F(T)=\sum_{x\in S}1/(T-x)$ and let $F^*(x)$ denote the
+constant Laurent coefficient. At every sample
+\[
+ p g(t)\equiv A_i+p(F^*(x)-C_i)\pmod {p^2},
+ \qquad C_i=H_p(a_i)-H_p(a_i-h).
+\]
+Here $H_p(a)=\sum_{0<j<p\{a\}}1/j\bmod p$ for integral $j$.
+Indeed the singular summands give $A_i$ exactly.
+For the regular part use denominators $j-pa_i$ and $j-p(a_i-h)$.
+Omitting multiples of $p$ gives periodic signed sums modulo $p$,
+so the upper limits reduce to $x,x-ph$. The difference sums
+$1/(x-u)$ over $u\in S$, omitting $x=u$. The lower limits give $C_i$.
+The harmonic identity in the preceding draft gives
+$\sum\lambda_i C_i=-7q_p(7)=0$.
+
+For an input counted by $b_0$, write $Q_i$ for the reduction of the
+interpolant of $gR_*$ on grid $i$. This is integral before reduction.
+Set $Y_i=Q_i+C_iR-FR$. Consider the solution space $\mathcal V$
+of tuples $(R,Y)$ over $\Fp(T)$ subject to $\sum_i\lambda_i Y_i=0$,
+degree $<m$ at infinity and the following local conditions.
+Only $Y$ may have finite poles, all in $S\setminus\mathcal K$.
+At each $x$ write $w=T-x$ and use only the sampled indices
+for the value equations.
+\begin{itemize}
+\item Off $\mathcal K$, all $Z_i=Y_i+zR/w$ must be regular, with
+$Z_i(x)=0$ at sampled indices.
+\item On $\mathcal K$, $R(x)=0$ and for some scalar $\rho_x$,
+\[
+ Y_i(x)+(z-\delta_i A_i)R'(x)=A_i\rho_x .
+\]
+\end{itemize}
+These are lattice conditions since on $\mathcal K$ the derivative
+is the value of $R/w$. For necessity, lift $R$ to $\widehat R$
+vanishing exactly at the chosen representatives of $\mathcal K$
+and put $R_*=\widehat R+pU$. Taylor expansion gives the equations
+with $\rho_x=U(x)\bmod p$. Conversely prescribe these $k\le m$
+values of $U$ by interpolation. The functions $Y_i-C_iR+FR$ are
+polynomials of degree $<m$ and agree on every grid with the required
+data modulo $p$. Their weighted sum is zero. Thus the image in $R$
+has dimension $b_0$.
+
+For $R=0$ the free parameters are the $\rho_x$ such that interpolation
+of the data $A_i\rho_x$ gives weighted sum zero. The map from those
+$k$ values to the weighted sum has rank $k_0$ by surjectivity of
+evaluation at the $k$ marks. Each parameter is visible in some
+nonzero $A_i$. Consequently
+\begin{equation}\label{eq:b0}
+ \dim\mathcal V=b_0+k-k_0 .
+\end{equation}
+
+\paragraph{The local indices.}
+Apply Lemma~\ref{lem:local} with one clearing factor per point of
+$S\setminus\mathcal K$, using \eqref{eq:cuts}. Subspaces with $R=0$
+give maximum excess $k-k_0+O(1)$ by the same lemma on that subspace.
+All other constant subspaces have the form
+$\langle(1,b')\rangle+(0,W)$, where $W$ lies in the plane
+$\lambda^\perp$ of $Y$ coordinates. Put $\mathbf u=(1,1,1)$.
+Denote by $M$ the matrix evaluating a basis of $W$ on the sampled
+indices. For each $W$, $b'=0$ minimizes all local indices, which then
+have the following values. All column vectors in the table are
+restricted to sampled indices.
+\[
+\begin{array}{l|l}
+ \text{condition}&c_x\\\hline
+ x\in\mathcal K & \rank[\,M,\ (z-\delta_i A_i)_i,\ (A_i)_i\,]\\
+ x\notin\mathcal K,\ z=1,\ \mathbf u\notin W
+       &1+\rank[\,M,\ \mathbf u\,]\\
+ \text{otherwise}&\rank M
+\end{array}
+\]
+In the first case forcing $R(x)=0$ costs one and taking the quotient
+by the nonzero $A$ column returns one. In the second case the forbidden
+pole direction forces $R(x)=0$, after which $R'(x)$ is free.
+In both cases $b'$ has no effect. In the last case, if $z=1$,
+shearing by $\mathbf u R/w$ stays in the subspace and has determinant
+one. The value constraints then have rank at least $\rank M$, with
+equality for $b'=0$.
+
+For a line $W$, each rank involving one column of $M$ drops precisely
+when that column is zero in the quotient by the other columns.
+The test is linear on the two coordinates of a generator of $W$.
+It suffices to test the common line and the kernels of each
+nonzero scalar form in these quotient tests. Any unlisted line has
+no exceptional rank drop and the common line costs no more at a
+pole off $\mathcal K$. The zero space and full plane require no search.
+The finite calculation gives
+\begin{equation}\label{eq:jetdim}
+ \dim\mathcal V=mG_v+O(1).
+\end{equation}
+
+\paragraph{Leading inputs outside the marked kernel.}
+It remains to show $b-b_0=O(1)$ when $v=5$, $\tau\ge9/14$.
+For an arbitrary lift counted by $b$, let $P_i$ interpolate
+$p g R_*$ over $\ZZ_p$. Thus $\sum\lambda_i P_i=0\bmod p^2$.
+On $J$ the samples are $x-pa_i$ and the weighted sum of the three
+sample values also vanishes modulo $p^2$, by the regular formula.
+Each $P_i(x)$ vanishes modulo $p$ there. Subtracting the two weighted
+sums and dividing by $p$ proves that
+$L=\sum\lambda_i a_i P_i\bmod p$ has double zeros throughout $J$.
+Since $2|J|\ge m-O(1)$, the space of possible $L$ has dimension
+$O(1)$. Restrict to $L=0$. The reductions of the three polynomials
+are then proportional to $(1,-1,1/3)$, with one polynomial multiplier.
+It must vanish wherever a sampled $A_i$ is zero, or two sampled
+$A_i$ have different ratios to their respective components, since
+$P_i(x)=A_i R(x)$ modulo $p$. There are at least $m-O(1)$ such
+labels. Killing the remaining multiplier costs only $O(1)$ dimensions
+and forces $R|_{\mathcal K}=0$. This proves the required estimate.
+One may take a linear family of lifts by choosing lifts of a basis
+and combining them with integral representatives of scalars.
+All conditions imposed on reductions are linear.
+
+\paragraph{Finite verification.}
+The script \texttt{check\_jets.py} uses the cuts of
+Proposition~\ref{prop:obstruction} at $\tau=j/14$, $0\le j\le14$,
+and their midpoints. It checks \eqref{eq:cuts}, \eqref{eq:first},
+the two label inequalities for $v=5$, and \eqref{eq:jetdim}
+in units of $p$, replacing counts by interval lengths. In the last
+test it takes the maximum of the table excesses, zero and $\tau D_v$.
+The scaled targets $\tau K_v,\tau G_v,\tau D_v$ are affine between
+successive division points, directly from their formulas.
+So are fixed label lengths. Both maxima of excesses are convex on
+each piece. Equality at both ends and the midpoint therefore proves
+equality on the piece. All ranks and special lines use a fixed finite
+list of rational forms, so the same tests work in all sufficiently
+large characteristics. Only $O(1)$ labels are lost to rounding.
+Combining \eqref{eq:first}, \eqref{eq:b0} and \eqref{eq:jetdim}
+proves the theorem.
+\end{proof}

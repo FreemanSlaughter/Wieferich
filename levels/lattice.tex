@@ -1,0 +1,75 @@
+\section{Polynomial interpolation with local conditions}\label{sec:lattice}
+Let $U$ be an $\Fp$-space of fixed dimension $n$ and put
+$\mathcal O=\Fp[[w]]$. For each $x\in\Fp$, prescribe an
+$\mathcal O$-lattice $\mathcal L_x$ in $U((w))$ with
+\[
+ w^q U[[w]]\subseteq\mathcal L_x\subseteq w^{-q}U[[w]]
+\]
+for fixed $q$. In comparing different $x$ we identify the respective
+local variables $w=T-x$. Suppose these lattices are constant on at most
+$b$ intervals of consecutive residues under addition of one.
+For a constant subspace $V\subseteq U$ write $c_x(V)$ for the
+valuation of the determinant of a basis of
+$\mathcal L_x\cap V((w))$ relative to $V[[w]]$.
+This index can be negative if poles are allowed.
+
+\begin{lemma}\label{lem:local}
+Consider rational vectors with no finite poles off $\Fp$, lying
+in the indicated lattices, and of degree $<m$ at infinity.
+Suppose a scalar polynomial supported on $\Fp$ of degree $e$
+clears the lattices, and $0<m+e\le p+O(1)$. The solution dimension is
+\begin{equation}\label{eq:obstruction-excess}
+ \max_{V\subseteq U}\left(m\dim V-\sum_x c_x(V)\right)+O(1).
+\end{equation}
+The implicit constant depends only on $n,q,b$ and the bounded overrun
+in the degree hypothesis.
+\end{lemma}
+
+\begin{proof}
+Use the smallest required clearing order at each residue. Multiplying
+by this product gives integral lattices containing $w^{2q}U[[w]]$,
+still constant on the same intervals since unit factors act bijectively.
+The degree cutoff becomes $r=m+e$ for the resulting clearing degree
+$e$, and the sum of indices increases by $e\dim V$. In this polynomial
+problem the claimed lower bound follows by counting conditions in
+each $V$. We may reduce $r$ to $p$ if larger at a cost of $O(1)$.
+
+For the upper bound take all solutions of degree $<r-C$, with
+$C=2qb(n-1)$. This loses at most $Cn$ dimensions. Let $V$ be the
+span of all their coefficients. We claim the solutions of degree
+$<r$ in $V$ have full rank over $\Fp(T)$ in $V(T)$.
+Indeed take one shorter solution $Y$ and let $d$ be the dimension
+of its coefficient span. The translates $Y(T+j)$ for $0\le j<d$
+lie in the lattices away from at most $b(d-1)$ starts crossing
+an interval boundary. Multiplying by the product of $(T-x)^{2q}$
+over those starts restores the conditions with degree still $<r$.
+In coordinates on its span these $d$ translates have nonzero
+determinant. The coordinate polynomials are independent.
+By row operations give them distinct degrees $n_i<p$ and replace
+columns by successive forward differences. The coefficient
+at degree $\sum_i n_i-\binom d2$ is a nonzero multiple of the
+Vandermonde in the $n_i$, by the falling factorial formula.
+Thus these solutions span the coefficient space of $Y$ over
+$\Fp(T)$. Taking all $Y$ proves the assertion.
+
+The unrestricted polynomial solutions in $V$ form a free module
+over $\Fp[T]$ of rank $\dim V$. Its codimension
+over $\Fp$ in $V[T]$ is the sum of the integral indices by
+polynomial remaindering at the different residues. Choose a module
+basis with linearly independent leading vectors. This is possible
+by canceling a leading dependence in a vector of largest degree
+in that dependence, using polynomial multiples of the others.
+Each step lowers the sum of degrees. Write $d_i$ for the resulting
+degrees. A combination has degree the maximum of $d_i$ plus the
+degree of its corresponding multiplier, over the nonzero terms.
+Counting up to a sufficiently large cutoff shows that
+$\sum_i d_i$ is the codimension just computed.
+Full rational rank below $r$ forces every $d_i<r$, so the dimension
+below $r$ is exactly $\sum_i(r-d_i)$. This bounds the shorter space
+and proves the lemma.
+\end{proof}
+
+For conditions on values alone given by a space of forms $D_x$,
+the local index is $\dim(D_x|_V)$. The lemma applies in any fixed
+dimension. It will also let us impose derivative conditions and
+allow common poles while keeping a single degree cutoff.

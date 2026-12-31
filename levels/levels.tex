@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{courier,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174762}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,
+pdftitle={Smith levels and sparse harmonic grids},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Non-Wieferich primes in progressions}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Research draft for verification}}\par\medskip
+{\LARGE\bfseries Smith levels and sparse harmonic grids}\\[4pt]
+{\large Base seven and prescribed arithmetic progressions}\par\medskip
+Freeman Slaughter\\[-1pt]
+{\small University of South Florida \quad \href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+\end{center}
+
+\begin{abstract}
+For the signed three-grid determinant at base seven, we determine
+both the number of negative exponents and, at Wieferich primes,
+the number of positive exponents up to bounded error above the
+matrix size. A local interpolation lemma also gives the first
+count down to one thirteenth of that size. A new pairing improves
+the signed density comparison, whose remaining gap is $0.52987637$
+in units of the squared matrix size. At seven itself we prove
+sharpness of the denominator estimate at orders within $O(R^{3/4})$
+of every sufficiently large scale $R$.
+For arbitrary fixed bases and reduced progressions a sparse choice
+of grids lowers the leading height coefficient from $51/128$ to
+$2015/6912$ as the grid denominator grows. Positive lower density
+at seven and in general progressions remains open here.
+\end{abstract}
+
+\paragraph{Setup.}
+For odd $p\nmid a$ let $q_p(a)=(a^{p-1}-1)/p\bmod p$.
+The goal is to show that $q_p(a)\ne0$ on a positive lower
+proportion of primes in a given reduced progression.
+We continue the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/output/pdf/compensation.pdf}
+{positive valuations draft}, using the harmonic window method of
+\href{https://arxiv.org/abs/2612.09531v1}{Bachmann} and
+\href{https://arxiv.org/abs/2612.36233v2}{Ogarko}.
+Write $G(t,b)$ for the sum of $1/h$ over $h\equiv t-b\bmod1$
+strictly between zero and $t$, with sign reversed for $t<0$.
+Braces denote fractional part and $u_+=\max(u,0)$.
+
+At seven take even $m$, a unit $s\bmod14$, $b=1/2$,
+$c=\{b-s/14\}$, $z_i=\{b-si/14\}$, and
+\[
+ (i_1,i_2,i_3)=(2,10,8),\quad
+ (\lambda_2,\lambda_{10},\lambda_8)=(-4,-2,6),\quad
+ g(t)=G(t,b)-G(t,c).
+\]
+On grid $i$ take $t=j+z_i$ with $j\in\ZZ$, $-m/2\le j<m/2$.
+Let $E_i$ evaluate polynomials of degree $<m$ at these nodes. Set
+\[
+ B_m=\sum_i\lambda_i E_i^{-1}\operatorname{diag}(g(t))E_i .
+\]
+Use monomials in $7(t-1/2)$ unless another lattice is indicated.
+At odd $p\ne7$, take $v\equiv sp^{-1}\bmod14$, $|v|\le5$.
+Reflection $t\mapsto-t$, $s\mapsto-s$ preserves the windows
+and permits $v>0$ in local counts. A zero Smith entry has exponent
+$+\infty$ and is included in every positive level.
+For a matrix with $pB_m$ integral the first two levels refer to
+the nullities given by exponents of $pB_m$ at least one and at
+least two, respectively. We use a nonzero maximal minor for the
+global comparison in Section~\ref{sec:balance}.
+
+\input{lattice}
+\input{obstruction}
+\input{jets}
+\input{pair}
+\input{seven}
+\input{mesh}
+\input{next}
+\input{balance}
+\input{sparse}
+\input{class}
+\end{document}

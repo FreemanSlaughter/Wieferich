@@ -1,0 +1,88 @@
+\section{The signed comparison and its limitation}\label{sec:balance}
+For a unit $s\bmod14$ take any nonzero maximal minor $\Delta_m$
+in the monomial variable $7(t-1/2)$. Using $v=|sp^{-1}|$ with
+least absolute representatives modulo $14$, put
+\[
+ f_v(X)=\begin{cases}
+ P_v^+(X),&1/2<X<1,\\
+ G_v(X)-D_v(X),&X>1,\\
+ 0,&\text{otherwise},
+ \end{cases}\qquad
+ C=\frac{8480129}{3912480}+\frac7{24}\log7,\qquad
+ A=\frac{1764727}{800280}.
+\]
+
+\begin{theorem}\label{thm:balance}
+Along even $m$ we have
+\[
+ \limsup_{m\to\infty}m^{-2}\log|\operatorname{num}\Delta_m|\le C,
+ \qquad
+ \frac1m\sum_{\substack{p\nmid14\\q_p(7)=0}}
+ f_v(p/m)\log p\le C+o(1).
+\]
+Without the Wieferich restriction the sum tends to $A$.
+The gap is $C-A=0.5298763662\ldots$.
+\end{theorem}
+
+\begin{proof}
+Use the rank and absolute value bounds of the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/compensation/balance.tex}
+{earlier signed comparison}. The minor has codimension
+$e=O(\log^3m)$ and $\log|\Delta_m|\le o(m^2)$.
+At seven the negative cost is bounded by Theorem~\ref{thm:seven-exact}.
+At other primes up to $m$ use the same baseline cost of one per
+column, apart from $o(m^2)$ in total log cost from prime powers
+and complementary minors in the change of basis. In the range
+$m/2<p<m$ the change between the two-layer and monomial bases
+costs at most $2e$ powers on minors, and the binomial lattice is
+the two-layer lattice. Above $m$ no change of lattice is needed.
+At most $e$ positive exponents can be missed by the minor at a
+given prime. The estimates in Sections~\ref{sec:obstruction}--\ref{sec:pair}
+therefore give the following table using the prime number theorem
+in progressions. We use integrality alone above $14m$.
+\[
+\begin{array}{l|cc}
+ &\text{cost}&\text{gain if all primes are Wieferich}\\\hline
+ p=7 &(7/24)\log7 &0\\
+ p\le m,\ p\ne7 &1-1650917/16432416&17051/208656+245/94392\\
+ p>m &6451/5040-13/1080&27949/13104-13/1080
+\end{array}
+\]
+The common subtraction is $\frac13\int_1^\infty D_5(X)\,dX$.
+The other earlier areas are reproduced by the
+\href{https://github.com/FreemanSlaughter/Wieferich/tree/main/compensation}
+{large and intermediate profile checks}. Summed errors of size
+$O(1+e)$ powers per prime up to $14m$ cost $o(m^2)$.
+Dropping the positive counts bounds the negative part and hence
+the numerator. Keeping them and using the product formula gives
+the asserted weighted inequality.
+\end{proof}
+
+\paragraph{What this rules out.}
+For a comparison that counts each negative exponent at its full cost
+and each positive exponent at most once away from seven, even
+optimistic changes below $m$ leave a gap. On $m/2<p<m$ the
+greatest possible replacement for the second entry in the gain
+column is $1650917/16432416$ by Proposition~\ref{prop:obstruction}.
+There is no main term to recover on $m/13<p<m/2$. Below $m/13$,
+changing a cost of $m$ to a gain of $m$ at every prime other than
+seven saves at most $2/13+o(1)$, including the negligible higher
+prime powers in the denominator estimate. Above $m$ the two counts
+are sharp at Wieferich primes by Theorem~\ref{thm:jet}, even beyond
+$14m$ on any range $p\le Km$ with $K$ fixed.
+The cost at seven is attained on the subsequences of
+Theorems~\ref{thm:seven-exact} and~\ref{thm:mesh}. With that cost the remaining gap
+in this comparison is at least
+\[
+ C-A-\left(\frac{1650917}{16432416}
+       -\frac{17051}{208656}-\frac{245}{94392}\right)
+       -\frac2{13}>0.35987.
+\]
+This concerns this determinant and these levels only.
+Larger positive exponents, a different sequence of sizes at seven,
+a stronger ordinary estimate or valuations outside fixed ranges
+could change the comparison. In particular this does not give a
+lower bound on the numerator height. A strict margin $\delta$
+in the opposite direction in the signed comparison would yield
+a natural lower density of at least $\delta/14$ by $0\le f_v\le1$
+and its support in $[0,14]$, taking the largest even $m\le X/14$.

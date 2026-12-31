@@ -1,0 +1,69 @@
+\section{An individual class modulo fourteen}\label{sec:fourteen}
+
+For $a=\pm7^k$, $k>0$, use $D=14$ and any unit $s$ modulo $14$.
+Use the displacements of Section~\ref{sec:ap} with the three grids
+of the introduction and weights scaled by $-k/7$. Then
+\[
+ H^*\le C_{\rm one}=\frac{7572989}{2280960}+\frac7{24}\log7,
+ \qquad G_{\rm one}=\frac{55}{72}.
+\]
+Replacing $G$ by $G_{\rm one}$ in Theorem~\ref{thm:ap} gives
+numerator threshold $385/216$. The signed threshold $21553/10800$
+also falls short of $C_{\rm one}$.
+
+\paragraph{Height calculation.}
+For $y=p/(14m)>1/14$ take $v=sp^{-1}\bmod14$ without reflection.
+At each endpoint let $(r,u)$ be $(0,5/12)$ or $(1,-5/24)$.
+In grid $i$ let $j$ be the representative of $v(r-i)$ in
+$\{1,\ldots,13\}$. The possible singular denominators come from
+$j$ or $j-14$, in units of $p/14$. Subtract that denominator
+from the node. For endpoint $c$ also add $\bar v p/14$, where
+$\bar v$ is the least absolute representative of $v$.
+This extra shift changes the fractional part from $c$ to $1/2$
+and preserves the residue modulo $p$. The labels from both
+endpoints are now half-integers. Dividing by $m$ gives intervals
+\[
+ [u,1/2-jy]+r\bar v y,\qquad
+ [-1/2+(14-j)y,u]+r\bar v y
+\]
+on the circle of circumference $14y$, with reversed intervals
+empty. Take their union length capped at one, denoted $K_v^*(y)$.
+It bounds the fraction of negative exponents up to $O(1/m)$.
+Its integrals above $1/14$ in order $v=1,3,5,9,11,13$ are
+\[
+ \frac{4225}{28224},\quad\frac{109}{336},\quad
+ \frac{12643}{1693440},\quad\frac{155093}{846720},\quad
+ \frac{5189}{48384},\quad\frac{6361}{28224}.
+\]
+Multiply their sum by $14/6$. Add the earlier cost
+$1-(14/6)(22601/7451136)$ below $m$ and the cost at seven.
+In \texttt{check\_class.py} we split at endpoint crossings,
+including wraparound copies, and check the label sets against
+direct enumeration in 270 cases.
+
+\paragraph{Target prime.}
+For $v=1$ and $17/120<y<13/8$, only grid 2 can be marked.
+Indeed the smallest positive $c$ numerator available is five
+and the other negative $b$ and $c$ numerators have magnitudes
+at least eight and seven respectively. Positive $b$ marks are
+absent. The two remaining intervals are nested with union length
+$A=(11/12-2y)_+$. For $y<5/8$ the poles are between
+$y-5/24$ and $5/12$ in the same normalized coordinates.
+The number of marked nonpoles is at most $m(7/24-y)_++O(1)$.
+For larger $y$ there are no marks and the poles have opposite sign.
+In particular there are no poles marked at both endpoints on
+different grids. The target-input lift of the displaced proof
+therefore supplies at least $mU(y)-O(1)$ positive exponents at
+Wieferich primes, with
+\[
+ U(y)=1-|y-5/8|-(7/24-y)_+ .
+\]
+Indeed impose roots at the poles and marked nonpoles. The
+first correction polynomial can be prescribed independently on the
+marks, since there is only one sample per marked residue.
+The regular-part identity and common lift then apply as in the
+displaced proof. The integral of $U$ in this range is $3079/3600$.
+For the reduced numerator retain only $(U-A)_+$, supported from
+$5/24$ to $13/8$, with integral $55/72$. Both weights are bounded
+by one. Multiplying the integrals by $14/6$ gives the two
+thresholds stated above.
