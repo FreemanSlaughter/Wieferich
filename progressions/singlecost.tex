@@ -1,0 +1,103 @@
+\subsection*{Counting marks in the four classes}
+\label{singlecost}
+Put $x=p/m>1$ and $q\equiv pr\bmod 12$, where $r$ is the desired
+prime class. The endpoint residues are $B=\{q/4\}$ and $C=\{q/6\}$.
+The target $q=1$ always has $B=1/4$, $C=1/6$,
+even when one or both of the original offsets are reflected.
+In the variable $u=t/m$ both grids range over $[-1/2,1/2)$ with
+spacing $1/m$. Lengths below count rows divided by $m$ with
+errors $O(1/m)$.
+
+For the two endpoints use respectively
+$(Y,\xi)=(B,-1/4)$ or $(C,1/4)$ and put $y=\{Y-z\}$ on grid
+$z\in\{0,1/2\}$. A mark occurs at this endpoint exactly when
+\[
+ u<-\xi-yx\qquad\text{or}\qquad u>-\xi+(1-y)x .
+\]
+Indeed in the signed window between $0$ and $t+\xi m$ the
+nearest possible singular denominators are $-yp$ and $(1-y)p$.
+Both are congruent to $z-pY$ modulo one, as required.
+Neither window endpoint equals such a denominator, and only
+the nearest ones matter since $|u+\xi|\le3/4<x$.
+
+Use the lengths
+\begin{align*}
+ A_0&=(3/4-x/4)_+, & V&=(3/4-x/3)_+, & N_0&=(1/4-x/6)_+,\\
+ R_0&=(3/4-x/6)_+, & J&=(3/4-2x/3)_+, & D_0&=(1-x/2)_+.
+\end{align*}
+On each grid the marks form one interval at the left edge and
+one at the right edge, with possible overlap. Substitution gives
+the table below. The column $D$ counts pairs of marked rows at
+the same residue modulo $p$. The last column $W_q$ counts
+distinct marked residues.
+\[
+\begin{array}{c|cc|cc|c|c}
+ &\multicolumn{2}{c|}{z=0}&\multicolumn{2}{c|}{z=1/2}&&\\
+ q&\text{left}&\text{right}&\text{left}&\text{right}&D&W_q\\\hline
+ 1 & A_0&0&0&V& D_0-N_0&A_0+V-D_0+N_0\\
+ 5 & A_0&R_0&0&J&J&\min(1,A_0+R_0)\\
+ 7 & N_0&0&A_0&V&0&N_0+A_0+V\\
+ 11&0&R_0&A_0&J&D_0+J&A_0+R_0-D_0
+\end{array}
+\]
+Indeed each side length is the larger of the two endpoint lengths
+on that side. For instance at $q=1,z=0$ the two left lengths are
+$A_0$ and $N_0\le A_0$. The only overlap within a grid occurs at
+$q=5,z=0$, explaining the minimum in that row.
+
+Within a grid there is no repeated residue. Between grids the
+only possible positive spacing of equal residues is $x/2$ in
+the $u$ variable, since $2(t'-t)$ is an odd multiple of $p$.
+This spacing translates one grid exactly to the other.
+For $q=1$ the lower point of such a pair must lie in
+\[
+ [-1/2,1/4-x/4]\ \cap\ [-1/4-x/6,1/2-x/2],
+\]
+up to endpoints, of length $D_0-N_0$. For $q=7$ the interval
+of length $N_0$ translated by $x/2$ ends at $-1/4+x/3$,
+where the opposite right interval starts. The two left intervals
+cannot form pairs since they are nonpositive. For both $q=5,11$,
+translating the interval of length $J$ by $-x/2$ puts it inside
+the interval of length $R_0$. At $q=11$ there are also pairs
+from the left interval of length $A_0$ into the interval of length
+$R_0$. Their lower points lie in
+\[
+ [-1/2,1/4-x/4]\ \cap\ [-1/4-x/3,1/2-x/2],
+\]
+of length $D_0$. These lists exhaust the possibilities, since the
+lower point must be negative and the upper point positive.
+Thus subtracting $D$ from the total marked length gives $W_q$.
+
+On the target class $q=1$, the endpoints $x/4-1/4$ and
+$x/6+1/4$ both lie in $(0,x/2)$. On grid zero a pole therefore
+occurs when $-u$ is between those endpoints, and on grid $1/2$
+when $x/2-u$ is between them. This follows from the possible
+integer representatives of $-t$ modulo $p$ in $(0,p/2)$.
+On either grid the pole condition is precisely that one endpoint
+test holds and the other fails. Thus the marked nonpoles have
+length $N_0$ on grid zero and zero on grid $1/2$.
+
+Consequently the additional gain on the target class after
+subtracting the unconditional dependencies is
+\begin{equation}\label{eq:single-profile}
+ P(x)=\big(1-|x/12-1/2|-N_0-D\big)_+
+ =\begin{cases}
+ 7x/12-1/2&1<x\le 2,\\
+ 1/2+x/12&2<x\le 6,\\
+ 3/2-x/12&6<x\le18,\\
+ 0&x>18 .
+ \end{cases}
+\end{equation}
+Set $P(x)=0$ for $x\le1$. The elementary areas over $x>1$ are
+\[
+ \int_1^\infty (A_0,V,N_0,R_0,J,D_0)\,dx
+   =(1/2,25/96,1/48,49/48,1/192,1/4).
+\]
+The excess of $A_0+R_0$ over $1$ is a triangle of area $1/120$
+on $[1,6/5]$. Hence
+\[
+ \int_1^\infty(W_1,W_5,W_7,W_{11})\,dx
+    =(17/32,121/80,25/32,61/48),\qquad
+ \int_1^\infty P(x)\,dx=233/24 .
+\]
+The average cost of these four classes is $983/960$.

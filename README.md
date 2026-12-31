@@ -14,6 +14,10 @@ The [base-3 draft](output/pdf/base3.pdf) **more than doubles both of Koide’s l
 
 Natural lower density uses all primes in the denominator. For base 5, even the subset of non-Wieferich primes congruent to $1$ or $-1$ modulo $5$ gives the stated bound. Its weighted lower bound is **4.90875%**. Weighted density uses the sum of $(\log p)/p$ over the indicated primes up to $X$, divided by $\log X$. The comparisons are between lower bounds. They do not assume that the densities exist.
 
+## Non-Wieferich primes in arithmetic progressions
+
+For base 2 the [progressions draft](output/pdf/progressions.pdf) proposes a natural lower density greater than **1.466% within each individual reduced class modulo 12**. The lower bound within each of the two classes modulo 4 is **5.286%**. Here the denominator counts primes in that same progression. The proof uses a signed interpolation grid and moving interval endpoints. See the [source, weighted bounds and reproduction instructions](progressions/) and [verification log](progressions/verification.txt). The results await independent review.
+
 ## Upper bounds for Wieferich primes
 
 Taking complements gives the bounds below. For base 2 the [reflected determinant argument](output/pdf/reflected.pdf) lowers [Ogarko’s upper bound](https://arxiv.org/abs/2612.36233v2) from 0.663232425 to **0.6632319065888**.

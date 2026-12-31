@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{174762}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\begin{document}
+\begin{center}
+{\small\color{navy} RESEARCH DRAFT FOR INDEPENDENT VERIFICATION}\\[9pt]
+{\LARGE\bfseries Non-Wieferich primes in every reduced\\[4pt]
+residue class modulo twelve}\\[7pt]
+{\large Moving the endpoints in a base-two determinant}
+\end{center}
+\begin{abstract}
+For each $r=1,5,7,11$ we obtain a positive lower density of
+base-two non-Wieferich primes congruent to $r$ modulo $12$.
+An oriented harmonic sum separates a pair of opposite classes
+from the other pair. Moving its two endpoints in opposite directions
+then distinguishes the two signs. The movement depends on the
+matrix order and leaves the interior Fermat quotient identity
+unchanged.
+\end{abstract}
+
+\section{The individual classes}
+For odd primes let $q_p(2)=(2^{p-1}-1)/p\bmod p$ and
+$\mathcal W=\{p:q_p(2)=0\}$. Write $\pi(X;d,r)$ for the number of
+primes up to $X$ congruent to $r$ modulo $d$.
+\begin{theorem}\label{thm:single}
+For any $r\in\{1,5,7,11\}$ set
+$\mathcal A_r=\{p:p\equiv r\bmod12,\ q_p(2)\ne0\}$, and put
+$\delta=129/320-(\log 2)/2$. Then
+\begin{align*}
+ \liminf_{X\to\infty}\frac{\#(\mathcal A_r\cap[1,X])}{\pi(X)}
+ &\ge\frac{7\delta}{108}>0.003665,\\
+ \liminf_{X\to\infty}\frac{1}{\log X}
+ \sum_{\substack{p\le X\\p\in\mathcal A_r}}\frac{\log p}{p}
+ &\ge \frac{24\delta}{233}>0.00582.
+\end{align*}
+In particular the lower relative density within each progression,
+using $\pi(X;12,r)$ as denominator, is greater than $1.466\%$.
+\end{theorem}
+By summing classes the same within-progression lower bound holds
+for every reduced class modulo any divisor of $12$. All results
+here extend to bases $\pm2^j$ for fixed positive integers $j$,
+since $q_p(\pm2^j)=j q_p(2)$ and only finitely many primes divide $j$.
+They do not give a result for general moduli or arbitrary bases.
+
+This uses the harmonic determinant method of
+\href{https://arxiv.org/abs/2612.09531v1}{Bachmann} and
+\href{https://arxiv.org/abs/2612.36233v2}{Ogarko},
+as developed in the
+\href{https://github.com/FreemanSlaughter/Wieferich}{Wieferich density drafts}.
+In particular we use the interpolation viewpoint of
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/base5.tex}{Slaughter's base-five draft}
+and the Fourier argument of the
+\href{https://github.com/FreemanSlaughter/Wieferich/blob/main/fixed-bases/rank.tex}{fixed-base rank criterion}.
+We give the arguments needed here.
+The key change is to use a single oriented interval on a signed
+grid, with the polynomial variable linear in the grid point.
+At primes in the chosen class the endpoints become
+$p/6+m/4$ and $p/4-m/4$, where $m$ is a multiple of four.
+They nearly coincide at $p=6m$.
+Reversing the residue of $p$ reverses the original endpoints
+modulo the period but leaves the displacements unchanged.
+Thus the gain can be concentrated on just one sign.
+
+Section~\ref{sec:signed} gives the common rank and valuation
+estimates and treats pairs of classes. Section~\ref{sec:individual}
+proves Theorem~\ref{thm:single}. Section~\ref{sec:moving}
+gives a separate bound for each class modulo four.
+The following lower bounds are percentages with all primes in the
+denominator, using $\log X$ for the sum weighted by $(\log p)/p$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Residues counted separately as indicated & Natural & Weighted\\
+\midrule
+Each of $1,5,7,11$ modulo $12$ & $0.3665$ & $0.582$\\
+Each pair $\{1,11\}$ or $\{5,7\}$ modulo $12$ & $6.763$ & $11.462$\\
+Each of $1,3$ modulo $4$ & $2.643$ & $4.413$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\input{signed}
+\input{individual}
+\input{moving}
+\end{document}

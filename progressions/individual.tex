@@ -1,0 +1,106 @@
+\section{Separating all four classes}\label{sec:individual}
+We now prove Theorem~\ref{thm:single}. Retain the two lattices
+of Section~\ref{sec:signed} and write $T_0=A$ and $T_{1/2}=B$
+for them. Below $B,C$ in endpoint formulas denote fractions.
+Choose $4\mid m$ and for the desired reduced residue $r$ set
+\[
+ b=\{r/4\},\qquad c=\{r/6\},\qquad
+ g(t)=G(t-m/4,b)-G(t+m/4,c).
+\]
+Use the matrix of Lemma~\ref{lem:signed-rank} with this $g$.
+That lemma and \eqref{eq:signed-mid} apply unchanged. In fact
+$c$ can be $5/6$ as well as $1/6$, since the digamma argument
+already allows either sign of $1/6$ modulo one, and the denominator
+of $5/6$ also has a factor two. Denote the two polynomials
+by $U,R$ here. We use the same normalized nonzero minor $\Delta$
+and codimension $e=O(\log^3 m)$.
+
+\subsection*{The moving interval}
+For $p>m$ set $x=p/m$ and
+$B=\{p^{-1}b\},\ C=\{p^{-1}c\}$, using the inverse modulo twelve.
+Since each unit is its own inverse, the desired primes have
+$B=1/4,\ C=1/6$. The prime-dependent rational function for
+this class is
+\[
+ F(Y)=\eta\sum_{v\in S}\frac1{v+Y/2},\qquad
+ S=\ZZ\cap\big(\min(L,H),\max(L,H)\big),\quad
+ L=p/6+m/4,\quad H=p/4-m/4,
+\]
+where $\eta=\operatorname{sgn}(H-L)$.
+Its pole count is $|S|=m|x/12-1/2|+O(1)$.
+A node $t$ is marked if a denominator in either signed window
+is divisible by $p$ in $\mathbb Z_{(p)}$.
+Off the marks and poles we have
+\[
+ g(t)=F(2t)-C_z,\qquad
+ C_z=H_p(1/4-z)-H_p(1/6-z),\qquad z=\{t\},
+\]
+where $H_p(y)=\sum_{1\le j<p\{y\}}1/j$ in $\Fp$.
+Indeed shift the integer index by $t-zp$ as before. The
+untranslated endpoints for comparison are $p(1/6-z)$ and
+$p(1/4-z)$. At the upper endpoint the displacement is
+$t-m/4$, and at the lower it is $t+m/4$. The signed distances
+to an endpoint $p(Y-z)$ are congruent to $t-pY$ modulo one,
+exactly the residue in the corresponding window. Its reciprocals
+therefore give the claimed identity, with negative displacements
+handled by the orientation in $G$. This calculation uses differences
+of partial sums, so it remains valid when the endpoints cross.
+The same harmonic identities as in Section~\ref{sec:signed} give
+$C_0-C_{1/2}=2q_p(2)$.
+
+\subsection*{Valuation rules}
+For every residue of $p$ the marked rows become integral after
+multiplication by $p$ because all window denominators have the
+form $j/12$ with $0<|j|\le9m<p^2$ for large $m$.
+Each reduces to a scalar multiple of $R(2t)$, possibly zero.
+Within a grid the evaluation points are distinct modulo $p$,
+so the normalizing Vandermondes are units. A marked pair
+with the same evaluation point saves one power by dependence.
+In particular the cost is at most the number of distinct marked
+residues, up to $O(e)$ for the minor.
+
+For a target Wieferich prime set $D_p(Y)=\prod_{v\in S}(Y+2v)$.
+With $Z$ arbitrary of degree below $m-|S|$, the assignments
+\[
+ U=(C_0-F)D_p Z,\qquad R=D_p Z
+\]
+kill all unmarked rows provided every pole on the grid is marked,
+as checked below. They also kill the scaled rows at poles.
+Subtract one dimension for each remaining mark and compare this
+nullity bound with the one from paired rows. This gives the gain
+used in the next calculation.
+
+\input{singlecost}
+
+\subsection*{Passage to density}
+Combining the counts, for $m<p\le18m$ we have
+\[
+ v_p(\Delta)\ge m\left(-W_q(x)+
+  \mathbf1_{\{q=1,\ p\in\mathcal W\}} P(x)\right)-O(1+e).
+\]
+Larger primes cost nothing. By \eqref{eq:signed-mid}, the ordinary
+absolute value estimate and the prime number theorem in progressions,
+\[
+ \frac1m\sum_{\substack{p\equiv r\bmod12\\p\in\mathcal W}}
+          P(p/m)\log p
+ \le 1+\tfrac12\log2+\frac{983}{960}+o(1).
+\]
+The total with all primes in that class is $233/96+o(1)$.
+Subtracting gives
+\[
+ \sum_{p\in\mathcal A_r}P(p/y)\log p\ge(\delta-o(1))y
+ \qquad(y\to\infty),
+\]
+where $y$ can be real by rounding to the nearest multiple of four
+as in Section~\ref{sec:signed}. Integration against $dy/y^2$
+up to $X/18$ proves the weighted assertion since $\int P=233/24$.
+
+For the natural bound take $y=X/(18\cdot7^j)$ for
+$0\le j<J$ with $J$ fixed and add. For every $u>0$ we have
+$\sum_{j\ge0}P(7^ju)\le1$: at most two successive terms
+can be positive, and on $1<x\le18/7$ one has
+$P(x)+P(7x)\le1$. This last sum equals one up to $x=2$
+and decreases thereafter. Only $p\le X$ occur. Bound each
+$\log p$ by $\log X$, pass to the lower limit, and then let
+$J\to\infty$. This gives $7\delta/108$ and proves
+Theorem~\ref{thm:single}. \hfill$\square$

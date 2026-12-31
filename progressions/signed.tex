@@ -1,0 +1,379 @@
+\section{A determinant for the two pairs of classes modulo twelve}
+\label{sec:signed}
+For $c=1,5$ put
+\[
+ {\cal P}_c=\{p\text{ prime}:p\equiv\pm c\pmod {12}\},
+ \qquad {\cal N}_c=\{p\in{\cal P}_c:2^{p-1}\not\equiv1\bmod p^2\}.
+\]
+Both denominators in the following bounds use all primes.
+\begin{theorem}\label{thm:signed}
+For each $c=1,5$ one has
+\[
+ \liminf_{X\to\infty}\frac{\#({\cal N}_c\cap[1,X])}{\pi(X)}
+   >0.06763,\qquad
+ \liminf_{X\to\infty}\frac1{\log X}
+   \sum_{\substack{p\le X\\p\in{\cal N}_c}}\frac{\log p}{p}>0.11462.
+\]
+The same bounds hold for every fixed signed positive power of $2$.
+\end{theorem}
+We use both positive and negative interpolation nodes.
+A single directed interval gives a rational function in a linear
+variable. Its length depends on the residue of the prime modulo $12$.
+
+\subsection{The matrix}
+Take $a=1/6$ and $b=1/4$ for $c=1$, or $a=1/6$ and $b=3/4$
+for $c=5$. Let $m=2N$ be even. Use all nodes in
+\[
+ A=\{-N,-N+1,\ldots,N-1\},\qquad B=A+1/2.
+\]
+For $r=a,b$ define
+\[
+ G(t,r)=
+ \begin{cases}
+ \displaystyle\sum_{\substack{0<h<t\\h\equiv t-r\bmod 1}}1/h,&t>0,\\
+ 0,&t=0,\\
+ \displaystyle-\sum_{\substack{t<h<0\\h\equiv t-r\bmod 1}}1/h,&t<0 .
+ \end{cases}
+\]
+Then $G(-t,r)=G(t,1-r)$ and
+\begin{equation}\label{eq:signed-incr}
+ G(t+1,r)-G(t,r)=\frac1{t+1-r}.
+\end{equation}
+Indeed the newly included or removed point is $t+1-r$.
+For $t=-1/2$ this point occurs in exactly one window with
+the indicated sign. No endpoint coincides with a summand.
+
+For the rank argument and small-prime estimates we also allow
+$a=5/6$, and in all cases allow integer translations $d_a,d_b=O(m)$.
+Put $g(t)=G(t+d_b,b)-G(t+d_a,a)$. For Theorem~\ref{thm:signed}
+both translations are zero. The rank and small prime arguments
+also allow replacing $a$ by $5/6$. Let $T$ have rows
+\[
+       P(2t)+g(t)R(2t)\qquad(t\in A\cup B)
+\]
+in the monomial coefficients of two polynomials of degree $<m$.
+For $E=A,B$ let $V_E$ be the product of $|2t-2s|$ over unordered
+distinct pairs in $E$.
+
+\begin{lemma}\label{lem:signed-rank}
+There is a nonzero minor $M$ of $T$ of order $2m-e$,
+$e=O(\log^3 m)$, and for any such minor
+\[
+ \Delta=\frac{M}{V_A V_B}\quad\hbox{satisfies}\quad
+ \log|\Delta|\le o(m^2).
+\]
+With both translations zero one may take $e=O(\log m)$.
+\end{lemma}
+\begin{proof}
+Set $W(Y)=\prod_{s\in B}(Y-2s)$. For both polynomials use
+partial fraction coordinates, for example
+\[
+ \frac{P(Y)}{W(Y)}=\sum_{s\in B}\frac{p_s}{Y-2s}.
+\]
+The equations on $B$ eliminate $p_s=-g(s)r_s$. The remaining
+matrix, after multiplying rows by $2/W(2t)$, is
+\[
+ K_{t,s}=\frac{g(t)-g(s)}{t-s},\qquad t\in A,\quad s\in B .
+\]
+
+Write $\psi=\Gamma'/\Gamma$. At fractional part $z=0,1/2$ and
+sign $\epsilon$ of $u$ (taking $+$ at zero) we have
+\[
+ G(u,r)=\log(1+|u|)-\psi(\{z-\epsilon r\})
+                 +O((1+|u|)^{-1}).
+\]
+For positive $u$ this follows by summing the reciprocal progression
+starting at $\{z-r\}$ and using the digamma asymptotic.
+For negative $u$ it follows by reflection. The error at zero
+is bounded. For any fixed signs $\epsilon_a,\epsilon_b$, put
+\[
+ c_z=-\psi(\{z-\epsilon_b b\})+\psi(\{z-\epsilon_a a\}).
+\]
+Then $c_{1/2}-c_0\ne0$. Indeed, writing
+$h(x)=-\gamma-(\psi(x)+\psi(1-x))/2$ for $0<x<1$,
+the reflection identity $\psi(1-x)-\psi(x)=\pi\cot(\pi x)$
+shows that this difference is
+\[
+ h(1/6)-h(1/3)+\pi\eta=2\log 2+\pi\eta
+\]
+for an algebraic $\eta$, by duplication and $h(1/2)=2\log 2$.
+The Gelfond--Schneider theorem implies $\log 2/\pi$ is
+transcendental, since otherwise the value $2$ of
+$(-1)^{-i\log 2/\pi}$ using $\log(-1)=i\pi$ would be transcendental.
+
+Split the rows and columns into corresponding intervals according
+to the signs of $t+d_r$, cutting at integers. Discard the
+off-diagonal blocks and replace $g(t)$ within each block by the
+corresponding $c_z$. The squared Frobenius norm of the error is
+$O(\log^3 m)$. Indeed the sums of $|t-s|^{-2}$ on each row and
+column are bounded, and the squared digamma errors are summable.
+Across any cut the cost is
+$O(\log^2 m\sum_{0\le j,k<m}(1+j+k)^{-2})$ since $g=O(\log m)$.
+Within a block, for each logarithm in the difference quotient,
+fix the point closer to the cut $-d_r$ at distance $h$
+and write $l=|t-s|$. If $l\le1+h$ the quotient is
+$O(1/(1+h))$, otherwise $O(\log m/l)$.
+Summing squares first over $l$ and then over $h$ gives
+$O(\log^3 m)$. When both translations vanish, the two logarithms
+cancel, $g$ is bounded, and the error is $O(\log m)$.
+
+Each remaining block is a fixed nonzero multiple of a finite
+section of the bilateral convolution with entries
+$1/(j-k-1/2)$. Its Fourier multiplier has constant absolute value
+$\pi$, by integrating the Fourier coefficients of
+$-\pi e^{-i(\pi-\theta)/2}$ on $0<\theta<2\pi$.
+For inputs supported on at most $m$ consecutive indices the
+discarded outputs of this bilateral operator have squared
+Frobenius norm $O(\sum_{j\ge1}\min(j,m)/j^2)=O(\log m)$.
+Thus the zero-padded $K$ differs from an operator bounded below
+in norm by a matrix of squared Frobenius norm $O(\log^3 m)$
+or $O(\log m)$, respectively. Summing squared errors on an
+orthonormal basis of the kernel proves the nullity estimate.
+
+For the size estimate let $U$ be the change from partial fractions
+to monomials for the two blocks, so $|\det U|=V_B^2$ by evaluation
+at $2s$, $s\in B$. Divide the rows of $TU$ on $A$ by $W(2t)$
+and those on $B$ by $W'(2s)$. The entries are polynomially
+bounded, so every minor is bounded by $\exp(O(m\log m))$.
+The entries of $U$ are bounded by $\exp(O(m\log m))$ from
+the polynomials $W(Y)/(Y-2s)$. By the complementary minor
+identity the minors of $U^{-1}$ of codimension $e$ cost
+at most $\exp(O(em\log m))/V_B^2$.
+All row divisors are nonzero integers and the absolute product
+on $B$ is $V_B^2$. Cauchy--Binet gives
+\[
+ \log |M|\le\sum_{t\in A,s\in B}\log |2t-2s|+O(m\log^4 m).
+\]
+The sum differs from $\log(V_AV_B)$ by $O(m\log m)$.
+Indeed the terms with matching progression indices have absolute
+difference one, and shifting the other differences $2j$ by one
+changes each logarithm by $O(1/|j|)$.
+\end{proof}
+
+\subsection{Primes at most the interpolation degree}
+For arbitrary translations as above we have
+\begin{equation}\label{eq:signed-mid}
+ \sum_{3\le p\le m}v_p(\Delta)\log p\ge -(1+o(1))m^2,\qquad
+ v_2(\Delta)\ge -m^2/2-O(m\log^4 m).
+\end{equation}
+For the first estimate, write each window denominator as $h=k/12$
+with $0<|k|\le C m$ for a fixed $C$. Multiply each retained $R$
+column by $p^{\lfloor\log_p(Cm)\rfloor}$. The resulting entries
+are integral at $p$. Expand the minor along its polynomial blocks.
+On each part the monomial determinant is divisible by its
+Vandermonde, by alternation over the integers. At every level $p^j$
+the counts of $2t$ in a given residue for $A$ and $B$ differ by
+at most one since both progressions have step two and length $m$.
+Thus the original partition minimizes the sum of the two numbers
+of congruent pairs, by convexity. Restoring the $e$ omitted rows
+to arbitrary parts changes the count at that level by at most
+$O(e(1+m/p^j))$ since the full grid is consecutive.
+Only levels $p^j\le 2m$ occur. The sum of these errors with weights
+$\log p$ is $O(em\log m)$ by the prime number theorem and partial
+summation. The column scalings cost at most
+$m\sum_{p\le m}\lfloor\log_p(Cm)\rfloor\log p=(1+o(1))m^2$.
+
+At two, first expand by the groups $A,B$.
+Each increment of $G(t+d_r,r)$ in \eqref{eq:signed-incr} has
+a power series at zero whose coefficient of degree $i$ has valuation
+at least $i+1$, since $1+d_r-r$ has negative $2$-adic valuation.
+The polynomial antidifference of $t^i$ vanishing at zero has degree
+$i+1$ and coefficients of valuation at least
+$-\lfloor\log_2(i+1)\rfloor$. This follows by expanding $t^i$
+in the falling factorials $(t)_j$ with integral coefficients
+and using $(t)_{j+1}/(j+1)$ for the antidifference of $(t)_j$.
+Termwise summation therefore gives a convergent series on
+$\mathbb Z_2$, agreeing with $g(t)$ on all integers after adding
+the integral constant $g(0)$ by the recurrence. Indeed the
+window sums at integer arguments have even numerators in
+each reciprocal after clearing denominators.
+Its coefficient of degree $i\ge1$ has valuation at least
+$i-\lfloor\log_2 i\rfloor$.
+The same estimate holds after multiplication by $(2t)^k$,
+and for the monomial columns alone.
+
+On the retained nodes of $A$ take successive Newton divided
+differences in $t$. At order $j$ a monomial of degree below
+$j$ gives zero, and one of degree at least $j$ gives a complete
+homogeneous polynomial with integral values. The resulting row
+has valuation at least $j-O(\log m)$, also for the convergent
+series. Restoring the Vandermonde in $t$ thus recovers the
+Vandermonde in $2t$ up to $O(m\log m)$.
+The $O(e)$ omitted rows cost $O(em\log m)$.
+On $B$ expand again along the two polynomial blocks, paying
+$O(m\log m)$ for the window scalars. At every power of two the
+sum of the numbers of congruent pairs in the two parts is at
+least half the original number up to $O(m)$ by convexity.
+Thus at least half of $v_2(V_B)$ is recovered up to
+$O(m\log^4 m)$. Since
+\[
+ v_2(V_B)=\binom m2+\sum_{j=1}^{m-1}v_2(j!)=m^2+O(m\log m),
+\]
+this proves \eqref{eq:signed-mid}.
+
+\subsection{Primes larger than the interpolation degree}
+Now set $d_a=d_b=0$. For $x=p/m>1$ put
+\[
+ U=(1/2-x/6)_+,\quad V=(1/2-x/4)_+,\quad
+ W_0=(1/2-x/3)_+,
+\]
+\[
+ E=\min(V,x/12),\quad J=\min(U,x/12).
+\]
+Define $P_*(x)=\min(5x/12,1-x/12)$ on $1<x\le12$ and zero
+elsewhere. We claim that for $m<p\le12m$,
+\begin{equation}\label{eq:signed-large}
+ v_p(\Delta)\ge
+ \begin{cases}
+ m[-U-V+E+{\bf1}_{p\notin{\cal N}_c}P_*(x)]-O(1+e),
+     &p\in{\cal P}_c,\\
+ -m(U+2V+W_0)-O(1+e), &p\notin{\cal P}_c.
+ \end{cases}
+\end{equation}
+Larger primes have nonnegative valuation. Indeed $V_A,V_B$ are
+units at every $p>m$, and $p>6m$ cannot divide a window denominator.
+
+For primes $p>m$ let $\alpha,\beta$ be the fractions in $[0,1)$
+representing $p^{-1}a,p^{-1}b$ modulo one, with $p^{-1}$
+taken modulo $12$. For $p\in{\cal P}_c$ the ordered pair is
+$(1/6,1/4)$ or its simultaneous negative modulo one.
+For the other primes it is $(1/6,3/4)$ or its simultaneous
+negative. Negating both fractions interchanges the positive and
+negative node tests below. We can equivalently reflect $t$ and
+both offsets in the windows, using $G(-t,r)=G(t,1-r)$, and
+replace $Y$ by $-Y$ in both polynomials. This changes only the
+choice of one endpoint of the integer grid and all counts are
+up to $O(1)$.
+
+Call a node marked if some window denominator belongs to
+$p\mathbb Z_{(p)}$. A marked row becomes integral on multiplying
+by $p$, and reduces to a scalar multiple of evaluation of $R$
+at $2t$, possibly zero. There are no higher poles for large
+$m$ since $p^2>6m$. For a positive node of fractional part $z$
+the first thresholds for $t/p$ are $\{z-\alpha\},\{z-\beta\}$:
+a denominator $h$ divisible by $p$ has $h/p$ in one of these
+classes modulo one. Conversely either threshold below $t/p$
+gives such a denominator. For a negative node the thresholds
+for $|t|/p$ are $\{z+\alpha\},\{z+\beta\}$.
+Here is the smaller threshold in each case.
+\[
+\begin{array}{c|cccc}
+ (\alpha,\beta)&A,\ t>0&A,\ t<0&B,\ t>0&B,\ t<0\\\hline
+ (1/6,1/4)&3/4&1/6&1/4&2/3\\
+ (1/6,3/4)&1/4&1/6&1/3&1/4
+\end{array}
+\]
+Since $|t|/p\le1/(2x)<1/2$, the second line costs
+$m(U+2V+W_0)+O(1)$ and proves the second bound.
+
+For the first line the scaling cost is $m(U+V)+O(1)$.
+Each $t\in B$ with $p/4<t<p/3$ has a partner $t-p/2\in A$,
+both marked and with equal $2t$ coordinates modulo $p$.
+The partner lies in the grid since $p/2-t<t$. These disjoint
+pairs number $mE+O(1)$, giving at least that much nullity in
+the scaled matrix.
+
+To improve the nullity at a Wieferich prime, let
+\[
+ H(y)=\sum_{1\le k<p\{y\}}1/k\quad\text{in }\mathbb F_p,\qquad
+ S=\mathbb Z\cap(p/6,p/4),\qquad
+ F(Y)=\sum_{v\in S}\frac1{v+Y/2}.
+\]
+Assume the first orientation $(\alpha,\beta)=(1/6,1/4)$, after
+reflection as above. Put $C_z=H(1/4-z)-H(1/6-z)$.
+Reflection $H(y)=H(-y)$ at the fractions here and distribution
+$H(1/6)+H(2/3)=2H(1/3)+H(1/2)$ imply
+\[
+ C_{1/2}-C_0=H(1/6)-H(1/3)=H(1/2)=-2q_p(2),
+ \qquad q_p(2)=(2^{p-1}-1)/p\bmod p.
+\]
+For distribution, doubling the indices below $p/6$ gives the
+even indices below $p/3$, and doubling those in $(p/2,2p/3)$
+then subtracting $p$ gives the odd ones. The last equality follows
+from expanding $2^p-2=\sum_{k=1}^{p-1}\binom pk$ modulo $p^2$
+and separating even indices in the alternating harmonic sum.
+
+At each unmarked node of fractional part $z$ for which $2t$ is
+not a pole we have
+\[
+                  g(t)=F(2t)-C_z\quad\bmod p.
+\]
+Indeed, adding the integer $t-pz$ to the indices of $S$ gives
+the interval $(p/6-pz,p/4-pz)$ translated by $t$.
+The unshifted interval gives $C_z$ by periodicity, assigning
+reciprocal zero to multiples of $p$. At its upper endpoint
+$p/4-pz$ the change is the oriented window with distances
+$h\equiv t-p/4\equiv t-b\bmod1$. Each added or removed integer
+has reciprocal $1/h$ modulo $p$. The lower endpoint gives the
+negative of the corresponding window for $a$. This proves the
+identity, including for negative translations.
+
+The pole condition $v+t\equiv0\bmod p$ for $v\in S$ occurs
+precisely on $A$ with $-p/4<t<-p/6$ or on $B$ with
+$p/4<t<p/3$. Indeed $v+t$ is an integer or a half-integer,
+respectively, and is strictly between $-p/2$ and $p$.
+In the first case it must be zero, and in the second it must be
+$p/2$. All such rows are marked and their counts are
+$mJ+O(1)$ and $mE+O(1)$.
+
+If $q_p(2)=0$, set $D(Y)=\prod_{v\in S}(Y+2v)$ and take
+\[
+ (P,R)=\big((C_0-F)D Z,\ D Z\big),\qquad
+ \deg Z<m-|S|.
+\]
+These are polynomial pairs of degrees $<m$ annihilating all
+unmarked rows and all marked rows at poles after scaling.
+Each remaining marked row imposes at most one condition.
+The nullity is therefore at least
+\[
+ m(1-x/12-U-V+J+E)-O(1).
+\]
+Compared with the previous bound $mE-O(1)$ this gives an extra
+$mP_*(x)-O(1)$, since $1-x/12-U-V+J$ equals $5x/12$ up to
+$x=2$ and $1-x/12$ thereafter. A minor of codimension $e$ loses
+at most $e$ in nullity and can only reduce the scaling cost.
+An integral square matrix of nullity $k$ modulo $p$ has determinant
+divisible by $p^k$. This proves \eqref{eq:signed-large}.
+
+\subsection{The density calculation}
+The cost integrals over $1<x<\infty$ are
+\[
+ \int (U+V-E)\,dx=\frac38,\qquad
+ \int (U+2V+W_0)\,dx=\frac58,\qquad
+ \int P_*(x)\,dx=\frac{115}{24}.
+\]
+Indeed the separate integrals of $U,V,W_0,E$ are
+$1/3,1/8,1/24,1/12$. Apply the prime number theorem for
+arithmetic progressions to \eqref{eq:signed-large}, using that
+each pair has relative density $1/2$. Combining with
+\eqref{eq:signed-mid} and
+$\sum_p v_p(\Delta)\log p=\log|\Delta|\le o(m^2)$ gives
+\[
+ \sum_{p\in{\cal N}_c}P_*(p/m)\log p\ \ge\ (H_*+o(1))m,\qquad
+ H_*=\frac{115}{48}-\frac32-\frac{\log 2}{2}.
+\]
+The same estimate holds at every real scale $y\to\infty$ in place
+of $m$ by taking the nearest even integer. The jump at the lower
+endpoint affects $O(1)$ primes and the remaining change is
+$O(1)$ by piecewise linearity and the prime number theorem.
+
+Integrate with $dy/y^2$ from $1$ to $X/12$. Only primes at most
+$X$ occur, and each integral of $P_*(p/y)$ is at most $115/(24p)$.
+This gives weighted lower density at least $24H_*/115>0.11462$.
+For the ordinary density add the estimates with
+$y=X/(11\cdot 7^j)$ for $0\le j<J$ with $J$ fixed.
+For any $u>0$, $\sum_{j\ge0}P_*(7^ju)\le5/6$.
+At most two consecutive terms can be positive and
+$P_*(x)+P_*(7x)=1-x/6\le5/6$ for $1<x<12/7$.
+Put $y_0=X/11$. The terms above $X$
+cost at most $(1/48+o(1))y_0$ from the first scale alone by the prime number theorem for the
+pair and $\frac12\int_{11}^{12}(1-x/12)\,dx=1/48$.
+Bound the contribution from each prime up to $X$ by
+$(5/6)\log X$, apply the prime number theorem, take the lower
+limit in $X$, and then let $J\to\infty$. This gives a lower
+relative density of at least
+$6(7H_*/6-1/48)/55>0.06763$. The decimal comparisons use
+$\log 2<0.693148$, for instance by the series for
+$2\operatorname{arctanh}(1/3)$. Finally
+$q_p(\pm2^k)=kq_p(2)$ for fixed positive $k$, so only finitely
+many primes can change.

@@ -1,0 +1,338 @@
+\section{Separating the two classes modulo four at base two}
+\label{sec:moving}
+
+Fix $\epsilon\in\{1,-1\}$. Write $\mathcal P_\epsilon$ for the primes
+$p\equiv\epsilon\pmod4$, and $\mathcal N_\epsilon$ for those in
+$\mathcal P_\epsilon$ with $q_p(2)\ne0$.
+\begin{theorem}\label{thm:moving}
+With $D_*=\log 2-5/16$ we have
+\[
+ \liminf_{X\to\infty}
+ \frac{\#(\mathcal N_\epsilon\cap[1,X])}{\pi(X)}
+ \ge \frac{5D_*}{72}>0.02643,\qquad
+ \liminf_{X\to\infty}\frac{1}{\log X}
+ \sum_{\substack{p\le X\\p\in\mathcal N_\epsilon}}
+ \frac{\log p}{p}\ge \frac{8D_*}{69}>0.04413 .
+\]
+\end{theorem}
+The denominator in each bound corresponds to all primes. We modify
+the base-two determinant with endpoints at a sixth and a quarter.
+The modification moves the second endpoint by half the matrix order.
+It shortens the interval at large primes in the desired class and
+lengthens it in the other class. It leaves the harmonic difference
+testing $q_p(2)$ unchanged.
+
+\subsection*{The matrix}
+Let $m=2N$ and choose $a=1/4$ for $\epsilon=-1$, $a=3/4$ for
+$\epsilon=1$. Thus $p/4\equiv-a\pmod1$ in the desired class.
+For $0<t\le N$ on the half-integer grid and $r=a,1/6$ set
+\[
+ G(t,r)=\sum_{\sigma=\pm1}
+    \sum_{\substack{k\in\mathbb Z\\0<t+k+\sigma r<t}}
+                    \frac1{t+k+\sigma r},\qquad
+ F(t)=\sum_{k=1}^N\left(\frac1{k-a+t}+\frac1{k-a-t}\right).
+\]
+Put $g(t)=G(t,a)-G(t,1/6)+F(t)$. Derivatives are taken locally,
+keeping the finite lists of summands fixed.
+With $t=u/2$, $w=v/2$, use the symmetric matrix indexed by
+$1\le u,v\le m$
+\[
+ K_{uv}=\begin{cases}
+ (g(t)-g(w))/(v^2-u^2),&u\ne v,\\
+ -g'(t)/(8t),&u=v.
+ \end{cases}
+\]
+All entries are polynomially bounded in $m$, so every nonzero
+minor $\Delta$ satisfies $\log|\Delta|\le O(m\log m)$.
+
+\subsection*{Rank at the real place}
+We give details because $F$ changes the limiting coefficients and
+introduces a logarithmic term depending on position.
+\begin{lemma}\label{lem:mov-rank}
+The nullity of $K$ over $\mathbb Q$ is $O(\log^3 m)$.
+\end{lemma}
+\begin{proof}
+For $z\in\{0,1/2\}$ put
+\[
+ C_z^*=2h(z+1/4)-2h(z+1/6),\quad
+ c_z=C_z^*-\pi\cot\pi(a+z),\quad
+ d_z=\pi^2\csc^2\pi(1/6+z),
+\]
+where $h$ is the even digamma function from Section~\ref{sec:signed}.
+The grid identities give $h(1/2)=2\log2$ and
+$h(1/6)=h(1/3)+h(1/2)$. In particular
+$c_0-c_{1/2}=-4\log 2-2\pi\cot(\pi a)$.
+
+Writing $z=t\bmod 1$ and $E(t)=(1+t)^{-1}+(1+N-t)^{-1}$, we have
+\begin{align*}
+ g(t)&=c_z+B(t)+O(E(t)),&
+ g'(t)&=d_z+O(E(t)),\\
+ B(t)&=\log\frac{(1+N+t)(1+N-t)}{(1+t)^2}.
+\end{align*}
+Indeed the summands for $G(t,r)$ start at $\{z\pm r\}$ with
+unit spacing. The digamma series gives limiting difference $C_z^*$
+for the two windows with error $O((1+t)^{-1})$, since
+$z-r\equiv-(z+r)$ modulo one. For the derivative, summing the
+inverse squares to infinity using the reflection formula gives
+$d_z-\pi^2\csc^2\pi(a+z)$ with the same error.
+For $F$ use the exact identity
+\[
+ F(t)=\psi(N+1-a+t)+\psi(N+1-a-t)
+      -\psi(1-a+t)-\psi(a+t)-\pi\cot\pi(a+t).
+\]
+This follows by finite summation and reflection. The estimates
+$\psi(x)=\log x+O(1/x)$ and $\psi'(x)=O(1/x)$ for $x\ge1/4$
+prove both assertions.
+
+Multiply row $u$ by $8t$. Off the diagonal the kernel becomes
+\[
+ (g(t)-g(w))\left(\frac1{w-t}-\frac1{w+t}\right).
+\]
+Replace $g(t)$ here by $c_z$, omit $1/(w+t)$ and replace the
+diagonal by $-d_z$. The squared Frobenius error is $O(\log^3 m)$.
+Indeed $g=O(\log m)$ and $\sum_{u,v}(t+w)^{-2}=O(\log m)$.
+The $E$ errors cost $O(1)$ by square summability on the grid.
+For each logarithm in $B$, write its argument as $L(t)$,
+a positive affine function of slope $\pm1$ with $L(t)\ge1$.
+When $0<|w-t|\le L(t)/2$ the divided difference is $O(1/L(t))$,
+giving squared sum $O(1/L(t))$ in that row. Farther away the
+bound $O(\log m/|w-t|)$ gives $O(\log^2 m/L(t))$. Summing proves
+the estimate.
+
+Pair the nodes $j+1/2,j+1$, $0\le j<N$. The resulting matrix
+is a finite section of a bilateral convolution on pairs.
+For a separation $k+x$ with $x=\pm1/2$ the multiplier of
+$1/(k+x)$ is $\pi\csc(\pi x)\exp(i(\pi-\theta)x)$ for
+$0<\theta<2\pi$, by integration. The two off-diagonal
+multipliers of the paired matrix are conjugates of absolute value
+$\pi|c_0-c_{1/2}|$. Its determinant is
+\[
+ d_0d_{1/2}-\pi^2(c_0-c_{1/2})^2
+ =\pi^2\left(16\pi^2/3-(4\log2+2\pi\cot(\pi a))^2\right)\ne0 ,
+\]
+as follows already from $3.14<\pi<3.15$ and $0.69<\log2<0.70$.
+The multiplier and its inverse are uniformly bounded. By Parseval,
+the full operator is bounded below in norm. Extending inputs by
+zero, the squared norm of the discarded output entries summed over
+the coordinate basis is $O(\sum_{k\ge1}\min(N,k)/k^2)=O(\log m)$.
+Thus the zero-padded row-scaled matrix differs from that bounded-below
+map on these inputs by squared Frobenius norm $O(\log^3 m)$.
+Summing on an orthonormal basis of its kernel proves the lemma.
+\end{proof}
+
+Fix a nonzero minor $\Delta$ of order $m-e$ with
+$e=O(\log^3 m)$.
+
+\subsection*{The prime two}
+We claim
+\begin{equation}\label{eq:mov-two}
+ v_2(\Delta)\ge m^2-O((e+1)m\log m).
+\end{equation}
+At integer $t$ the pair $g(t),g'(t)$ is represented by an even
+$2$-adic power series $f(t)=\sum_{j\ge0}b_j t^{2j}$ and its
+derivative, with
+$v_2(b_j)\ge 2j-O(\log(2+j))$ uniformly in $N$.
+For $F$ this is immediate by expanding the denominators, since
+$v_2(k-a)=-2$. For the difference of the windows the increment
+from $t$ to $t+1$ is
+\[
+ J(t)=\frac1{t+1/4}+\frac1{t+3/4}
+       -\frac1{t+1/6}-\frac1{t+5/6}.
+\]
+At zero use zero for both initial window values and derivatives.
+The derivative increment is $J'(t)$ by the same list of terms.
+The coefficient of $t^i$ in $J$ has valuation at least $i+1$.
+Take a termwise polynomial antidifference vanishing at zero.
+For $t^i$ this has degree $i+1$ and coefficients of valuation
+at least $-\lfloor\log_2(i+1)\rfloor$: expand in falling
+factorials and antidifference $(t)_j$ by $(t)_{j+1}/(j+1)$.
+The series and its derivative converge uniformly on $\mathbb Z_2$,
+with the asserted coefficient bound. It is even because
+$J(-1-t)=-J(t)$, so reflection gives the same values on all
+integers, hence the same series by uniqueness near zero.
+Its derivative at zero therefore vanishes. Both values and
+derivatives agree with the window difference by the increments.
+
+On the even indices $u=2t$ use the variable $y=t^2$. Between
+two even indices the matrix entries are given by the series in
+$y,w^2$ with coefficient $-b_{i+j+1}/4$ at $y^i(w^2)^j$,
+also on the diagonal. Between an even and an odd index $v$,
+expand $(v^2-4y)^{-1}$ geometrically. The coefficient of $y^i$
+then has valuation at least $2i-O(\log(m+i+2))$, since each
+rational $g(v/2)$ has valuation at least $-O(\log m)$.
+Odd-odd entries have the latter crude bound as well.
+
+Apply Newton divided differences on the retained even rows and
+independently on the retained even columns. An order-$i$ difference
+kills powers below $i$ and takes higher powers to integers. Thus
+an entry of orders $i,j$ has valuation at least
+$2i+2j-O(\log m)$, taking order zero for untransformed indices.
+The infinite tails satisfy the same bound by linear growth of the
+coefficient valuations. On a side with $k\ge N-e$ even indices
+this contributes $k(k-1)$ to the determinant before the error.
+Restoring the Vandermonde in the squares contributes at least
+$k^2-O(m\log m)$ on that side. Indeed if $n_r$ counts the chosen
+$t$ modulo $2^l$, then
+$\sum_r n_r(n_r+n_{-r})\ge2k^2/2^l$ by Cauchy--Schwarz.
+Remove at most $2k$ diagonal terms, halve for unordered pairs,
+and sum over $1\le l\le\lfloor\log_2 m\rfloor$ to count both
+$t-w$ and $t+w$. Adding the two sides proves \eqref{eq:mov-two}.
+
+\subsection*{The cost at odd primes}
+For $p\le\sqrt{4m}$ odd, the contribution to
+$\sum_p v_p(\Delta)\log p$ is at least $-O(m^{3/2}\log m)$
+by the denominator bounds in the entries. In particular
+$|u^2-v^2|=|u-v|(u+v)$ off the diagonal.
+For $\sqrt{4m}<p\le m$ entries away from rows divisible by $p$ have valuation at least $-2$.
+Indeed each window or $F$ denominator has numerator at most $4m$
+in absolute value, and at most one of $u-v,u+v$ can contribute
+when $p\nmid u$. If $p\mid u,v$ both factors can contribute.
+To cover this last case, multiply each row with $p\mid u$ by one
+extra $p$, also covering the diagonal factor $1/t$ there. Thus
+the bound used for the minor in this range is
+\[
+ v_p(\Delta)\ge -2m-O(m/p).
+\]
+The weighted total from the extra factors is $O(m\log m)$.
+
+Suppose $p>m$, and put $x=p/m$. The exact cancellation
+\begin{equation}\label{eq:mov-list}
+ G(t,a)+F(t)=
+ \sum_{\substack{0<h<N+t\\ h\equiv t-a\bmod1}}\frac1h+
+ \sum_{\substack{0<h<N-t\\ h\equiv-t-a\bmod1}}\frac1h
+\end{equation}
+is useful here. The terms $1/(k-a+t)$ extend one window, and
+$1/(k-a-t)$ cancel the other until $k>a+t$. The identity holds
+also locally for derivatives by differentiating the individual
+denominators. Call a parity primary if it is even for
+$p\in\mathcal P_\epsilon$ and odd otherwise.
+On the primary parity both fractional parts in \eqref{eq:mov-list}
+equal that of $p/4$, and on the opposite parity they equal that
+of $3p/4$. A singular denominator therefore requires
+$u>p/2-m$ or $u>3p/2-m$, respectively. In $G(t,1/6)$ the first
+possible thresholds are $u>p/3$ on even indices and $u>2p/3$
+on odd indices. This follows by writing a singular denominator
+as $jp/6$ and matching its residue modulo one.
+
+Multiply the row and the column of each index in the following
+list by $p$.
+\begin{itemize}
+ \item For $1<x<2$, take the whole primary parity. On the other
+ parity take $u>\min(p-m,p/3)$ if even and $u>p-m$ if odd.
+ \item For $x\ge2$, take $u>p/2-m$ on the primary parity and
+ $u>p/3$ on the other parity if even.
+\end{itemize}
+The list contains every possible singular index. In the first
+range $3p/2-m>p-m$ and $2p/3>p-m$.
+In the second range $3p/2-m\ge m$ and $2p/3>m$.
+On the primary parity one must also check $G(t,1/6)$ for $x\ge2$:
+if $p/3<m$ then $p/2-m<p/3$.
+Off the diagonal the only possible extra denominator is $u+v=p$.
+Such pairs occur only in the first range and both members are
+listed, up to the endpoint $u=p-m$ which we include at a cost
+$O(1)$ per prime. Hence the resulting matrix $K^{(p)}$ is integral.
+
+Writing the cost in powers of $p$ as $m c_p(x)+O(1)$, the mean
+over the two prime classes is, with $y_+=\max(y,0)$,
+\[
+ \bar c(x)=
+ \begin{cases}
+  3-x+\tfrac12(2x/3-1)_+,&1<x<2,\\
+  (2-x/2)_++\tfrac12(1-x/3)_+,&x\ge2 .
+ \end{cases}
+\]
+The factor two for scaling both sides cancels the factor one half
+for each parity. The integrals over the two ranges are $37/24$
+and $13/12$, respectively. In particular the total cost including
+$p\le m$ is $2+37/24+13/12=37/8$ in units of $m^2$ after weighting
+by $\log p$ and using the prime number theorem for progressions.
+
+\subsection*{The shifted interval}
+For $p\in\mathcal P_\epsilon$, $p>3m$, let $S$ be the integers
+strictly between $p/6$ and $p/4-N$, with sign $\eta=1$ if the
+first endpoint is smaller and $\eta=-1$ otherwise. The signed sum
+over $S$ is the sum over $(p/6,p/4)$ minus that over $(p/4-N,p/4)$.
+The latter interval consists of the $N$ integers $p/4-(k-a)$,
+$1\le k\le N$.
+
+For $z=t\bmod1$ define, in $\mathbb F_p$,
+\[
+ C_z=\sum_{\sigma=\pm1}\bigl(H(1/4+\sigma z)-H(1/6+\sigma z)\bigr).
+\]
+Here $H(y)=\sum_{1\le j<p\{y\}}1/j$. Reflection and the
+distribution formula at two give $H(1/6)=H(1/3)+H(1/2)$
+and $H(1/2)=-2q_p(2)$. Consequently $C_0-C_{1/2}=4q_p(2)$.
+
+For an unscaled index we have
+\begin{equation}\label{eq:mov-shift}
+ g(t)=\eta\sum_{s\in S}\left(\frac1{s+t}+\frac1{s-t}\right)-C_z,
+ \qquad
+ g'(t)=\eta\sum_{s\in S}\left(\frac1{(s-t)^2}-\frac1{(s+t)^2}\right)
+ \quad\text{in }\mathbb F_p.
+\end{equation}
+To check first the original interval $(p/6,p/4)$, shift by the
+integers $\pm(t-zp)$ in the two sums. Compare with the intervals
+whose endpoints have moved by $\mp zp$, respectively.
+An upper endpoint $bp$ gives a window of length $t$ added above
+$bp-zp$ and one removed below $bp+zp$. Distances to the endpoints
+are congruent to $t-bp$ and $t+bp$ modulo one, respectively, since
+$2z$ is integral and $p$ is odd. The removed reciprocals have a
+minus sign from reduction modulo $p$ and a minus sign from removal.
+This yields $G(t,b)$, since $bp\equiv\pm b\bmod1$ for
+$b=1/4,1/6$. Lower endpoints have opposite sign.
+The interiors give $C_z$, using periodicity and the zero sum of
+reciprocals over the nonzero residues. The inverse-square difference
+has cancelling interiors because $2z$ is integral, and gives the
+derivative of the windows by the same signed comparison.
+There are no poles in the original sum since $t<p/6$ and,
+for half-integral nonintegral $t$, its two representatives up to
+sign lie between $p/3$ and $2p/3$. Subtracting the final $N$ terms
+adds $F(t)$ and its derivative by reduction of $p/4-(k-a)$.
+This proves \eqref{eq:mov-shift}.
+
+If $q_p(2)=0$, the constants agree. For each unscaled index set
+$\rho_u(s)=(s^2-t^2)^{-1}$ on $S$. For two such indices,
+\eqref{eq:mov-shift} gives
+\begin{equation}\label{eq:mov-gram}
+ K^{(p)}_{uv}=-\eta\sum_{s\in S}\frac{s}{2}\rho_u(s)\rho_v(s)
+ \quad\text{in }\mathbb F_p ,
+\end{equation}
+including the diagonal by the derivative identity.
+Scaled indices here occur only when $3<x<4$ and are even with
+$t>p/4-N$. Then $\eta=-1$ and $t\in S$.
+In \eqref{eq:mov-list} the only singular term is $1/(p/4)$
+in the first sum. It has derivative $-1/(p/4)^2$.
+Thus $p g(t)=4$ and $p^2 g'(t)=-16$ modulo $p$.
+For such a scaled index take $\rho_u=(-2/t)e_t$, with $e_t$
+the coordinate vector at $t$. Against an unscaled index
+\eqref{eq:mov-gram} now gives $1/(w^2-t^2)$, as required.
+Two distinct scaled indices give zero, and on the diagonal both
+sides give $2/t$. This proves the factorization on the full matrix.
+
+It follows that $\operatorname{rank} K^{(p)}\le|S|=m|x/12-1/2|+O(1)$ modulo
+$p$ at the indicated Wieferich primes. The extra valuation of
+the scaled minor is at least $mP(x)-O(1+e)$, where
+\[
+ P(x)=\mathbf1_{3<x<18}\bigl(1-|x/12-1/2|\bigr).
+\]
+Indeed valuation is at least nullity for an integral square matrix.
+The prime number theorem for progressions gives
+$\tfrac12\int P=69/16$. Subtracting the costs and using
+\eqref{eq:mov-two} and $\log|\Delta|\le O(m\log m)$ therefore gives
+\[
+ \frac1m\sum_{p\in\mathcal N_\epsilon}P(p/m)\log p
+ \ge \frac{69}{16}-\frac{37}{8}+\log 2-o(1)= D_*-o(1).
+\]
+All errors from the minor and rounding are $o(m^2)$ before
+normalization. Replacing $m$ by a
+real scale $y$ costs $o(1)$ by bounded slopes away from the jumps
+and $O(1)$ integers crossing each jump. For the ordinary
+bound add the unnormalized estimates at $y=X/(18\cdot 5^j)$
+for $0\le j<J$. For any $u>0$, $\sum_{j\ge0}P(5^ju)\le 1$,
+since only two successive terms can overlap and
+$P(x)+P(5x)=2-x/3\le1$ for $3<x<18/5$.
+Divide by $X$, use $\log p\le\log X$ and take the lower
+limit, then let $J\to\infty$ to get $5D_*/72$.
+Integrating the normalized
+inequality with $dy/y$ up to $X/18$ bounds each prime's contribution
+by $(\log p)/p$ times $\int P=69/8$, proving the weighted bound.

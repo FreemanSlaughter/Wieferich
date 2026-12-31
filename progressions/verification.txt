@@ -1,0 +1,14 @@
+python3 verify_signed.py
+30 nonzero rational determinants, 1440 valuation checks
+378 untranslated signed window checks
+p=1093, m=184, target=1, moved matrix rank mod p=1
+p=3511, m=584, target=7, moved matrix rank mod p=0
+Geometric-scale overlap inequalities verified
+python3 verify_single.py
+W_1, W_5, W_7, W_11 and P areas 17/32 121/80 25/32 61/48 233/24
+Direct signed window checks passed for 1712 triples (m,p,r).
+python3 verify_moving.py
+14 determinants, 836 integrality checks, 336 Gram cases, 92 scaled poles
+Gram identity at p=1093, m=80 on 15 sampled nodes
+Gram identity at p=3511, m=200 on 32 sampled nodes
+Cost before 2-adic saving 37/8, gain 69/16
